@@ -1,0 +1,209 @@
+#!/usr/bin/env node
+/**
+ * Collects the latest YouTube uploads and Instagram posts into data/feeds.json.
+ *
+ * Runs on plain Node (20+) with no dependencies: the built-in fetch, no API keys.
+ * YouTube: the public channel Atom feed (https://www.youtube.com/feeds/videos.xml).
+ * Instagram: the public web profile endpoint; if Instagram rejects the request from
+ * the runner's IP, set the INSTAGRAM_RSS_URL repository variable to an RSS bridge for
+ * the account and it is used instead. When both fail, the previous items are kept so a
+ * blocked fetch never empties the page.
+ */
+
+import { mkdir, readFile, writeFile } from 'node:fs/promises';
+import { dirname, resolve } from 'node:path';
+
+const OUTPUT_PATH = resolve('data/feeds.json');
+const YOUTUBE_HANDLE = (process.env.YOUTUBE_HANDLE || 'matrixteam-403').trim();
+const INSTAGRAM_USER = (process.env.INSTAGRAM_USER || 'matrixteam403').trim().replace(/^@/, '');
+const INSTAGRAM_RSS_URL = (process.env.INSTAGRAM_RSS_URL || '').trim();
+const LIMIT = Math.min(Math.max(Number(process.env.FEED_LIMIT) || 4, 1), 12);
+const TIMEOUT_MS = 20000;
+const USER_AGENT =
+  'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36';
+
+async function request(url, headers = {}) {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), TIMEOUT_MS);
+  try {
+    const response = await fetch(url, {
+      headers: {
+        'user-agent': USER_AGENT,
+        'accept-language': 'en-US,en;q=0.9',
+        accept: '*/*',
+        ...headers,
+      },
+      redirect: 'follow',
+      signal: controller.signal,
+    });
+    if (!response.ok) throw new Error(`HTTP ${response.status} from ${new URL(url).host}`);
+    return await response.text();
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+function decodeEntities(value = '') {
+  return value
+    .replace(/&lt;/g, '<')
+    .replace(/&gt;/g, '>')
+    .replace(/&quot;/g, '"')
+    .replace(/&apos;/g, "'")
+    .replace(/&#(\d+);/g, (_, code) => String.fromCodePoint(Number(code)))
+    .replace(/&#x([0-9a-f]+);/gi, (_, code) => String.fromCodePoint(parseInt(code, 16)))
+    .replace(/&amp;/g, '&');
+}
+
+function textOf(block, tag) {
+  const match = block.match(new RegExp(`<${tag}(?:\\s[^>]*)?>([\\s\\S]*?)</${tag}>`));
+  return match ? decodeEntities(match[1]).replace(/\s+/g, ' ').trim() : '';
+}
+
+function blocksOf(xml, tag) {
+  const out = [];
+  const re = new RegExp(`<${tag}(?:\\s[^>]*)?>([\\s\\S]*?)</${tag}>`, 'g');
+  let match;
+  while ((match = re.exec(xml))) out.push(match[1]);
+  return out;
+}
+
+function toIso(value) {
+  if (!value) return '';
+  const date = new Date(value);
+  return Number.isNaN(date.getTime()) ? '' : date.toISOString();
+}
+
+function cleanTitle(value, fallback) {
+  const text = (value || '').replace(/\s+/g, ' ').trim();
+  if (!text) return fallback;
+  return text.length > 120 ? `${text.slice(0, 117).trimEnd()}…` : text;
+}
+
+async function resolveYoutubeChannelId(handle) {
+  if (/^UC[\w-]{22}$/.test(handle)) return handle;
+  const html = await request(`https://www.youtube.com/@${handle}`);
+  const patterns = [
+    /"channelId":"(UC[\w-]{22})"/,
+    /"externalId":"(UC[\w-]{22})"/,
+    /<link rel="canonical" href="https:\/\/www\.youtube\.com\/channel\/(UC[\w-]{22})">/,
+  ];
+  for (const pattern of patterns) {
+    const match = html.match(pattern);
+    if (match) return match[1];
+  }
+  throw new Error(`could not resolve a channel id for @${handle}`);
+}
+
+async function fetchYoutube() {
+  const channelId = await resolveYoutubeChannelId(YOUTUBE_HANDLE);
+  const xml = await request(`https://www.youtube.com/feeds/videos.xml?channel_id=${channelId}`);
+  const entries = blocksOf(xml, 'entry').slice(0, LIMIT);
+  const items = entries.map((entry) => {
+    const videoId = textOf(entry, 'yt:videoId');
+    const link = (entry.match(/<link[^>]*rel="alternate"[^>]*href="([^"]+)"/) || [])[1] || '';
+    const thumbnail = (entry.match(/<media:thumbnail[^>]*url="([^"]+)"/) || [])[1] || '';
+    return {
+      id: videoId,
+      title: cleanTitle(textOf(entry, 'title'), 'YouTube'),
+      url: link || (videoId ? `https://www.youtube.com/watch?v=${videoId}` : ''),
+      thumbnail: thumbnail || (videoId ? `https://i.ytimg.com/vi/${videoId}/hqdefault.jpg` : ''),
+      published: toIso(textOf(entry, 'published')),
+      kind: 'video',
+    };
+  });
+  return items.filter((item) => item.url);
+}
+
+function parseInstagramRss(xml) {
+  return blocksOf(xml, 'item')
+    .slice(0, LIMIT)
+    .map((item) => {
+      const link = textOf(item, 'link');
+      const image =
+        (item.match(/<media:content[^>]*url="([^"]+)"/) || [])[1] ||
+        (item.match(/<enclosure[^>]*url="([^"]+)"/) || [])[1] ||
+        (item.match(/<img[^>]*src="([^"]+)"/) || [])[1] ||
+        '';
+      return {
+        id: (link.match(/\/p\/([\w-]+)/) || [])[1] || link,
+        title: cleanTitle(textOf(item, 'title'), `@${INSTAGRAM_USER}`),
+        url: link,
+        thumbnail: decodeEntities(image),
+        published: toIso(textOf(item, 'pubDate')),
+        kind: 'reel',
+      };
+    })
+    .filter((item) => item.url);
+}
+
+async function fetchInstagram() {
+  if (INSTAGRAM_RSS_URL) return parseInstagramRss(await request(INSTAGRAM_RSS_URL));
+
+  const payload = await request(
+    `https://www.instagram.com/api/v1/users/web_profile_info/?username=${encodeURIComponent(INSTAGRAM_USER)}`,
+    { accept: 'application/json', 'x-ig-app-id': '936619743392459' },
+  );
+  const nodes = JSON.parse(payload)?.data?.user?.edge_owner_to_timeline_media?.edges;
+  if (!Array.isArray(nodes)) throw new Error('unexpected Instagram response');
+
+  return nodes
+    .slice(0, LIMIT)
+    .map(({ node } = {}) => {
+      if (!node) return null;
+      const shortcode = node.shortcode || '';
+      return {
+        id: shortcode || String(node.id || ''),
+        title: cleanTitle(node.edge_media_to_caption?.edges?.[0]?.node?.text, `@${INSTAGRAM_USER}`),
+        url: shortcode
+          ? `https://www.instagram.com/p/${shortcode}/`
+          : `https://www.instagram.com/${INSTAGRAM_USER}/`,
+        thumbnail: node.thumbnail_src || node.display_url || '',
+        published: node.taken_at_timestamp
+          ? new Date(node.taken_at_timestamp * 1000).toISOString()
+          : '',
+        kind: node.product_type === 'clips' ? 'reel' : node.is_video ? 'video' : 'post',
+      };
+    })
+    .filter(Boolean);
+}
+
+async function readPrevious() {
+  try {
+    const parsed = JSON.parse(await readFile(OUTPUT_PATH, 'utf8'));
+    return parsed && typeof parsed === 'object' ? parsed : {};
+  } catch {
+    return {};
+  }
+}
+
+const previous = await readPrevious();
+const next = {
+  updated: previous.updated || null,
+  status: { ...(previous.status || {}) },
+  youtube: Array.isArray(previous.youtube) ? previous.youtube : [],
+  instagram: Array.isArray(previous.instagram) ? previous.instagram : [],
+};
+
+for (const [key, load] of [
+  ['youtube', fetchYoutube],
+  ['instagram', fetchInstagram],
+]) {
+  try {
+    const items = await load();
+    next[key] = items;
+    next.status[key] = `ok (${items.length})`;
+    console.log(`${key}: ${items.length} item(s)`);
+  } catch (error) {
+    next.status[key] = `failed: ${error.message}`;
+    console.warn(`${key}: keeping ${next[key].length} previous item(s) — ${error.message}`);
+  }
+}
+
+const contentChanged =
+  JSON.stringify(next.youtube) !== JSON.stringify(previous.youtube || []) ||
+  JSON.stringify(next.instagram) !== JSON.stringify(previous.instagram || []);
+if (contentChanged || !next.updated) next.updated = new Date().toISOString();
+
+await mkdir(dirname(OUTPUT_PATH), { recursive: true });
+await writeFile(OUTPUT_PATH, `${JSON.stringify(next, null, 2)}\n`, 'utf8');
+console.log(`${contentChanged ? 'wrote' : 'no new items in'} ${OUTPUT_PATH}`);

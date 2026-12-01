@@ -1,0 +1,43 @@
+name: Refresh latest videos and reels
+
+on:
+  schedule:
+    # Every six hours, off the hour to avoid the busiest scheduler slots.
+    - cron: '23 */6 * * *'
+  workflow_dispatch:
+
+# Start from no permissions; the job grants only what it needs.
+permissions: {}
+
+concurrency:
+  group: feed-refresh
+  cancel-in-progress: true
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - name: Collect latest uploads and posts
+        env:
+          YOUTUBE_HANDLE: matrixteam-403
+          INSTAGRAM_USER: matrixteam403
+          # Optional: an RSS bridge for the account, used when Instagram blocks the runner.
+          INSTAGRAM_RSS_URL: ${{ vars.INSTAGRAM_RSS_URL }}
+          FEED_LIMIT: '4'
+        run: node scripts/update-feeds.mjs
+      - name: Commit refreshed data
+        shell: bash
+        run: |
+          if git diff --quiet -- data/feeds.json; then
+            echo "Feed data unchanged."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/feeds.json
+          git commit -m "chore: refresh latest videos and reels"
+          git push

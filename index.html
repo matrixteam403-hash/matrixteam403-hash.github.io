@@ -56,12 +56,14 @@
         radial-gradient(ellipse at 84% 12%, rgba(93, 167, 105, .15), transparent 31rem),
         radial-gradient(ellipse at 8% 78%, rgba(105, 91, 186, .14), transparent 34rem),
         var(--bg);
-      font-family: Tahoma, Arial, "Noto Sans Arabic", sans-serif;
+      font-family: Tahoma, "Noto Sans Arabic", "Noto Naskh Arabic", Arial, sans-serif;
       line-height: 1.75;
       -webkit-touch-callout: none;
     }
+    /* Keep casual copying and text selection off the page. */
     body, body * { -webkit-user-select: none; user-select: none; }
     img, svg { -webkit-user-drag: none; user-drag: none; }
+    [hidden] { display: none !important; }
     a:focus-visible { outline: 2px solid var(--lime); outline-offset: 4px; }
     body::before {
       position: fixed;
@@ -84,8 +86,8 @@
       box-shadow: 0 0 30px rgba(168,255,120,.08);
     }
     .brand-name { display: block; font-size: 15px; font-weight: 800; line-height: 1.3; letter-spacing: .3px; }
-    .brand-caption { display: block; margin-top: 4px; color: var(--muted); font-size: 10px; letter-spacing: 1.7px; direction: ltr; text-align: right; }
-    .official-badge { display: inline-flex; align-items: center; gap: 8px; padding: 7px 12px; border: 1px solid var(--line); border-radius: 999px; color: #c1c9d1; background: rgba(255,255,255,.025); font-size: 11px; }
+    .brand-caption { display: block; margin-top: 4px; color: var(--muted); font-size: 11px; letter-spacing: 1.7px; direction: ltr; text-align: right; }
+    .official-badge { display: inline-flex; align-items: center; gap: 8px; padding: 7px 12px; border: 1px solid var(--line); border-radius: 999px; color: #c1c9d1; background: rgba(255,255,255,.025); font-size: 12px; }
     .topbar-actions { display: flex; align-items: center; gap: 9px; margin-inline-start: auto; }
     .lang-button { min-width: 50px; min-height: 36px; padding: 0 10px; border: 1px solid rgba(168,255,120,.24); border-radius: 11px; color: var(--lime); background: rgba(168,255,120,.07); font: inherit; font-size: 11px; font-weight: 800; cursor: pointer; transition: background .18s ease, transform .18s ease; }
     .lang-button:hover { background: rgba(168,255,120,.14); transform: translateY(-1px); }
@@ -120,7 +122,7 @@
     .emblem { position: relative; display: grid; width: 144px; height: 144px; place-items: center; border: 1px solid rgba(168,255,120,.35); border-radius: 39px; color: var(--lime); background: linear-gradient(145deg, rgba(168,255,120,.16), rgba(14,20,25,.92) 68%); box-shadow: 0 0 60px rgba(168,255,120,.12), inset 0 1px 0 rgba(255,255,255,.15); transform: rotate(-8deg); }
     .emblem::before { position: absolute; inset: 9px; border: 1px solid rgba(255,255,255,.08); border-radius: 31px; content: ""; }
     .emblem span { font-size: 58px; font-weight: 900; line-height: 1; letter-spacing: -7px; transform: rotate(8deg) translateX(3px); text-shadow: 0 0 30px rgba(168,255,120,.25); }
-    .art-label { position: absolute; bottom: 18px; left: 4px; color: rgba(223,233,223,.55); font-size: 9px; letter-spacing: 3px; direction: ltr; }
+    .art-label { position: absolute; bottom: 18px; left: 4px; color: rgba(223,233,223,.62); font-size: 11px; letter-spacing: 3px; direction: ltr; }
     .section-head { display: flex; align-items: end; justify-content: space-between; gap: 16px; margin: 48px 2px 19px; }
     .section-title { margin: 0; font-size: 21px; font-weight: 800; letter-spacing: -.4px; }
     .section-caption { margin: 5px 0 0; color: var(--muted); font-size: 12px; }
@@ -139,7 +141,15 @@
     .telegram { --accent: #78caff; }
     .x { --accent: #e5edf2; }
     .email { --accent: #ffd27a; }
-    .email .platform-handle { font-size: 10px; }
+    .email .platform-handle { font-size: 12px; }
+    .copy-button {
+      flex: none; min-height: 33px; padding: 0 12px; border: 1px solid rgba(255,210,122,.34); border-radius: 11px;
+      color: #ffd27a; background: rgba(255,210,122,.08); font: inherit; font-size: 12px; font-weight: 800;
+      cursor: pointer; transition: background .18s ease, color .18s ease, border-color .18s ease;
+    }
+    .copy-button:hover { background: rgba(255,210,122,.16); }
+    .copy-button:focus-visible { outline: 2px solid var(--lime); outline-offset: 3px; }
+    .copy-button.is-copied { color: #10180d; background: var(--lime); border-color: var(--lime); }
     .card-top, .card-bottom { position: relative; z-index: 1; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
     .social-icon { display: grid; width: 46px; height: 46px; place-items: center; border: 1px solid color-mix(in srgb, var(--accent) 28%, transparent); border-radius: 15px; color: var(--accent); background: color-mix(in srgb, var(--accent) 9%, transparent); }
     .social-icon svg { width: 23px; height: 23px; }
@@ -147,11 +157,30 @@
     .arrow svg { width: 14px; height: 14px; }
     .social-card:hover .arrow { color: var(--accent); transform: translate(-2px, -2px); }
     .platform-name { display: block; font-size: 17px; font-weight: 800; }
-    .platform-handle { display: block; margin-top: 2px; color: var(--muted); font-size: 11px; direction: ltr; text-align: right; overflow-wrap: anywhere; }
+    .platform-handle { display: block; margin-top: 3px; color: var(--muted); font-size: 12px; direction: ltr; text-align: right; overflow-wrap: anywhere; text-decoration: none; }
     [dir="ltr"] .brand-caption, [dir="ltr"] .platform-handle { text-align: left; }
-    footer { display: flex; justify-content: space-between; align-items: center; gap: 15px; margin-top: 39px; padding: 19px 2px 0; border-top: 1px solid rgba(255,255,255,.075); color: #7f8b96; font-size: 10px; }
+    /* Persian (Arabic script) must not carry Latin-style tracking, which breaks joined letters. */
+    html[lang="fa"] h1,
+    html[lang="fa"] .brand-name,
+    html[lang="fa"] .eyebrow,
+    html[lang="fa"] .section-title,
+    html[lang="fa"] .footer-tag { letter-spacing: normal; }
+    html[lang="fa"] h1 .hero-name { letter-spacing: -1.2px; }
+    footer { display: flex; justify-content: space-between; align-items: center; gap: 15px; margin-top: 39px; padding: 19px 2px 0; border-top: 1px solid rgba(255,255,255,.075); color: #8b96a1; font-size: 12px; }
     .footer-brand { color: #c2c9cd; font-weight: 700; }
     .footer-tag { direction: ltr; letter-spacing: 1px; }
+    .feed-list + .feed-list { margin-top: 24px; }
+    .feed-heading { display: flex; align-items: center; gap: 10px; margin: 0 2px 13px; color: #d6dee4; font-size: 14px; font-weight: 800; }
+    .feed-heading::after { flex: 1; height: 1px; content: ""; background: var(--line); }
+    .feed-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); gap: 14px; }
+    .media-card { display: flex; flex-direction: column; overflow: hidden; border: 1px solid var(--line); border-radius: 18px; color: var(--text); background: var(--panel); text-decoration: none; transition: transform .22s ease, border-color .22s ease, background .22s ease; }
+    .media-card:hover { transform: translateY(-4px); border-color: rgba(168,255,120,.32); background: rgba(21,28,38,.96); }
+    .media-card:focus-visible { outline: 2px solid var(--lime); outline-offset: 3px; }
+    .media-thumb { display: block; aspect-ratio: 16 / 9; background: #0d131c; }
+    .media-thumb img { display: block; width: 100%; height: 100%; object-fit: cover; }
+    .media-body { display: block; padding: 13px 15px 15px; }
+    .media-title { display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 2; font-size: 14px; font-weight: 700; line-height: 1.75; }
+    .media-meta { display: block; margin-top: 6px; color: var(--muted); font-size: 12px; }
     @media (max-width: 760px) {
       .page { width: min(calc(100% - 28px), 600px); padding-top: 17px; }
       .topbar { margin-bottom: 20px; }
@@ -170,12 +199,12 @@
       footer { margin-top: 29px; }
     }
     @media (max-width: 390px) {
-      .official-badge { padding: 6px 9px; font-size: 10px; }
+      .official-badge { padding: 6px 9px; font-size: 11px; }
       .brand-mark { width: 39px; height: 39px; }
       h1 { font-size: 33px; }
       .hero { padding-right: 21px; padding-left: 21px; }
-      .section-index { font-size: 9px; letter-spacing: 1px; }
-      .section-caption { font-size: 11px; }
+      .section-index { font-size: 10px; letter-spacing: 1px; }
+      .section-caption { font-size: 12px; }
       footer { flex-direction: column; align-items: flex-start; gap: 6px; }
     }
     @media (prefers-reduced-motion: reduce) {
@@ -268,15 +297,36 @@
           <span class="card-bottom"><span><span class="platform-name">X / Twitter</span><span class="platform-handle">@MatrixTeam403</span></span></span>
         </a>
 
-        <a class="social-card email" href="mailto:matrixteam403@gmail.com" aria-label="ارسال ایمیل به Matrix Team" data-i18n-aria="emailLabel">
+        <div class="social-card email">
           <span class="card-top">
             <span class="social-icon" aria-hidden="true">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg>
             </span>
-            <span class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M7 17 17 7M7 7h10v10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <a class="arrow" href="mailto:matrixteam403@gmail.com" aria-label="ارسال ایمیل به Matrix Team" data-i18n-aria="emailLabel"><svg viewBox="0 0 24 24" fill="none"><path d="M7 17 17 7M7 7h10v10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
           </span>
-          <span class="card-bottom"><span><span class="platform-name" data-i18n="emailName">ایمیل</span><span class="platform-handle">matrixteam403@gmail.com</span></span></span>
-        </a>
+          <span class="card-bottom">
+            <span><span class="platform-name" data-i18n="emailName">ایمیل</span><a class="platform-handle" href="mailto:matrixteam403@gmail.com">matrixteam403@gmail.com</a></span>
+            <button class="copy-button" id="copyEmail" type="button" data-i18n="copyEmail">کپی ایمیل</button>
+          </span>
+        </div>
+      </div>
+    </section>
+
+    <section id="latest" aria-labelledby="latest-title" hidden>
+      <div class="section-head">
+        <div>
+          <h2 class="section-title" id="latest-title" data-i18n="latestTitle">تازه‌ترین‌ها</h2>
+          <p class="section-caption" data-i18n="latestCaption">آخرین ویدیوهای یوتیوب و ریلزهای اینستاگرام</p>
+        </div>
+        <span class="section-index">02 / LATEST</span>
+      </div>
+      <div class="feed-list" id="latestYoutube" hidden>
+        <h3 class="feed-heading" data-i18n="youtubeHeading">آخرین ویدیوها</h3>
+        <div class="feed-grid" id="youtubeGrid"></div>
+      </div>
+      <div class="feed-list" id="latestInstagram" hidden>
+        <h3 class="feed-heading" data-i18n="instagramHeading">آخرین ریلزها</h3>
+        <div class="feed-grid" id="instagramGrid"></div>
       </div>
     </section>
 
@@ -296,7 +346,10 @@
         socialCaption:'شبکه‌های اجتماعی و راه ارتباط با Matrix Team',
         youtubeLabel:'باز کردن کانال Matrix Team در یوتیوب', instagramLabel:'باز کردن صفحه Matrix Team در اینستاگرام',
         telegramLabel:'باز کردن کانال Matrix Team در تلگرام', xLabel:'باز کردن صفحه Matrix Team در X (توییتر)',
-        emailLabel:'ارسال ایمیل به Matrix Team', emailName:'ایمیل', footerLine:'لینک‌های رسمی', footerTag:'در ارتباط بمانید'
+        emailLabel:'ارسال ایمیل به Matrix Team', emailName:'ایمیل', copyEmail:'کپی ایمیل', copyEmailDone:'کپی شد', copyEmailFail:'کپی نشد',
+        footerLine:'لینک‌های رسمی', footerTag:'در ارتباط بمانید',
+        latestTitle:'تازه‌ترین‌ها', latestCaption:'آخرین ویدیوهای یوتیوب و ریلزهای اینستاگرام',
+        youtubeHeading:'آخرین ویدیوها', instagramHeading:'آخرین ریلزها'
       },
       en: {
         pageTitle:'Matrix Team | Official Links', description:'Official links and social channels for Matrix Team.',
@@ -307,7 +360,10 @@
         socialCaption:'Official social channels and ways to contact Matrix Team',
         youtubeLabel:'Open Matrix Team on YouTube', instagramLabel:'Open Matrix Team on Instagram',
         telegramLabel:'Open the Matrix Team Telegram channel', xLabel:'Open Matrix Team on X',
-        emailLabel:'Email Matrix Team', emailName:'Email', footerLine:'Official links', footerTag:'STAY CONNECTED'
+        emailLabel:'Email Matrix Team', emailName:'Email', copyEmail:'Copy email', copyEmailDone:'Copied', copyEmailFail:'Copy failed',
+        footerLine:'Official links', footerTag:'STAY CONNECTED',
+        latestTitle:'Latest drops', latestCaption:'The newest YouTube videos and Instagram reels',
+        youtubeHeading:'Latest videos', instagramHeading:'Latest reels'
       }
     };
     let currentLang = 'fa';
@@ -330,6 +386,7 @@
         const key = el.dataset.i18nAria;
         if (t[key]) el.setAttribute('aria-label', t[key]);
       });
+      if (feedCache) renderFeed(feedCache);
       const toggle = document.getElementById('languageToggle');
       toggle.textContent = currentLang === 'fa' ? 'EN' : 'فارسی';
       toggle.setAttribute('aria-label', currentLang === 'fa' ? 'Switch to English' : 'تغییر زبان به فارسی');
@@ -346,15 +403,123 @@
     });
     document.getElementById('year').textContent = new Date().getFullYear();
 
-    // Discourage casual copying; public web content can still be extracted from source or screenshots.
+    const copyButton = document.getElementById('copyEmail');
+    const contactEmail = 'matrixteam403@gmail.com';
+    let copyResetTimer;
+    function setCopyState(done) {
+      copyButton.classList.toggle('is-copied', done);
+      copyButton.textContent = done ? translations[currentLang].copyEmailDone : translations[currentLang].copyEmail;
+      copyButton.setAttribute('aria-label', copyButton.textContent);
+      if (done) {
+        clearTimeout(copyResetTimer);
+        copyResetTimer = setTimeout(() => setCopyState(false), 2000);
+      }
+    }
+    copyButton.addEventListener('click', async () => {
+      try {
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(contactEmail);
+        } else {
+          const field = document.createElement('textarea');
+          field.value = contactEmail;
+          field.setAttribute('readonly', '');
+          field.style.position = 'fixed';
+          field.style.top = '-1000px';
+          field.style.userSelect = 'text';
+          field.style.setProperty('-webkit-user-select', 'text');
+          document.body.appendChild(field);
+          field.select();
+          const copied = document.execCommand('copy');
+          field.remove();
+          if (!copied) throw new Error('copy-failed');
+        }
+        setCopyState(true);
+      } catch (_) {
+        copyButton.classList.remove('is-copied');
+        copyButton.textContent = translations[currentLang].copyEmailFail;
+        clearTimeout(copyResetTimer);
+        copyResetTimer = setTimeout(() => setCopyState(false), 2000);
+      }
+    });
+
+    // Keep casual copying and text selection off the page; the source is still public.
     document.addEventListener('copy', event => event.preventDefault());
     document.addEventListener('cut', event => event.preventDefault());
-    document.addEventListener('selectstart', event => event.preventDefault());
+    document.addEventListener('selectstart', event => {
+      // The clipboard fallback needs to select its own temporary field.
+      if (event.target instanceof HTMLTextAreaElement) return;
+      event.preventDefault();
+    });
     document.addEventListener('contextmenu', event => event.preventDefault());
     document.addEventListener('dragstart', event => event.preventDefault());
     document.addEventListener('keydown', event => {
       if ((event.ctrlKey || event.metaKey) && ['c', 'x', 'a'].includes(event.key.toLowerCase())) event.preventDefault();
     });
+
+    // Latest videos and reels, refreshed into data/feeds.json by update-feeds.yml.
+    var feedCache = null;
+    const feedSection = document.getElementById('latest');
+    const feedGroups = [
+      { key: 'youtube', wrapper: document.getElementById('latestYoutube'), grid: document.getElementById('youtubeGrid') },
+      { key: 'instagram', wrapper: document.getElementById('latestInstagram'), grid: document.getElementById('instagramGrid') }
+    ];
+    function formatFeedDate(value) {
+      if (!value) return '';
+      const date = new Date(value);
+      if (Number.isNaN(date.getTime())) return '';
+      try {
+        return date.toLocaleDateString(currentLang === 'fa' ? 'fa-IR' : 'en-US', { year: 'numeric', month: 'short', day: 'numeric' });
+      } catch (_) {
+        return date.toISOString().slice(0, 10);
+      }
+    }
+    function renderFeed(feed) {
+      let groups = 0;
+      feedGroups.forEach(({ key, wrapper, grid }) => {
+        const items = Array.isArray(feed && feed[key]) ? feed[key] : [];
+        grid.replaceChildren();
+        items.slice(0, 6).forEach(item => {
+          if (!item || !item.url) return;
+          const card = document.createElement('a');
+          card.className = 'media-card';
+          card.href = item.url;
+          card.target = '_blank';
+          card.rel = 'noopener noreferrer';
+          if (item.thumbnail) {
+            const frame = document.createElement('span');
+            frame.className = 'media-thumb';
+            const image = document.createElement('img');
+            image.src = item.thumbnail;
+            image.alt = '';
+            image.loading = 'lazy';
+            image.decoding = 'async';
+            image.referrerPolicy = 'no-referrer';
+            frame.append(image);
+            card.append(frame);
+          }
+          const body = document.createElement('span');
+          body.className = 'media-body';
+          const title = document.createElement('span');
+          title.className = 'media-title';
+          title.textContent = item.title || '';
+          body.append(title);
+          const meta = document.createElement('span');
+          meta.className = 'media-meta';
+          meta.textContent = formatFeedDate(item.published);
+          body.append(meta);
+          card.append(body);
+          grid.append(card);
+        });
+        const visible = grid.childElementCount > 0;
+        wrapper.hidden = !visible;
+        if (visible) groups += 1;
+      });
+      feedSection.hidden = groups === 0;
+    }
+    fetch('data/feeds.json', { cache: 'no-cache' })
+      .then(response => (response.ok ? response.json() : Promise.reject(new Error(String(response.status)))))
+      .then(feed => { feedCache = feed; renderFeed(feed); })
+      .catch(() => { feedSection.hidden = true; });
   </script>
 </body>
 </html>

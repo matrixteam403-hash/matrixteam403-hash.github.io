@@ -12,6 +12,16 @@ A bilingual Persian/English landing page for Matrix Team’s verified social cha
 - [Telegram](https://t.me/matrixteam403)
 - [Email / ایمیل](mailto:matrixteam403@gmail.com)
 
+## Latest videos and reels / تازه‌ترین ویدیوها و ریلزها
+
+The page shows the newest YouTube uploads and Instagram posts read from `data/feeds.json`. That file is refreshed automatically by [`update-feeds.yml`](.github/workflows/update-feeds.yml) every six hours and on demand from the Actions tab, using [`scripts/update-feeds.mjs`](scripts/update-feeds.mjs) — no dependencies and no API keys.
+
+- YouTube comes from the channel's public Atom feed, so only the handle in the workflow's `YOUTUBE_HANDLE` matters.
+- Instagram is tried from the public profile endpoint first. In practice Instagram answers anonymous requests from data-center IPs with a login wall or `429`, so set the repository variable `INSTAGRAM_RSS_URL` (Settings → Secrets and variables → Actions → Variables) to an RSS bridge for the account. Without it the Instagram group simply stays hidden.
+- If both fail, the previous items are kept and the section stays hidden instead of showing broken cards.
+
+بخش «تازه‌ترین‌ها» آخرین ویدیوهای یوتیوب و پست‌های اینستاگرام را از فایل `data/feeds.json` می‌خواند. این فایل با workflow `update-feeds.yml` هر شش ساعت (و با اجرای دستی از تب Actions) به‌روز می‌شود؛ اسکریپت `scripts/update-feeds.mjs` به هیچ وابستگی یا کلید API نیاز ندارد. یوتیوب از فید عمومی کانال خوانده می‌شود و بدون تنظیمات کار می‌کند. اینستاگرام درخواست ناشناس از IP سرورها را با دیوار لاگین یا خطای 429 رد می‌کند، پس برای ریلزها متغیر مخزن `INSTAGRAM_RSS_URL` را به یک پل RSS برای اکانت تنظیم کن؛ تا آن زمان آیتم‌های قبلی حفظ می‌شوند و بخش اینستاگرام خالی نمایش داده نمی‌شود.
+
 ## About / درباره
 
 Built with plain HTML, CSS and JavaScript; no external fonts or runtime libraries. Includes a Persian/English switch with a saved preference, responsive layout, keyboard skip link, social-sharing image, structured metadata, `robots.txt` and `sitemap.xml`.
