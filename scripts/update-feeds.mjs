@@ -94,6 +94,12 @@ async function resolveYoutubeChannelId(handle) {
   throw new Error(`could not resolve a channel id for @${handle}`);
 }
 
+// YouTube's CDN hands out sharded hosts (i1…i9) that the page does not preconnect to;
+// the canonical i.ytimg.com host serves the same images.
+function normalizeThumbnail(url) {
+  return (url || '').replace(/^https?:\/\/i\d+\.ytimg\.com\//, 'https://i.ytimg.com/');
+}
+
 async function fetchYoutube() {
   const channelId = await resolveYoutubeChannelId(YOUTUBE_HANDLE);
   const xml = await request(`https://www.youtube.com/feeds/videos.xml?channel_id=${channelId}`);
@@ -106,7 +112,7 @@ async function fetchYoutube() {
       id: videoId,
       title: cleanTitle(textOf(entry, 'title'), 'YouTube'),
       url: link || (videoId ? `https://www.youtube.com/watch?v=${videoId}` : ''),
-      thumbnail: thumbnail || (videoId ? `https://i.ytimg.com/vi/${videoId}/hqdefault.jpg` : ''),
+      thumbnail: normalizeThumbnail(thumbnail) || (videoId ? `https://i.ytimg.com/vi/${videoId}/hqdefault.jpg` : ''),
       published: toIso(textOf(entry, 'published')),
       kind: 'video',
     };

@@ -4,6 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#090c12">
+  <link rel="preconnect" href="https://i.ytimg.com">
+  <link rel="dns-prefetch" href="https://i.ytimg.com">
   <meta name="description" content="صفحه‌ی رسمی لینک‌ها و شبکه‌های اجتماعی Matrix Team | Official links and social channels.">
   <meta name="robots" content="index,follow,max-image-preview:large">
   <link rel="canonical" href="https://matrixteam403-hash.github.io/">
@@ -64,6 +66,7 @@
     body, body * { -webkit-user-select: none; user-select: none; }
     img, svg { -webkit-user-drag: none; user-drag: none; }
     [hidden] { display: none !important; }
+    .sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
     a:focus-visible { outline: 2px solid var(--lime); outline-offset: 4px; }
     body::before {
       position: fixed;
@@ -91,6 +94,7 @@
     .topbar-actions { display: flex; align-items: center; gap: 9px; margin-inline-start: auto; }
     .lang-button { min-width: 50px; min-height: 36px; padding: 0 10px; border: 1px solid rgba(168,255,120,.24); border-radius: 11px; color: var(--lime); background: rgba(168,255,120,.07); font: inherit; font-size: 11px; font-weight: 800; cursor: pointer; transition: background .18s ease, transform .18s ease; }
     .lang-button:hover { background: rgba(168,255,120,.14); transform: translateY(-1px); }
+    .lang-button:focus-visible { outline: 2px solid var(--lime); outline-offset: 3px; }
     .skip-link { position: fixed; z-index: 20; top: -60px; inset-inline-start: 12px; padding: 9px 13px; border: 1px solid rgba(168,255,120,.4); border-radius: 10px; color: #10180d; background: var(--lime); text-decoration: none; font-size: 11px; font-weight: 800; transition: top .18s ease; }
     .skip-link:focus { top: 12px; }
     .badge-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--lime); box-shadow: 0 0 12px var(--lime); }
@@ -101,8 +105,8 @@
       background: linear-gradient(118deg, rgba(19,27,36,.91), rgba(13,18,27,.90) 63%, rgba(24,32,34,.87));
       box-shadow: 0 28px 90px rgba(0,0,0,.28), inset 0 1px 0 rgba(255,255,255,.035);
     }
-    .hero::before { position: absolute; z-index: -1; content: ""; width: 390px; height: 390px; border-radius: 50%; left: -130px; top: -235px; background: rgba(168,255,120,.08); filter: blur(20px); }
-    .hero::after { position: absolute; z-index: -1; content: ""; width: 340px; height: 340px; border-radius: 50%; left: 27%; bottom: -270px; background: rgba(122,116,255,.11); filter: blur(18px); }
+    .hero::before { position: absolute; z-index: -1; content: ""; width: 390px; height: 390px; border-radius: 50%; left: -130px; top: -235px; background: radial-gradient(circle, rgba(168,255,120,.10), transparent 70%); }
+    .hero::after { position: absolute; z-index: -1; content: ""; width: 340px; height: 340px; border-radius: 50%; left: 27%; bottom: -270px; background: radial-gradient(circle, rgba(122,116,255,.13), transparent 70%); }
     .hero-copy { position: relative; z-index: 2; max-width: 590px; }
     .eyebrow { display: inline-flex; align-items: center; gap: 9px; margin: 0 0 17px; color: var(--lime); font-size: 12px; font-weight: 700; letter-spacing: .4px; }
     .eyebrow::before { content: ""; width: 23px; height: 1px; background: var(--lime); box-shadow: 0 0 10px var(--lime); }
@@ -124,6 +128,7 @@
     .emblem span { font-size: 58px; font-weight: 900; line-height: 1; letter-spacing: -7px; transform: rotate(8deg) translateX(3px); text-shadow: 0 0 30px rgba(168,255,120,.25); }
     .art-label { position: absolute; bottom: 18px; left: 4px; color: rgba(223,233,223,.62); font-size: 11px; letter-spacing: 3px; direction: ltr; }
     .section-head { display: flex; align-items: end; justify-content: space-between; gap: 16px; margin: 48px 2px 19px; }
+    .section-head > div { min-width: 0; }
     .section-title { margin: 0; font-size: 21px; font-weight: 800; letter-spacing: -.4px; }
     .section-caption { margin: 5px 0 0; color: var(--muted); font-size: 12px; }
     .section-index { color: rgba(168,255,120,.68); font-size: 11px; letter-spacing: 2px; direction: ltr; }
@@ -140,10 +145,8 @@
     .instagram { --accent: #e99aff; }
     .telegram { --accent: #78caff; }
     .x { --accent: #e5edf2; }
-    .email { --accent: #ffd27a; }
-    .email .platform-handle { font-size: 12px; }
     .copy-button {
-      flex: none; min-height: 33px; padding: 0 12px; border: 1px solid rgba(255,210,122,.34); border-radius: 11px;
+      flex: none; min-height: 38px; padding: 0 12px; border: 1px solid rgba(255,210,122,.34); border-radius: 11px;
       color: #ffd27a; background: rgba(255,210,122,.08); font: inherit; font-size: 12px; font-weight: 800;
       cursor: pointer; transition: background .18s ease, color .18s ease, border-color .18s ease;
     }
@@ -169,19 +172,43 @@
     footer { display: flex; justify-content: space-between; align-items: center; gap: 15px; margin-top: 39px; padding: 19px 2px 0; border-top: 1px solid rgba(255,255,255,.075); color: #8b96a1; font-size: 12px; }
     .footer-brand { color: #c2c9cd; font-weight: 700; }
     .footer-tag { direction: ltr; letter-spacing: 1px; }
-    .feed-list + .feed-list { margin-top: 24px; }
+    .feed-list:not([hidden]) + .feed-list:not([hidden]) { margin-top: 24px; }
     .feed-heading { display: flex; align-items: center; gap: 10px; margin: 0 2px 13px; color: #d6dee4; font-size: 14px; font-weight: 800; }
     .feed-heading::after { flex: 1; height: 1px; content: ""; background: var(--line); }
     .feed-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); gap: 14px; }
     .media-card { display: flex; flex-direction: column; overflow: hidden; border: 1px solid var(--line); border-radius: 18px; color: var(--text); background: var(--panel); text-decoration: none; transition: transform .22s ease, border-color .22s ease, background .22s ease; }
     .media-card:hover { transform: translateY(-4px); border-color: rgba(168,255,120,.32); background: rgba(21,28,38,.96); }
     .media-card:focus-visible { outline: 2px solid var(--lime); outline-offset: 3px; }
-    .media-thumb { display: block; aspect-ratio: 16 / 9; background: #0d131c; }
-    .media-thumb img { display: block; width: 100%; height: 100%; object-fit: cover; }
+    .media-thumb { position: relative; display: block; aspect-ratio: 16 / 9; overflow: hidden; background: #0d131c; }
+    .media-thumb img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; }
     .media-body { display: block; padding: 13px 15px 15px; }
     .media-title { display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 2; font-size: 14px; font-weight: 700; line-height: 1.75; }
     .media-meta { display: block; margin-top: 6px; color: var(--muted); font-size: 12px; }
+    .project-list { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
+    .project { display: flex; align-items: center; gap: 16px; padding: 17px 20px; border: 1px solid var(--line); border-radius: 18px; color: var(--text); background: var(--panel); text-decoration: none; transition: border-color .18s ease, background .18s ease, transform .18s ease; }
+    .project-index { flex: none; color: rgba(168,255,120,.6); font-size: 12px; font-weight: 800; letter-spacing: 1px; direction: ltr; }
+    .project-main { min-width: 0; flex: 1; }
+    .project-name { margin: 0; font-size: 16px; font-weight: 800; line-height: 1.5; }
+    .project-desc { margin: 3px 0 0; color: var(--muted); font-size: 13px; line-height: 1.8; }
+    .project-tag { flex: none; padding: 5px 10px; border: 1px solid var(--line); border-radius: 999px; color: #c3cdd6; font-size: 10px; font-weight: 800; letter-spacing: 1.4px; direction: ltr; }
+    .project-link { display: grid; width: 34px; height: 34px; flex: none; place-items: center; border: 1px solid var(--line); border-radius: 50%; color: #b8c2cc; transition: color .18s ease, border-color .18s ease, transform .18s ease; }
+    .project-link svg { width: 15px; height: 15px; }
+    @media (hover: hover) {
+      .project:hover { transform: translateY(-2px); border-color: rgba(168,255,120,.3); background: rgba(21,28,38,.96); }
+      .project:hover .project-link { color: var(--lime); border-color: rgba(168,255,120,.42); transform: translate(-2px, -2px); }
+    }
+    .contact-bar { display: flex; align-items: center; gap: 13px; margin-top: 12px; padding: 14px 18px; border: 1px solid var(--line); border-radius: 18px; background: var(--panel); }
+    .contact-icon { display: grid; width: 38px; height: 38px; flex: none; place-items: center; border: 1px solid rgba(255,210,122,.28); border-radius: 12px; color: #ffd27a; background: rgba(255,210,122,.08); }
+    .contact-icon svg { width: 19px; height: 19px; }
+    .contact-text { display: flex; min-width: 0; flex-direction: column; }
+    .contact-label { color: var(--muted); font-size: 11px; }
+    .contact-value { color: var(--text); font-size: 13px; text-decoration: none; direction: ltr; white-space: nowrap; }
+    .contact-value:hover { color: #ffd27a; }
+    .contact-bar .copy-button { margin-inline-start: auto; }
     @media (max-width: 760px) {
+      .project { flex-wrap: wrap; gap: 10px 14px; padding: 15px 17px; }
+      .project-tag { display: none; }
+      .contact-bar { padding: 13px 15px; }
       .page { width: min(calc(100% - 28px), 600px); padding-top: 17px; }
       .topbar { margin-bottom: 20px; }
       .hero { grid-template-columns: 1fr; min-height: initial; padding: 35px 27px 22px; border-radius: 25px; }
@@ -194,9 +221,19 @@
       .emblem span { font-size: 49px; }
       .art-label { bottom: 4px; left: 0; }
       .section-head { margin-top: 36px; }
-      .social-grid { gap: 10px; }
+      .social-grid { gap: 10px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .social-card { min-height: 128px; padding: 17px 18px; }
+      .copy-button { min-height: 40px; }
       footer { margin-top: 29px; }
+    }
+    /* Four cards in three tracks leaves one card alone; use two even tracks instead. */
+    @media (min-width: 761px) and (max-width: 899px) {
+      .social-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 430px) {
+      .contact-bar { flex-wrap: wrap; row-gap: 11px; }
+      .contact-text { flex: 1 1 auto; }
+      .contact-bar .copy-button { flex: 1 1 100%; margin-inline-start: 0; }
     }
     @media (max-width: 390px) {
       .official-badge { padding: 6px 9px; font-size: 11px; }
@@ -297,19 +334,70 @@
           <span class="card-bottom"><span><span class="platform-name">X / Twitter</span><span class="platform-handle">@MatrixTeam403</span></span></span>
         </a>
 
-        <div class="social-card email">
-          <span class="card-top">
-            <span class="social-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg>
-            </span>
-            <a class="arrow" href="mailto:matrixteam403@gmail.com" aria-label="ارسال ایمیل به Matrix Team" data-i18n-aria="emailLabel"><svg viewBox="0 0 24 24" fill="none"><path d="M7 17 17 7M7 7h10v10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-          </span>
-          <span class="card-bottom">
-            <span><span class="platform-name" data-i18n="emailName">ایمیل</span><a class="platform-handle" href="mailto:matrixteam403@gmail.com">matrixteam403@gmail.com</a></span>
-            <button class="copy-button" id="copyEmail" type="button" data-i18n="copyEmail">کپی ایمیل</button>
-          </span>
-        </div>
       </div>
+
+      <div class="contact-bar">
+        <span class="contact-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg>
+        </span>
+        <span class="contact-text">
+          <span class="contact-label" data-i18n="emailName">ایمیل</span>
+          <a class="contact-value" href="mailto:matrixteam403@gmail.com" aria-label="ارسال ایمیل به Matrix Team" data-i18n-aria="emailLabel">matrixteam403@gmail.com</a>
+        </span>
+        <button class="copy-button" id="copyEmail" type="button" data-i18n="copyEmail">کپی ایمیل</button>
+        <span class="sr-only" id="copyStatus" role="status" aria-live="polite"></span>
+      </div>
+    </section>
+
+    <section id="projects" aria-labelledby="projects-title">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title" id="projects-title" data-i18n="projectsTitle">پروژه‌ها</h2>
+          <p class="section-caption" data-i18n="projectsCaption">کارهایی که Matrix Team رویشان کار می‌کند</p>
+        </div>
+        <span class="section-index">02 / WORKS</span>
+      </div>
+      <ul class="project-list">
+        <li>
+          <a class="project" href="https://youtube.com/@matrixteam-403" target="_blank" rel="noopener noreferrer" aria-label="رفتن به پروژهٔ ویدیوهای کوتاه" data-i18n-aria="project1Label">
+            <span class="project-index" aria-hidden="true">01</span>
+            <div class="project-main">
+              <h3 class="project-name" data-i18n="project1Name">ویدیوهای کوتاه</h3>
+              <p class="project-desc" data-i18n="project1Desc">شورت‌ها و ریلزهای تیم در یوتیوب و اینستاگرام؛ از ایده تا انتشار.</p>
+            </div>
+            <span class="project-tag" aria-hidden="true">VIDEO</span>
+            <span class="project-link" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+          </a>
+        </li>
+        <li>
+          <a class="project" href="https://t.me/matrixteam403" target="_blank" rel="noopener noreferrer" aria-label="رفتن به پروژهٔ کامیونیتی" data-i18n-aria="project2Label">
+            <span class="project-index" aria-hidden="true">02</span>
+            <div class="project-main">
+              <h3 class="project-name" data-i18n="project2Name">کامیونیتی</h3>
+              <p class="project-desc" data-i18n="project2Desc">کانال تلگرام برای خبرهای تیم، پشت‌صحنه و گفت‌وگو با مخاطب‌ها.</p>
+            </div>
+            <span class="project-tag" aria-hidden="true">TELEGRAM</span>
+            <span class="project-link" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+          </a>
+        </li>
+        <li>
+          <a class="project" href="https://x.com/MatrixTeam403" target="_blank" rel="noopener noreferrer" aria-label="رفتن به پروژهٔ یادداشت‌های روزانه" data-i18n-aria="project3Label">
+            <span class="project-index" aria-hidden="true">03</span>
+            <div class="project-main">
+              <h3 class="project-name" data-i18n="project3Name">یادداشت‌های روزانه</h3>
+              <p class="project-desc" data-i18n="project3Desc">توییت‌ها، نکته‌های کوتاه و آپدیت‌های سریع تیم در X.</p>
+            </div>
+            <span class="project-tag" aria-hidden="true">X / NOTES</span>
+            <span class="project-link" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+          </a>
+        </li>
+      </ul>
     </section>
 
     <section id="latest" aria-labelledby="latest-title" hidden>
@@ -318,7 +406,7 @@
           <h2 class="section-title" id="latest-title" data-i18n="latestTitle">تازه‌ترین‌ها</h2>
           <p class="section-caption" data-i18n="latestCaption">آخرین ویدیوهای یوتیوب و ریلزهای اینستاگرام</p>
         </div>
-        <span class="section-index">02 / LATEST</span>
+        <span class="section-index">03 / LATEST</span>
       </div>
       <div class="feed-list" id="latestYoutube" hidden>
         <h3 class="feed-heading" data-i18n="youtubeHeading">آخرین ویدیوها</h3>
@@ -349,7 +437,11 @@
         emailLabel:'ارسال ایمیل به Matrix Team', emailName:'ایمیل', copyEmail:'کپی ایمیل', copyEmailDone:'کپی شد', copyEmailFail:'کپی نشد',
         footerLine:'لینک‌های رسمی', footerTag:'در ارتباط بمانید',
         latestTitle:'تازه‌ترین‌ها', latestCaption:'آخرین ویدیوهای یوتیوب و ریلزهای اینستاگرام',
-        youtubeHeading:'آخرین ویدیوها', instagramHeading:'آخرین ریلزها'
+        youtubeHeading:'آخرین ویدیوها', instagramHeading:'آخرین ریلزها',
+        projectsTitle:'پروژه‌ها', projectsCaption:'کارهایی که Matrix Team رویشان کار می‌کند',
+        project1Name:'ویدیوهای کوتاه', project1Desc:'شورت‌ها و ریلزهای تیم در یوتیوب و اینستاگرام؛ از ایده تا انتشار.', project1Label:'رفتن به پروژهٔ ویدیوهای کوتاه',
+        project2Name:'کامیونیتی', project2Desc:'کانال تلگرام برای خبرهای تیم، پشت‌صحنه و گفت‌وگو با مخاطب‌ها.', project2Label:'رفتن به پروژهٔ کامیونیتی',
+        project3Name:'یادداشت‌های روزانه', project3Desc:'توییت‌ها، نکته‌های کوتاه و آپدیت‌های سریع تیم در X.', project3Label:'رفتن به پروژهٔ یادداشت‌های روزانه'
       },
       en: {
         pageTitle:'Matrix Team | Official Links', description:'Official links and social channels for Matrix Team.',
@@ -363,7 +455,11 @@
         emailLabel:'Email Matrix Team', emailName:'Email', copyEmail:'Copy email', copyEmailDone:'Copied', copyEmailFail:'Copy failed',
         footerLine:'Official links', footerTag:'STAY CONNECTED',
         latestTitle:'Latest drops', latestCaption:'The newest YouTube videos and Instagram reels',
-        youtubeHeading:'Latest videos', instagramHeading:'Latest reels'
+        youtubeHeading:'Latest videos', instagramHeading:'Latest reels',
+        projectsTitle:'Projects', projectsCaption:'Things the Matrix Team is building',
+        project1Name:'Short-form video', project1Desc:'Team shorts and reels across YouTube and Instagram, from idea to publish.', project1Label:'Open the short-form video project',
+        project2Name:'Community', project2Desc:'A Telegram channel for team news, behind the scenes and talking with viewers.', project2Label:'Open the community project',
+        project3Name:'Daily notes', project3Desc:'Tweets, quick tips and fast team updates on X.', project3Label:'Open the daily notes project'
       }
     };
     let currentLang = 'fa';
@@ -378,18 +474,27 @@
       document.querySelector('meta[property="og:locale"]').content = currentLang === 'fa' ? 'fa_IR' : 'en_US';
       document.querySelector('meta[name="twitter:title"]').content = t.pageTitle;
       document.querySelector('meta[name="twitter:description"]').content = t.description;
-      document.querySelectorAll('[data-i18n]').forEach(el => {
-        const key = el.dataset.i18n;
-        if (t[key]) el.textContent = t[key];
-      });
-      document.querySelectorAll('[data-i18n-aria]').forEach(el => {
-        const key = el.dataset.i18nAria;
-        if (t[key]) el.setAttribute('aria-label', t[key]);
+      document.querySelectorAll('[data-i18n], [data-i18n-aria]').forEach(el => {
+        const textKey = el.dataset.i18n;
+        if (textKey && t[textKey]) el.textContent = t[textKey];
+        const ariaKey = el.dataset.i18nAria;
+        if (ariaKey && t[ariaKey]) el.setAttribute('aria-label', t[ariaKey]);
       });
       if (feedCache) renderFeed(feedCache);
+      const copy = document.getElementById('copyEmail');
+      if (copy) copy.setAttribute('aria-label', copy.textContent);
       const toggle = document.getElementById('languageToggle');
       toggle.textContent = currentLang === 'fa' ? 'EN' : 'فارسی';
-      toggle.setAttribute('aria-label', currentLang === 'fa' ? 'Switch to English' : 'تغییر زبان به فارسی');
+      toggle.setAttribute('aria-label', currentLang === 'fa' ? 'Switch to English' : 'Switch to Persian');
+      const year = document.getElementById('year');
+      if (year) {
+        const now = new Date();
+        try {
+          year.textContent = now.toLocaleDateString(currentLang === 'fa' ? 'fa-IR' : 'en-US', { year: 'numeric' });
+        } catch (_) {
+          year.textContent = String(now.getFullYear());
+        }
+      }
     }
     try {
       const saved = localStorage.getItem('matrix-team-language');
@@ -401,15 +506,15 @@
       try { localStorage.setItem('matrix-team-language', currentLang); } catch (_) {}
       renderLanguage();
     });
-    document.getElementById('year').textContent = new Date().getFullYear();
-
     const copyButton = document.getElementById('copyEmail');
+    const copyStatus = document.getElementById('copyStatus');
     const contactEmail = 'matrixteam403@gmail.com';
     let copyResetTimer;
     function setCopyState(done) {
       copyButton.classList.toggle('is-copied', done);
       copyButton.textContent = done ? translations[currentLang].copyEmailDone : translations[currentLang].copyEmail;
       copyButton.setAttribute('aria-label', copyButton.textContent);
+      if (copyStatus) copyStatus.textContent = done ? translations[currentLang].copyEmailDone : '';
       if (done) {
         clearTimeout(copyResetTimer);
         copyResetTimer = setTimeout(() => setCopyState(false), 2000);
@@ -437,20 +542,32 @@
       } catch (_) {
         copyButton.classList.remove('is-copied');
         copyButton.textContent = translations[currentLang].copyEmailFail;
+        if (copyStatus) copyStatus.textContent = translations[currentLang].copyEmailFail;
         clearTimeout(copyResetTimer);
         copyResetTimer = setTimeout(() => setCopyState(false), 2000);
       }
     });
 
     // Keep casual copying and text selection off the page; the source is still public.
-    document.addEventListener('copy', event => event.preventDefault());
-    document.addEventListener('cut', event => event.preventDefault());
+    document.addEventListener('copy', event => {
+      // The clipboard fallback copies from its own temporary textarea.
+      if (event.target instanceof HTMLTextAreaElement) return;
+      event.preventDefault();
+    });
+    document.addEventListener('cut', event => {
+      if (event.target instanceof HTMLTextAreaElement) return;
+      event.preventDefault();
+    });
     document.addEventListener('selectstart', event => {
       // The clipboard fallback needs to select its own temporary field.
       if (event.target instanceof HTMLTextAreaElement) return;
       event.preventDefault();
     });
-    document.addEventListener('contextmenu', event => event.preventDefault());
+    document.addEventListener('contextmenu', event => {
+      // Links keep their menu (copy link address, open in new tab); page text stays blocked.
+      if (event.target instanceof Element && event.target.closest('a')) return;
+      event.preventDefault();
+    });
     document.addEventListener('dragstart', event => event.preventDefault());
     document.addEventListener('keydown', event => {
       if ((event.ctrlKey || event.metaKey) && ['c', 'x', 'a'].includes(event.key.toLowerCase())) event.preventDefault();
@@ -491,8 +608,11 @@
             const image = document.createElement('img');
             image.src = item.thumbnail;
             image.alt = '';
+            image.width = 480;
+            image.height = 270;
             image.loading = 'lazy';
             image.decoding = 'async';
+            image.fetchPriority = 'low';
             image.referrerPolicy = 'no-referrer';
             frame.append(image);
             card.append(frame);
@@ -516,10 +636,15 @@
       });
       feedSection.hidden = groups === 0;
     }
-    fetch('data/feeds.json', { cache: 'no-cache' })
-      .then(response => (response.ok ? response.json() : Promise.reject(new Error(String(response.status)))))
-      .then(feed => { feedCache = feed; renderFeed(feed); })
-      .catch(() => { feedSection.hidden = true; });
+    // Fetch after first paint so the feed never competes with the initial render.
+    function loadFeed() {
+      fetch('data/feeds.json')
+        .then(response => (response.ok ? response.json() : Promise.reject(new Error(String(response.status)))))
+        .then(feed => { feedCache = feed; renderFeed(feed); })
+        .catch(() => { feedSection.hidden = true; });
+    }
+    if ('requestIdleCallback' in window) requestIdleCallback(loadFeed, { timeout: 800 });
+    else setTimeout(loadFeed, 200);
   </script>
 </body>
 </html>
