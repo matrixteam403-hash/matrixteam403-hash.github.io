@@ -123,17 +123,51 @@
     .hero-stats > div { display: flex; flex-direction: column; gap: 2px; }
     .stat-value { color: var(--lime); font-size: clamp(22px, 2.6vw, 29px); font-weight: 900; line-height: 1.2; letter-spacing: -.5px; }
     .stat-label { color: var(--muted); font-size: 11.5px; }
-    .hero-art { position: relative; display: grid; min-height: 260px; place-items: center; }
-    .orbit { position: absolute; width: min(280px, 75vw); aspect-ratio: 1; border: 1px solid rgba(168,255,120,.16); border-radius: 50%; transform: rotate(-25deg) scaleY(.65); }
-    .orbit::before, .orbit::after { position: absolute; content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--lime); box-shadow: 0 0 18px var(--lime); }
-    .orbit::before { top: 18%; right: 16%; }
-    .orbit::after { bottom: 21%; left: 12%; width: 5px; height: 5px; background: var(--cyan); box-shadow: 0 0 15px var(--cyan); }
-    .orbit.orbit-two { width: 220px; border-color: rgba(183,161,255,.18); transform: rotate(56deg) scaleY(.72); }
-    .orbit.orbit-two::before { top: 75%; right: 1%; width: 5px; height: 5px; background: var(--purple); box-shadow: 0 0 15px var(--purple); }
-    .emblem { position: relative; display: grid; width: 144px; height: 144px; place-items: center; border: 1px solid rgba(168,255,120,.35); border-radius: 39px; color: var(--lime); background: linear-gradient(145deg, rgba(168,255,120,.16), rgba(14,20,25,.92) 68%); box-shadow: 0 0 60px rgba(168,255,120,.12), inset 0 1px 0 rgba(255,255,255,.15); transform: rotate(-8deg); }
-    .emblem::before { position: absolute; inset: 9px; border: 1px solid rgba(255,255,255,.08); border-radius: 31px; content: ""; }
-    .emblem span { font-size: 58px; font-weight: 900; line-height: 1; letter-spacing: -7px; transform: rotate(8deg) translateX(3px); text-shadow: 0 0 30px rgba(168,255,120,.25); }
+    .hero-art { position: relative; display: grid; min-height: 300px; place-items: center; perspective: 900px; perspective-origin: 50% 45%; transform-style: preserve-3d; }
+    .orbit {
+      position: absolute; z-index: 0; width: min(290px, 75vw); aspect-ratio: 1; border: 1px solid rgba(168,255,120,.16);
+      border-top-color: rgba(168,255,120,.86); border-right-color: rgba(120,231,226,.48); border-radius: 50%;
+      box-shadow: 0 0 24px rgba(168,255,120,.06); transform: rotateX(67deg) rotateY(-12deg) rotateZ(0deg);
+      transform-style: preserve-3d; backface-visibility: visible; animation: orbit-spin 16s linear infinite; will-change: transform;
+    }
+    .orbit::before, .orbit::after { position: absolute; content: ""; width: 8px; height: 8px; border-radius: 50%; transform: translateZ(7px); }
+    .orbit::before { top: calc(50% - 4px); right: -4px; background: var(--lime); box-shadow: 0 0 18px var(--lime); }
+    .orbit::after { top: -2.5px; left: calc(50% - 2.5px); width: 5px; height: 5px; background: var(--cyan); box-shadow: 0 0 15px var(--cyan); }
+    .orbit.orbit-two {
+      z-index: 1; width: 220px; border-color: rgba(183,161,255,.16); border-bottom-color: rgba(183,161,255,.9);
+      border-left-color: rgba(120,231,226,.46); box-shadow: 0 0 26px rgba(183,161,255,.08);
+      transform: rotateY(68deg) rotateX(17deg) rotateZ(0deg); animation: orbit-spin-reverse 11s linear infinite;
+    }
+    .orbit.orbit-two::before { top: auto; right: calc(50% - 2.5px); bottom: -2.5px; width: 5px; height: 5px; background: var(--purple); box-shadow: 0 0 15px var(--purple); }
+    .orbit.orbit-two::after { top: calc(50% - 2.5px); left: -2.5px; background: var(--cyan); }
+    .emblem {
+      position: relative; z-index: 2; display: grid; width: 144px; height: 144px; place-items: center;
+      border: 1px solid rgba(168,255,120,.4); border-radius: 39px; color: var(--lime);
+      background: linear-gradient(145deg, rgba(168,255,120,.2), rgba(14,20,25,.95) 68%);
+      box-shadow: 0 24px 54px rgba(0,0,0,.46), 0 0 60px rgba(168,255,120,.16), inset 0 1px 0 rgba(255,255,255,.2);
+      transform: rotateX(-14deg) rotateY(18deg) rotateZ(-7deg); transform-style: preserve-3d;
+      animation: emblem-float 5.4s ease-in-out infinite; will-change: transform;
+    }
+    .emblem::before { position: absolute; z-index: 2; inset: 9px; border: 1px solid rgba(255,255,255,.1); border-radius: 31px; content: ""; transform: translateZ(12px); }
+    .emblem::after {
+      position: absolute; z-index: 1; inset: 0; border: 1px solid rgba(168,255,120,.22); border-radius: 39px;
+      content: ""; background: linear-gradient(145deg, rgba(168,255,120,.24), rgba(10,15,20,.98) 70%);
+      box-shadow: 0 18px 30px rgba(0,0,0,.45); transform: translate3d(0, 11px, -18px);
+    }
+    .emblem span { position: relative; z-index: 3; font-size: 58px; font-weight: 900; line-height: 1; letter-spacing: -7px; transform: translateZ(25px); text-shadow: 0 0 30px rgba(168,255,120,.38); }
     .art-label { position: absolute; bottom: 18px; left: 4px; color: rgba(223,233,223,.62); font-size: 11px; letter-spacing: 3px; direction: ltr; }
+    @keyframes orbit-spin {
+      from { transform: rotateX(67deg) rotateY(-12deg) rotateZ(0deg); }
+      to { transform: rotateX(67deg) rotateY(-12deg) rotateZ(360deg); }
+    }
+    @keyframes orbit-spin-reverse {
+      from { transform: rotateY(68deg) rotateX(17deg) rotateZ(0deg); }
+      to { transform: rotateY(68deg) rotateX(17deg) rotateZ(-360deg); }
+    }
+    @keyframes emblem-float {
+      0%, 100% { transform: rotateX(-14deg) rotateY(18deg) rotateZ(-7deg) translateY(0); }
+      50% { transform: rotateX(-20deg) rotateY(25deg) rotateZ(-4deg) translateY(-9px); }
+    }
     .section-head { display: flex; align-items: end; justify-content: space-between; gap: 16px;       margin: 48px 2px 19px; }
     .section-head > div { min-width: 0; }
     .section-title { margin: 0; font-size: 21px; font-weight: 800; letter-spacing: -.4px; }
@@ -258,11 +292,12 @@
       .topbar { margin-bottom: 20px; }
       .hero { grid-template-columns: 1fr; min-height: initial; padding: 35px 27px 22px; border-radius: 25px; }
       .hero-copy { max-width: none; }
-      .hero-art { min-height: 215px; margin-top: 6px; }
+      .hero-art { min-height: 250px; margin-top: 6px; }
       .orbit { width: 225px; }
       .orbit.orbit-two { width: 180px; }
       .emblem { width: 116px; height: 116px; border-radius: 33px; }
       .emblem::before { border-radius: 25px; }
+      .emblem::after { border-radius: 33px; }
       .emblem span { font-size: 49px; }
       .art-label { bottom: 4px; left: 0; }
       .section-head { margin-top: 36px; }
@@ -307,6 +342,7 @@
     }
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
+      .orbit, .emblem { animation: none !important; }
     }
   </style>
 </head>
