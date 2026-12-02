@@ -60,8 +60,11 @@
         var(--bg);
       font-family: Tahoma, "Noto Sans Arabic", "Noto Naskh Arabic", Arial, sans-serif;
       line-height: 1.75;
+      -webkit-touch-callout: none;
     }
-    ::selection { color: #10180d; background: var(--lime); }
+    /* Disable page-text copying while preserving the dedicated email-copy button. */
+    body, body * { -webkit-user-select: none; user-select: none; }
+    img, svg { -webkit-user-drag: none; user-drag: none; }
     [hidden] { display: none !important; }
     .icon-sprite { position: absolute; width: 0; height: 0; overflow: hidden; }
     .sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
@@ -119,10 +122,6 @@
     .ghost-link { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; color: #cbd4dd; font-size: 13px; font-weight: 700; text-decoration: none; transition: color .18s ease; }
     .ghost-link::before { width: 6px; height: 6px; content: ""; border-right: 1.6px solid currentColor; border-bottom: 1.6px solid currentColor; transform: rotate(45deg) translate(-1px, -1px); }
     .ghost-link:hover { color: var(--lime); }
-    .hero-stats { display: flex; flex-wrap: wrap; gap: 16px clamp(22px, 4vw, 46px); margin-top: 29px; padding-top: 23px; border-top: 1px solid rgba(255,255,255,.07); }
-    .hero-stats > div { display: flex; flex-direction: column; gap: 2px; }
-    .stat-value { color: var(--lime); font-size: clamp(22px, 2.6vw, 29px); font-weight: 900; line-height: 1.2; letter-spacing: -.5px; }
-    .stat-label { color: var(--muted); font-size: 11.5px; }
     .hero-art { position: relative; display: grid; min-height: 300px; place-items: center; perspective: 900px; perspective-origin: 50% 45%; transform-style: preserve-3d; }
     .orbit {
       position: absolute; z-index: 0; width: min(290px, 75vw); aspect-ratio: 1; border: 1px solid rgba(168,255,120,.16);
@@ -379,11 +378,6 @@
           </a>
           <a class="ghost-link" href="#projects" data-i18n="moreCta">بیشتر ببین</a>
         </div>
-        <div class="hero-stats">
-          <div><span class="stat-value">3+</span><span class="stat-label" data-i18n="statProjects">پروژه فعال</span></div>
-          <div><span class="stat-value">4</span><span class="stat-label" data-i18n="statPlatforms">پلتفرم</span></div>
-          <div><span class="stat-value">∞</span><span class="stat-label" data-i18n="statMembers">عضو کامیونیتی</span></div>
-        </div>
       </div>
       <div class="hero-art" aria-hidden="true">
         <div class="orbit"></div>
@@ -629,7 +623,7 @@
         skip:'رفتن به محتوای اصلی', brandLabel:'Matrix Team، صفحه اصلی', officialBadge:'صفحه‌ی رسمی لینک‌ها',
         eyebrow:'به دنیای ما خوش اومدی', heroLead:'همه‌ی مسیرهای', heroTail:'، یک‌جا.',
         heroText:'ما یک تیم خلاق هستیم که محتوا تولید می‌کنیم، جامعه می‌سازیم و ایده‌ها رو به واقعیت تبدیل می‌کنیم. از اینجا به ما متصل شو.',
-        youtubeCta:'کانال یوتیوب ما', moreCta:'بیشتر ببین', statProjects:'پروژه فعال', statPlatforms:'پلتفرم', statMembers:'عضو کامیونیتی', socialTitle:'از اینجا پیدامون کن',
+        youtubeCta:'کانال یوتیوب ما', moreCta:'بیشتر ببین', socialTitle:'از اینجا پیدامون کن',
         socialCaption:'شبکه‌های اجتماعی و راه ارتباط با Matrix Team',
         youtubeLabel:'باز کردن کانال Matrix Team در یوتیوب', instagramLabel:'باز کردن صفحه Matrix Team در اینستاگرام',
         telegramLabel:'باز کردن کانال Matrix Team در تلگرام', xLabel:'باز کردن صفحه Matrix Team در X (توییتر)',
@@ -649,7 +643,7 @@
         skip:'Skip to main content', brandLabel:'Matrix Team home', officialBadge:'Official links',
         eyebrow:'WELCOME TO OUR COMMUNITY', heroLead:'All our channels', heroTail:'— together.',
         heroText:'We are a small creative team making content, building a community and turning ideas into reality. Connect with us from here.',
-        youtubeCta:'Our YouTube channel', moreCta:'See more', statProjects:'active projects', statPlatforms:'platforms', statMembers:'community members', socialTitle:'Find us here',
+        youtubeCta:'Our YouTube channel', moreCta:'See more', socialTitle:'Find us here',
         socialCaption:'Official social channels and ways to contact Matrix Team',
         youtubeLabel:'Open Matrix Team on YouTube', instagramLabel:'Open Matrix Team on Instagram',
         telegramLabel:'Open the Matrix Team Telegram channel', xLabel:'Open Matrix Team on X',
@@ -852,6 +846,27 @@
         clearTimeout(copyResetTimer);
         copyResetTimer = setTimeout(() => setCopyState(false), 2000);
       }
+    });
+
+    document.addEventListener('copy', event => {
+      if (event.target instanceof HTMLTextAreaElement) return;
+      event.preventDefault();
+    });
+    document.addEventListener('cut', event => {
+      if (event.target instanceof HTMLTextAreaElement) return;
+      event.preventDefault();
+    });
+    document.addEventListener('selectstart', event => {
+      if (event.target instanceof HTMLTextAreaElement) return;
+      event.preventDefault();
+    });
+    document.addEventListener('contextmenu', event => {
+      if (event.target instanceof Element && event.target.closest('a')) return;
+      event.preventDefault();
+    });
+    document.addEventListener('dragstart', event => event.preventDefault());
+    document.addEventListener('keydown', event => {
+      if ((event.ctrlKey || event.metaKey) && ['c', 'x', 'a'].includes(event.key.toLowerCase())) event.preventDefault();
     });
 
     refreshRepoDates();
