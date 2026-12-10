@@ -343,7 +343,18 @@
       *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
       .orbit, .emblem { animation: none !important; }
     }
-  </style>
+  
+/* Matrix Links reference-inspired refresh */
+:root{--bg:#080b10;--panel:rgba(16,23,30,.76);--panel-strong:#111820;--text:#eef2ee;--muted:#87939a;--line:rgba(152,175,180,.15);--lime:#b9ff41}
+body{background:radial-gradient(ellipse at 88% 4%,rgba(35,109,100,.12),transparent 34rem),radial-gradient(ellipse at 5% 65%,rgba(33,55,103,.10),transparent 35rem),#080b10}
+body,body *{-webkit-user-select:auto;user-select:auto}.page{width:min(1120px,calc(100% - 48px));padding-top:20px}.topbar{min-height:60px;margin-bottom:8px}.brand{direction:ltr}.brand-mark{width:36px;height:36px;border-radius:11px;transform:rotate(-7deg);font-size:16px;letter-spacing:-1px}.brand-caption{text-align:left;font:9px monospace;letter-spacing:.14em}.brand-name{font-size:12px}.quick-nav{display:flex;gap:25px;margin-inline-start:auto}.quick-nav a{font-size:12px;color:#9ba8a7;text-decoration:none}.quick-nav a:hover{color:var(--lime)}.topbar-actions{margin-inline-start:0}.official-badge{background:none;border:0;font-size:11px;color:#a8b8ae}.lang-button{min-height:38px;border-radius:8px}
+.hero{min-height:415px;border-radius:21px;grid-template-columns:1.12fr .88fr;padding:65px 68px;background:radial-gradient(circle at 20% 48%,rgba(41,83,63,.26),transparent 26%),radial-gradient(circle at 86% 15%,rgba(40,86,87,.22),transparent 34%),linear-gradient(115deg,#111b1e,#0e161c 40%,#0b1018);border-color:rgba(115,143,146,.2)}.hero::after{display:none}.hero h1{font-size:clamp(40px,5.3vw,65px);line-height:1.35;letter-spacing:-.055em}.hero h1 .hero-name{background:none;color:#b9ff41;filter:none;text-shadow:0 0 22px #b9ff4124}.hero-text{font-size:14px;color:#a4afb1}.primary-link{border-radius:9px;min-height:43px;background:#b9ff41;color:#121b10}.hero-art{min-height:250px}.emblem{width:110px;height:110px;border-radius:31px;transform:rotate(-8deg);animation:none}.emblem:before{inset:-8px;border-radius:34px}.emblem:after{display:none}.emblem span{font:800 41px monospace;letter-spacing:0;transform:rotate(8deg)}.orbit{width:280px;height:100px;aspect-ratio:auto;transform:rotate(-21deg);animation:none;border:1px solid rgba(134,195,174,.22)}.orbit.orbit-two{width:215px;height:64px;transform:rotate(33deg);animation:none;border:1px solid rgba(134,195,174,.16)}.orbit:after,.orbit-two:after{display:none}.art-label{bottom:2px;font:8px monospace;letter-spacing:.2em}
+section:not(.hero){padding-top:75px}.section-head{margin-bottom:23px}.section-title{font-size:25px}.section-index{font:10px monospace;letter-spacing:.14em;color:#687773}.social-card{border-radius:13px;background:linear-gradient(145deg,rgba(24,34,42,.92),rgba(13,18,27,.86))}.project,.repo{border-radius:11px;background:rgba(15,21,29,.64)}.project:hover,.repo:hover{border-color:rgba(185,255,65,.32)}
+.site-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.site-card{display:flex;flex-direction:column;gap:8px;min-width:0;min-height:160px;border:1px solid var(--line);border-radius:13px;padding:16px;background:linear-gradient(145deg,rgba(24,34,42,.92),rgba(13,18,27,.86));text-decoration:none;transition:transform .2s,border-color .2s}.site-card:hover{transform:translateY(-4px);border-color:rgba(185,255,65,.4)}.site-card-head{display:flex;align-items:center;justify-content:space-between;color:#b9ff41}.site-id{font:10px monospace;color:#718482}.site-card-head svg{width:17px;height:17px}.site-card strong{direction:ltr;text-align:left;font:700 14px/1.5 system-ui;overflow-wrap:anywhere}.site-card>span:not(.site-card-head){font-size:11px;color:#a0aeac}.site-card small{margin-top:auto;direction:ltr;text-align:left;color:#677777;font:10px monospace;overflow-wrap:anywhere}
+@media(max-width:800px){.page{width:min(100% - 30px,620px)}.quick-nav{display:none}.official-badge{display:none}.topbar-actions{margin-inline-start:auto}.hero{padding:38px 25px;min-height:0;grid-template-columns:1fr}.hero-art{display:none}.hero h1{font-size:clamp(34px,8vw,48px)}section:not(.hero){padding-top:55px}.site-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:380px){.site-grid{grid-template-columns:1fr}.hero h1{font-size:32px}}
+
+</style>
 </head>
 <body>
   <svg class="icon-sprite" aria-hidden="true" focusable="false">
@@ -360,7 +371,7 @@
           <span class="brand-caption">OFFICIAL LINKS</span>
         </span>
       </a>
-      <div class="topbar-actions">
+      <nav class="quick-nav" aria-label="بخش‌های صفحه"><a href="#connect" data-i18n="navConnect">ارتباط</a><a href="#websites" data-i18n="navSites">سایت‌ها</a><a href="#opensource" data-i18n="navGit">گیت‌هاب</a></nav><div class="topbar-actions">
         <span class="official-badge"><span class="badge-dot" aria-hidden="true"></span><span data-i18n="officialBadge">صفحه‌ی رسمی لینک‌ها</span></span>
         <button class="lang-button" id="languageToggle" type="button" aria-label="Switch to English">EN</button>
       </div>
@@ -387,7 +398,7 @@
       </div>
     </section>
 
-    <section aria-labelledby="social-title">
+    <section id="connect" aria-labelledby="social-title">
       <div class="section-head">
         <div>
           <h2 class="section-title" id="social-title" data-i18n="socialTitle">از اینجا پیدامون کن</h2>
@@ -521,13 +532,14 @@
       </div>
     </section>
 
+<section id="websites" aria-labelledby="sites-title"><div class="section-head"><div><h2 class="section-title" id="sites-title" data-i18n="sitesTitle">سایت‌های Matrix Team</h2><p class="section-caption" data-i18n="sitesCaption">مجموعه‌ای از پروژه‌ها و ابزارهای آنلاین تیم، یک‌جا.</p></div><span class="section-index">04 / WEBSITES</span></div><div class="site-grid"><a class="site-card" href="https://matrixteam403-hash.github.io/server-directory/" target="_blank" rel="noopener noreferrer"><span class="site-card-head"><span class="site-id">01</span><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="#icon-arrow-up-right"></use></svg></span><strong dir="ltr">ServerBook</strong><span data-i18n="siteDesc1">راهنمای سرور و سرویس‌های ابری</span><small dir="ltr">server-directory ↗</small></a><a class="site-card" href="https://matrixteam403-hash.github.io/wallpaper-directory/" target="_blank" rel="noopener noreferrer"><span class="site-card-head"><span class="site-id">02</span><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="#icon-arrow-up-right"></use></svg></span><strong dir="ltr">Wall Gallery</strong><span data-i18n="siteDesc2">فهرست منابع والپیپر</span><small dir="ltr">wallpaper-directory ↗</small></a><a class="site-card" href="https://matrixteam403-hash.github.io/ai-api-directory/" target="_blank" rel="noopener noreferrer"><span class="site-card-head"><span class="site-id">03</span><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="#icon-arrow-up-right"></use></svg></span><strong dir="ltr">AI API Directory</strong><span data-i18n="siteDesc3">راهنمای ارائه‌دهندگان API هوش مصنوعی</span><small dir="ltr">ai-api-directory ↗</small></a><a class="site-card" href="https://matrixteam403-hash.github.io/temp-mail-directory/" target="_blank" rel="noopener noreferrer"><span class="site-card-head"><span class="site-id">04</span><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="#icon-arrow-up-right"></use></svg></span><strong dir="ltr">Temp Mail Directory</strong><span data-i18n="siteDesc4">دایرکتوری سرویس‌های ایمیل موقت</span><small dir="ltr">temp-mail-directory ↗</small></a><a class="site-card" href="https://matrixteam403-hash.github.io/v2ray-sub/" target="_blank" rel="noopener noreferrer"><span class="site-card-head"><span class="site-id">05</span><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="#icon-arrow-up-right"></use></svg></span><strong dir="ltr">Matrix Sub</strong><span data-i18n="siteDesc5">فهرست اشتراک‌ها و ابزار بررسی</span><small dir="ltr">v2ray-sub ↗</small></a><a class="site-card" href="https://matrixteam403-hash.github.io/iran-logo-kit/" target="_blank" rel="noopener noreferrer"><span class="site-card-head"><span class="site-id">06</span><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="#icon-arrow-up-right"></use></svg></span><strong dir="ltr">Iran Logo Kit</strong><span data-i18n="siteDesc6">گالری لوگوهای برند ایرانی</span><small dir="ltr">iran-logo-kit ↗</small></a><a class="site-card" href="https://matrixteam403-hash.github.io/global-icon-kit/" target="_blank" rel="noopener noreferrer"><span class="site-card-head"><span class="site-id">07</span><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="#icon-arrow-up-right"></use></svg></span><strong dir="ltr">Global Icon Kit</strong><span data-i18n="siteDesc7">گالری آیکون‌های متن‌باز</span><small dir="ltr">global-icon-kit ↗</small></a></div></section>
     <section id="opensource" aria-labelledby="opensource-title">
       <div class="section-head">
         <div>
           <h2 class="section-title" id="opensource-title" data-i18n="opensourceTitle">پروژه‌های عمومی</h2>
           <p class="section-caption" data-i18n="opensourceCaption">همه‌ی مخزن‌های عمومی تیم روی گیت‌هاب؛ همیشه به‌روز</p>
         </div>
-        <span class="section-index">04 / GITHUB</span>
+        <span class="section-index">05 / GITHUB</span>
       </div>
       <ul class="repo-list" id="repoList">
         <li>
@@ -620,6 +632,7 @@
     const translations = {
       fa: {
         pageTitle:'Matrix Team | لینک‌های رسمی', description:'صفحه‌ی رسمی لینک‌ها و شبکه‌های اجتماعی Matrix Team.',
+        navConnect:'ارتباط', navSites:'سایت‌ها', navGit:'گیت‌هاب', sitesTitle:'سایت‌های Matrix Team', sitesCaption:'مجموعه‌ای از پروژه‌ها و ابزارهای آنلاین تیم، یک‌جا.', siteDesc1:'راهنمای سرور و سرویس‌های ابری', siteDesc2:'فهرست منابع والپیپر', siteDesc3:'راهنمای ارائه‌دهندگان API هوش مصنوعی', siteDesc4:'دایرکتوری سرویس‌های ایمیل موقت', siteDesc5:'فهرست اشتراک‌ها و ابزار بررسی', siteDesc6:'گالری لوگوهای برند ایرانی', siteDesc7:'گالری آیکون‌های متن‌باز',
         skip:'رفتن به محتوای اصلی', brandLabel:'Matrix Team، صفحه اصلی', officialBadge:'صفحه‌ی رسمی لینک‌ها',
         eyebrow:'به دنیای ما خوش اومدی', heroLead:'همه‌ی مسیرهای', heroTail:'، یک‌جا.',
         heroText:'ما یک تیم خلاق هستیم که محتوا تولید می‌کنیم، جامعه می‌سازیم و ایده‌ها رو به واقعیت تبدیل می‌کنیم. از اینجا به ما متصل شو.',
@@ -640,6 +653,7 @@
       },
       en: {
         pageTitle:'Matrix Team | Official Links', description:'Official links and social channels for Matrix Team.',
+        navConnect:'Connect', navSites:'Websites', navGit:'GitHub', sitesTitle:'Matrix Team websites', sitesCaption:'Our online projects and tools, in one place.', siteDesc1:'Cloud server and hosting directory', siteDesc2:'Wallpaper resource directory', siteDesc3:'AI API provider directory', siteDesc4:'Temporary email directory', siteDesc5:'Subscription directory and checker', siteDesc6:'Iranian brand logo gallery', siteDesc7:'Open-source icon gallery',
         skip:'Skip to main content', brandLabel:'Matrix Team home', officialBadge:'Official links',
         eyebrow:'WELCOME TO OUR COMMUNITY', heroLead:'All our channels', heroTail:'— together.',
         heroText:'We are a small creative team making content, building a community and turning ideas into reality. Connect with us from here.',
