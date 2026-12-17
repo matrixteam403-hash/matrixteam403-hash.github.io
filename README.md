@@ -2,7 +2,7 @@
 
 A bilingual Persian/English landing page for Matrix Team’s verified social channels and contact details. / صفحه‌ی دوزبانه‌ی فارسی و انگلیسی برای دسترسی به شبکه‌های اجتماعی و راه‌های ارتباط رسمی Matrix Team.
 
-**Website / وب‌سایت:** https://matrixteam403-hash.github.io/
+**Website / وب‌سایت:** https://matrixteam.cv/
 
 ## Official channels / شبکه‌های رسمی
 
@@ -16,7 +16,7 @@ A bilingual Persian/English landing page for Matrix Team’s verified social cha
 
 The page shows the newest YouTube uploads and Instagram posts read from `data/feeds.json`. That file is refreshed automatically by [`update-feeds.yml`](.github/workflows/update-feeds.yml) every six hours and on demand from the Actions tab, using [`scripts/update-feeds.mjs`](scripts/update-feeds.mjs) — no dependencies and no API keys.
 
-- YouTube comes from the channel's public Atom feed, so only the handle in the workflow's `YOUTUBE_HANDLE` matters.
+- YouTube comes from the channel's public Atom feed. The workflow sets `YOUTUBE_CHANNEL_ID` for the channel; if the handle lookup fails, the script falls back to that id and retries temporary 5xx/429 errors. Thumbnails use `hq720` and fall back to `hqdefault` in the page if a video has no HD still.
 - Instagram is tried from the public profile endpoint first. In practice Instagram answers anonymous requests from data-center IPs with a login wall or `429`, so set the repository variable `INSTAGRAM_RSS_URL` (Settings → Secrets and variables → Actions → Variables) to an RSS bridge for the account. Without it the Instagram group simply stays hidden.
 - If both fail, the previous items are kept and the section stays hidden instead of showing broken cards.
 

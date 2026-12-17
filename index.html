@@ -220,11 +220,12 @@
     html[lang="fa"] h1 .hero-name { letter-spacing: -1.2px; }
     footer { display: flex; justify-content: space-between; align-items: center; gap: 15px; margin-top: 39px; padding: 19px 2px 0; border-top: 1px solid rgba(255,255,255,.075); color: #8b96a1; font-size: 12px; }
     .footer-brand { color: #c2c9cd; font-weight: 700; }
-    .footer-tag { direction: ltr; letter-spacing: 1px; }
+    .footer-tag { letter-spacing: 1px; }
+    [dir="ltr"] .footer-tag { direction: ltr; }
     .feed-list:not([hidden]) + .feed-list:not([hidden]) { margin-top: 24px; }
     .feed-heading { display: flex; align-items: center; gap: 10px; margin: 0 2px 13px; color: #d6dee4; font-size: 14px; font-weight: 800; }
     .feed-heading::after { flex: 1; height: 1px; content: ""; background: var(--line); }
-    .feed-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); gap: 14px; }
+    .feed-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
     .media-card { display: flex; flex-direction: column; overflow: hidden; border: 1px solid var(--line); border-radius: 18px; color: var(--text); background: var(--panel); text-decoration: none; transition: transform .22s ease, border-color .22s ease, background .22s ease; }
     @media (hover: hover) {
       .media-card:hover { transform: translateY(-4px); border-color: rgba(168,255,120,.32); background: rgba(21,28,38,.96); }
@@ -234,7 +235,7 @@
     .media-thumb { position: relative; display: block; aspect-ratio: 16 / 9; overflow: hidden; background: #0d131c; }
     .media-thumb img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; }
     .media-body { display: block; padding: 13px 15px 15px; }
-    .media-title { display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 2; font-size: 14px; font-weight: 700; line-height: 1.75; }
+    .media-title { display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 3; font-size: 14px; font-weight: 700; line-height: 1.75; }
     .media-meta { display: block; margin-top: 6px; color: var(--muted); font-size: 12px; }
     .project-list { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
     .project { display: flex; align-items: center; gap: 16px; padding: 17px 20px; border: 1px solid var(--line); border-radius: 18px; color: var(--text); background: var(--panel); text-decoration: none; transition: border-color .18s ease, background .18s ease, transform .18s ease; }
@@ -291,6 +292,7 @@
       .project { flex-wrap: wrap; gap: 10px 14px; padding: 15px 17px; }
       .project-tag { display: none; }
       .contact-bar { padding: 13px 15px; }
+      .feed-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .page { width: min(calc(100% - 28px), 600px); padding-top: 17px; }
       .topbar { margin-bottom: 20px; }
       .hero { grid-template-columns: 1fr; min-height: initial; padding: 35px 27px 22px; border-radius: 25px; }
@@ -322,6 +324,9 @@
     /* Four cards in three tracks leaves one card alone; use two even tracks instead. */
     @media (min-width: 761px) and (max-width: 899px) {
       .social-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 480px) {
+      .feed-grid { grid-template-columns: 1fr; }
     }
     @media (max-width: 430px) {
       .contact-bar { flex-wrap: wrap; row-gap: 11px; }
@@ -355,7 +360,8 @@ body,body *{-webkit-user-select:auto;user-select:auto}.page{width:min(1120px,cal
 .hero{min-height:415px;border-radius:21px;grid-template-columns:1.12fr .88fr;padding:65px 68px;background:radial-gradient(circle at 20% 48%,rgba(41,83,63,.26),transparent 26%),radial-gradient(circle at 86% 15%,rgba(40,86,87,.22),transparent 34%),linear-gradient(115deg,#111b1e,#0e161c 40%,#0b1018);border-color:rgba(115,143,146,.2)}.hero::after{display:none}.hero h1{font-size:clamp(40px,5.3vw,65px);line-height:1.35;letter-spacing:-.055em}.hero h1 .hero-name{background:none;color:#b9ff41;filter:none;text-shadow:0 0 22px #b9ff4124}.hero-text{font-size:14px;color:#a4afb1}.primary-link{border-radius:9px;min-height:43px;background:#b9ff41;color:#121b10}.hero-art{min-height:250px}.emblem{width:110px;height:110px;border-radius:31px;transform:rotate(-8deg);animation:none}.emblem:before{inset:-8px;border-radius:34px}.emblem:after{display:none}.emblem span{font:800 41px monospace;letter-spacing:0;transform:rotate(8deg)}.orbit{width:280px;height:100px;aspect-ratio:auto;transform:rotate(-21deg);animation:none;border:1px solid rgba(134,195,174,.22)}.orbit.orbit-two{width:215px;height:64px;transform:rotate(33deg);animation:none;border:1px solid rgba(134,195,174,.16)}.orbit:after,.orbit-two:after{display:none}.art-label{bottom:2px;font:8px monospace;letter-spacing:.2em}
 section:not(.hero){padding-top:75px}.section-head{margin-bottom:23px}.section-title{font-size:25px}.section-index{font:10px monospace;letter-spacing:.14em;color:#687773}.social-card{border-radius:13px;background:linear-gradient(145deg,rgba(24,34,42,.92),rgba(13,18,27,.86))}.project,.repo{border-radius:11px;background:rgba(15,21,29,.64)}.project:hover,.repo:hover{border-color:rgba(185,255,65,.32)}
 .site-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.site-card{display:flex;flex-direction:column;gap:8px;min-width:0;min-height:160px;border:1px solid var(--line);border-radius:13px;padding:16px;background:linear-gradient(145deg,rgba(24,34,42,.92),rgba(13,18,27,.86));text-decoration:none;transition:transform .2s,border-color .2s}.site-card:hover{transform:translateY(-4px);border-color:rgba(185,255,65,.4)}.site-card-head{display:flex;align-items:center;justify-content:space-between;color:#b9ff41}.site-id{font:10px monospace;color:#718482}.site-card-head svg{width:17px;height:17px}.site-card strong{direction:ltr;text-align:left;font:700 14px/1.5 system-ui;overflow-wrap:anywhere}.site-card>span:not(.site-card-head){font-size:11px;color:#a0aeac}.site-card small{margin-top:auto;direction:ltr;text-align:left;color:#677777;font:10px monospace;overflow-wrap:anywhere}
-@media(max-width:800px){.page{width:min(100% - 30px,620px)}.quick-nav{display:none}.official-badge{display:none}.topbar-actions{margin-inline-start:auto}.hero{padding:38px 25px;min-height:0;grid-template-columns:1fr}.hero-art{display:none}.hero h1{font-size:clamp(34px,8vw,48px)}section:not(.hero){padding-top:55px}.site-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:800px){.page{width:min(100% - 30px,620px)}.quick-nav{display:none}.official-badge{display:none}.topbar-actions{margin-inline-start:auto}.hero{padding:38px 25px;min-height:0;grid-template-columns:1fr}.hero-art{display:none}.hero h1{font-size:clamp(34px,8vw,48px)}section:not(.hero){padding-top:55px}.site-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.feed-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.feed-grid{grid-template-columns:1fr}}
 @media(max-width:380px){.site-grid{grid-template-columns:1fr}.hero h1{font-size:32px}}
 
 </style>
@@ -375,7 +381,7 @@ section:not(.hero){padding-top:75px}.section-head{margin-bottom:23px}.section-ti
           <span class="brand-caption">OFFICIAL LINKS</span>
         </span>
       </a>
-      <nav class="quick-nav" aria-label="بخش‌های صفحه"><a href="#about" data-i18n="navAbout">درباره</a><a href="#connect" data-i18n="navConnect">ارتباط</a><a href="#websites" data-i18n="navSites">سایت‌ها</a><a href="#opensource" data-i18n="navGit">گیت‌هاب</a></nav><div class="topbar-actions">
+      <nav class="quick-nav" aria-label="بخش‌های صفحه" data-i18n-aria="navLabel"><a href="#about" data-i18n="navAbout">درباره</a><a href="#connect" data-i18n="navConnect">ارتباط</a><a href="#websites" data-i18n="navSites">سایت‌ها</a><a href="#opensource" data-i18n="navGit">گیت‌هاب</a></nav><div class="topbar-actions">
         <span class="official-badge"><span class="badge-dot" aria-hidden="true"></span><span data-i18n="officialBadge">صفحه‌ی رسمی لینک‌ها</span></span>
         <button class="lang-button" id="languageToggle" type="button" aria-label="Switch to English">EN</button>
       </div>
@@ -547,7 +553,25 @@ section:not(.hero){padding-top:75px}.section-head{margin-bottom:23px}.section-ti
       </div>
     </section>
 
-<section id="websites" aria-labelledby="sites-title"><div class="section-head"><div><h2 class="section-title" id="sites-title" data-i18n="sitesTitle">سایت‌های Matrix Team</h2><p class="section-caption" data-i18n="sitesCaption">مجموعه‌ای از پروژه‌ها و ابزارهای آنلاین تیم، یک‌جا.</p></div><span class="section-index">04 / WEBSITES</span></div><div class="site-grid"><a class="site-card" href="https://matrixteam403-hash.github.io/server-directory/" target="_blank" rel="noopener noreferrer"><span class="site-card-head"><span class="site-id">01</span><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="#icon-arrow-up-right"></use></svg></span><strong dir="ltr">ServerBook</strong><span data-i18n="siteDesc1">راهنمای سرور و سرویس‌های ابری</span><small dir="ltr">server-directory ↗</small></a><a class="site-card" href="https://matrixteam403-hash.github.io/wallpaper-directory/" target="_blank" rel="noopener noreferrer"><span class="site-card-head"><span class="site-id">02</span><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="#icon-arrow-up-right"></use></svg></span><strong dir="ltr">Wall Gallery</strong><span data-i18n="siteDesc2">فهرست منابع والپیپر</span><small dir="ltr">wallpaper-directory ↗</small></a><a class="site-card" href="https://matrixteam403-hash.github.io/ai-api-directory/" target="_blank" rel="noopener noreferrer"><span class="site-card-head"><span class="site-id">03</span><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="#icon-arrow-up-right"></use></svg></span><strong dir="ltr">AI API Directory</strong><span data-i18n="siteDesc3">راهنمای ارائه‌دهندگان API هوش مصنوعی</span><small dir="ltr">ai-api-directory ↗</small></a><a class="site-card" href="https://matrixteam403-hash.github.io/temp-mail-directory/" target="_blank" rel="noopener noreferrer"><span class="site-card-head"><span class="site-id">04</span><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="#icon-arrow-up-right"></use></svg></span><strong dir="ltr">Temp Mail Directory</strong><span data-i18n="siteDesc4">دایرکتوری سرویس‌های ایمیل موقت</span><small dir="ltr">temp-mail-directory ↗</small></a><a class="site-card" href="https://matrixteam403-hash.github.io/v2ray-sub/" target="_blank" rel="noopener noreferrer"><span class="site-card-head"><span class="site-id">05</span><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="#icon-arrow-up-right"></use></svg></span><strong dir="ltr">Matrix Sub</strong><span data-i18n="siteDesc5">فهرست اشتراک‌ها و ابزار بررسی</span><small dir="ltr">v2ray-sub ↗</small></a><a class="site-card" href="https://matrixteam403-hash.github.io/iran-logo-kit/" target="_blank" rel="noopener noreferrer"><span class="site-card-head"><span class="site-id">06</span><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="#icon-arrow-up-right"></use></svg></span><strong dir="ltr">Iran Logo Kit</strong><span data-i18n="siteDesc6">گالری لوگوهای برند ایرانی</span><small dir="ltr">iran-logo-kit ↗</small></a><a class="site-card" href="https://matrixteam403-hash.github.io/global-icon-kit/" target="_blank" rel="noopener noreferrer"><span class="site-card-head"><span class="site-id">07</span><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="#icon-arrow-up-right"></use></svg></span><strong dir="ltr">Global Icon Kit</strong><span data-i18n="siteDesc7">گالری آیکون‌های متن‌باز</span><small dir="ltr">global-icon-kit ↗</small></a></div></section>
+<section id="websites" aria-labelledby="sites-title">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title" id="sites-title" data-i18n="sitesTitle">سایت‌های Matrix Team</h2>
+          <p class="section-caption" data-i18n="sitesCaption">مجموعه‌ای از پروژه‌ها و ابزارهای آنلاین تیم، یک‌جا.</p>
+        </div>
+        <span class="section-index">04 / WEBSITES</span>
+      </div>
+      <div class="site-grid">
+        <a class="site-card" href="https://matrixteam403-hash.github.io/server-directory/" target="_blank" rel="noopener noreferrer"><span class="site-card-head"><span class="site-id">01</span><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="#icon-arrow-up-right"></use></svg></span><strong dir="ltr">ServerBook</strong><span data-i18n="siteDesc1">راهنمای سرور و سرویس‌های ابری</span><small dir="ltr">server-directory ↗</small></a>
+        <a class="site-card" href="https://matrixteam403-hash.github.io/wallpaper-directory/" target="_blank" rel="noopener noreferrer"><span class="site-card-head"><span class="site-id">02</span><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="#icon-arrow-up-right"></use></svg></span><strong dir="ltr">Wall Gallery</strong><span data-i18n="siteDesc2">فهرست منابع والپیپر</span><small dir="ltr">wallpaper-directory ↗</small></a>
+        <a class="site-card" href="https://matrixteam403-hash.github.io/ai-api-directory/" target="_blank" rel="noopener noreferrer"><span class="site-card-head"><span class="site-id">03</span><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="#icon-arrow-up-right"></use></svg></span><strong dir="ltr">AI API Directory</strong><span data-i18n="siteDesc3">راهنمای ارائه‌دهندگان API هوش مصنوعی</span><small dir="ltr">ai-api-directory ↗</small></a>
+        <a class="site-card" href="https://matrixteam403-hash.github.io/temp-mail-directory/" target="_blank" rel="noopener noreferrer"><span class="site-card-head"><span class="site-id">04</span><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="#icon-arrow-up-right"></use></svg></span><strong dir="ltr">Temp Mail Directory</strong><span data-i18n="siteDesc4">دایرکتوری سرویس‌های ایمیل موقت</span><small dir="ltr">temp-mail-directory ↗</small></a>
+        <a class="site-card" href="https://matrixteam403-hash.github.io/v2ray-sub/" target="_blank" rel="noopener noreferrer"><span class="site-card-head"><span class="site-id">05</span><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="#icon-arrow-up-right"></use></svg></span><strong dir="ltr">Matrix Sub</strong><span data-i18n="siteDesc5">فهرست اشتراک‌ها و ابزار بررسی</span><small dir="ltr">v2ray-sub ↗</small></a>
+        <a class="site-card" href="https://matrixteam.cv/vpn-directory/" target="_blank" rel="noopener noreferrer"><span class="site-card-head"><span class="site-id">06</span><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="#icon-arrow-up-right"></use></svg></span><strong dir="ltr">Matrix VPN</strong><span data-i18n="siteDesc6">دایرکتوری کلاینت‌های VPN و پروکسی</span><small dir="ltr">vpn-directory ↗</small></a>
+        <a class="site-card" href="https://matrixteam403-hash.github.io/iran-logo-kit/" target="_blank" rel="noopener noreferrer"><span class="site-card-head"><span class="site-id">07</span><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="#icon-arrow-up-right"></use></svg></span><strong dir="ltr">Iran Logo Kit</strong><span data-i18n="siteDesc7">گالری لوگوهای برند ایرانی</span><small dir="ltr">iran-logo-kit ↗</small></a>
+        <a class="site-card" href="https://matrixteam403-hash.github.io/global-icon-kit/" target="_blank" rel="noopener noreferrer"><span class="site-card-head"><span class="site-id">08</span><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="#icon-arrow-up-right"></use></svg></span><strong dir="ltr">Global Icon Kit</strong><span data-i18n="siteDesc8">گالری آیکون‌های متن‌باز</span><small dir="ltr">global-icon-kit ↗</small></a>
+      </div>
+    </section>
     <section id="opensource" aria-labelledby="opensource-title">
       <div class="section-head">
         <div>
@@ -647,7 +671,7 @@ section:not(.hero){padding-top:75px}.section-head{margin-bottom:23px}.section-ti
     const translations = {
       fa: {
         pageTitle:'Matrix Team | تیم محتوا و پروژه‌های آنلاین', description:'صفحه رسمی Matrix Team؛ لینک‌های معتبر شبکه‌های اجتماعی، پروژه‌های آنلاین، ابزارها و مخزن‌های متن‌باز تیم در یک‌جا.',
-        navAbout:'درباره', navConnect:'ارتباط', navSites:'سایت‌ها', navGit:'گیت‌هاب', sitesTitle:'سایت‌های Matrix Team', sitesCaption:'مجموعه‌ای از پروژه‌ها و ابزارهای آنلاین تیم، یک‌جا.', siteDesc1:'راهنمای سرور و سرویس‌های ابری', siteDesc2:'فهرست منابع والپیپر', siteDesc3:'راهنمای ارائه‌دهندگان API هوش مصنوعی', siteDesc4:'دایرکتوری سرویس‌های ایمیل موقت', siteDesc5:'فهرست اشتراک‌ها و ابزار بررسی', siteDesc6:'گالری لوگوهای برند ایرانی', siteDesc7:'گالری آیکون‌های متن‌باز',
+        navLabel:'بخش‌های صفحه', navAbout:'درباره', navConnect:'ارتباط', navSites:'سایت‌ها', navGit:'گیت‌هاب', sitesTitle:'سایت‌های Matrix Team', sitesCaption:'مجموعه‌ای از پروژه‌ها و ابزارهای آنلاین تیم، یک‌جا.', siteDesc1:'راهنمای سرور و سرویس‌های ابری', siteDesc2:'فهرست منابع والپیپر', siteDesc3:'راهنمای ارائه‌دهندگان API هوش مصنوعی', siteDesc4:'دایرکتوری سرویس‌های ایمیل موقت', siteDesc5:'فهرست اشتراک‌ها و ابزار بررسی', siteDesc6:'دایرکتوری کلاینت‌های VPN و پروکسی', siteDesc7:'گالری لوگوهای برند ایرانی', siteDesc8:'گالری آیکون‌های متن‌باز',
         aboutTitle:'Matrix Team چیست؟', aboutCaption:'معرفی رسمی تیم و مسیرهای ارتباطی آن', aboutText:'Matrix Team یک تیم خلاق ایرانی در حوزه تولید محتوای دیجیتال، ساخت کامیونیتی و توسعه پروژه‌های آنلاین است. در این صفحه لینک رسمی یوتیوب، اینستاگرام، تلگرام و X، همراه با ابزارها، دایرکتوری‌ها و پروژه‌های متن‌باز تیم را پیدا می‌کنید.',
         skip:'رفتن به محتوای اصلی', brandLabel:'Matrix Team، صفحه اصلی', officialBadge:'صفحه‌ی رسمی لینک‌ها',
         eyebrow:'به دنیای ما خوش اومدی', heroLead:'همه‌ی مسیرهای', heroTail:'، یک‌جا.',
@@ -669,10 +693,10 @@ section:not(.hero){padding-top:75px}.section-head{margin-bottom:23px}.section-ti
       },
       en: {
         pageTitle:'Matrix Team | Content Team and Online Projects', description:'The official Matrix Team hub for social channels, online projects, tools and open-source repositories.',
-        navAbout:'About', navConnect:'Connect', navSites:'Websites', navGit:'GitHub', sitesTitle:'Matrix Team websites', sitesCaption:'Our online projects and tools, in one place.', siteDesc1:'Cloud server and hosting directory', siteDesc2:'Wallpaper resource directory', siteDesc3:'AI API provider directory', siteDesc4:'Temporary email directory', siteDesc5:'Subscription directory and checker', siteDesc6:'Iranian brand logo gallery', siteDesc7:'Open-source icon gallery',
+        navLabel:'Page sections', navAbout:'About', navConnect:'Connect', navSites:'Websites', navGit:'GitHub', sitesTitle:'Matrix Team websites', sitesCaption:'Our online projects and tools, in one place.', siteDesc1:'Cloud server and hosting directory', siteDesc2:'Wallpaper resource directory', siteDesc3:'AI API provider directory', siteDesc4:'Temporary email directory', siteDesc5:'Subscription directory and checker', siteDesc6:'VPN and proxy client directory', siteDesc7:'Iranian brand logo gallery', siteDesc8:'Open-source icon gallery',
         aboutTitle:'What is Matrix Team?', aboutCaption:'The official team introduction and link hub', aboutText:'Matrix Team is a creative team focused on digital content, community building and online projects. Find our official YouTube, Instagram, Telegram and X channels here, together with the team’s tools, directories and open-source projects.',
         skip:'Skip to main content', brandLabel:'Matrix Team home', officialBadge:'Official links',
-        eyebrow:'WELCOME TO OUR COMMUNITY', heroLead:'All our channels', heroTail:'— together.',
+        eyebrow:'WELCOME TO OUR COMMUNITY', heroLead:'All our channels', heroTail:' — together.',
         heroText:'We are a small creative team making content, building a community and turning ideas into reality. Connect with us from here.',
         youtubeCta:'Our YouTube channel', moreCta:'See more', socialTitle:'Find us here',
         socialCaption:'Official social channels and ways to contact Matrix Team',
@@ -879,26 +903,7 @@ section:not(.hero){padding-top:75px}.section-head{margin-bottom:23px}.section-ti
       }
     });
 
-    document.addEventListener('copy', event => {
-      if (event.target instanceof HTMLTextAreaElement) return;
-      event.preventDefault();
-    });
-    document.addEventListener('cut', event => {
-      if (event.target instanceof HTMLTextAreaElement) return;
-      event.preventDefault();
-    });
-    document.addEventListener('selectstart', event => {
-      if (event.target instanceof HTMLTextAreaElement) return;
-      event.preventDefault();
-    });
-    document.addEventListener('contextmenu', event => {
-      if (event.target instanceof Element && event.target.closest('a')) return;
-      event.preventDefault();
-    });
     document.addEventListener('dragstart', event => event.preventDefault());
-    document.addEventListener('keydown', event => {
-      if ((event.ctrlKey || event.metaKey) && ['c', 'x', 'a'].includes(event.key.toLowerCase())) event.preventDefault();
-    });
 
     refreshRepoDates();
     if ('requestIdleCallback' in window) requestIdleCallback(loadRepos, { timeout: 1500 });
@@ -941,10 +946,18 @@ section:not(.hero){padding-top:75px}.section-head{margin-bottom:23px}.section-ti
             image.alt = '';
             image.width = 480;
             image.height = 270;
-            image.loading = 'lazy';
+            image.loading = 'eager';
             image.decoding = 'async';
-            image.fetchPriority = 'low';
             image.referrerPolicy = 'no-referrer';
+            // hq720 is sharper than hqdefault; fall back once if a video has no HD still.
+            image.addEventListener('error', () => {
+              if (!image.dataset.fallback && /\/hq720\.jpg$/.test(image.src)) {
+                image.dataset.fallback = '1';
+                image.src = image.src.replace(/\/hq720\.jpg$/, '/hqdefault.jpg');
+                return;
+              }
+              frame.remove();
+            });
             frame.append(image);
             card.append(frame);
           }

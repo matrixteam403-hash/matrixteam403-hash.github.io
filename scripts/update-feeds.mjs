@@ -17,12 +17,21 @@ const OUTPUT_PATH = resolve('data/feeds.json');
 const YOUTUBE_HANDLE = (process.env.YOUTUBE_HANDLE || 'matrixteam-403').trim();
 const INSTAGRAM_USER = (process.env.INSTAGRAM_USER || 'matrixteam403').trim().replace(/^@/, '');
 const INSTAGRAM_RSS_URL = (process.env.INSTAGRAM_RSS_URL || '').trim();
+const YOUTUBE_CHANNEL_ID = (process.env.YOUTUBE_CHANNEL_ID || 'UCPBNyOb1QpN716QFinyCi7Q').trim();
 const LIMIT = Math.min(Math.max(Number(process.env.FEED_LIMIT) || 4, 1), 12);
 const TIMEOUT_MS = 20000;
 const USER_AGENT =
   'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36';
+const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
-async function request(url, headers = {}) {
+class HttpError extends Error {
+  constructor(status, url) {
+    super(`HTTP ${status} from ${new URL(url).host}`);
+    this.status = status;
+  }
+}
+
+async function requestOnce(url, headers = {}) {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), TIMEOUT_MS);
   try {
@@ -31,16 +40,34 @@ async function request(url, headers = {}) {
         'user-agent': USER_AGENT,
         'accept-language': 'en-US,en;q=0.9',
         accept: '*/*',
+        cookie: 'CONSENT=YES+cb; SOCS=CAI',
         ...headers,
       },
       redirect: 'follow',
       signal: controller.signal,
     });
-    if (!response.ok) throw new Error(`HTTP ${response.status} from ${new URL(url).host}`);
+    if (!response.ok) throw new HttpError(response.status, url);
     return await response.text();
   } finally {
     clearTimeout(timer);
   }
+}
+
+// YouTube and the runner's egress IPs are flaky (503/429); retry those with a short backoff.
+async function request(url, headers = {}, attempts = 3) {
+  let lastError;
+  for (let attempt = 1; attempt <= attempts; attempt += 1) {
+    try {
+      return await requestOnce(url, headers);
+    } catch (error) {
+      lastError = error;
+      const retryable =
+        !(error instanceof HttpError) || error.status === 429 || error.status >= 500;
+      if (!retryable || attempt === attempts) throw error;
+      await sleep(attempt * 1500);
+    }
+  }
+  throw lastError;
 }
 
 function decodeEntities(value = '') {
@@ -81,23 +108,34 @@ function cleanTitle(value, fallback) {
 
 async function resolveYoutubeChannelId(handle) {
   if (/^UC[\w-]{22}$/.test(handle)) return handle;
-  const html = await request(`https://www.youtube.com/@${handle}`);
   const patterns = [
     /"channelId":"(UC[\w-]{22})"/,
     /"externalId":"(UC[\w-]{22})"/,
     /<link rel="canonical" href="https:\/\/www\.youtube\.com\/channel\/(UC[\w-]{22})">/,
   ];
-  for (const pattern of patterns) {
-    const match = html.match(pattern);
-    if (match) return match[1];
+  const pages = [`https://www.youtube.com/@${handle}`, `https://www.youtube.com/@${handle}/videos`];
+  for (const page of pages) {
+    try {
+      const html = await request(page);
+      for (const pattern of patterns) {
+        const match = html.match(pattern);
+        if (match) return match[1];
+      }
+    } catch (error) {
+      console.warn(`channel lookup failed for ${page}: ${error.message}`);
+    }
   }
+  // The channel page is the flaky part; fall back to the known id for this handle.
+  if (handle.toLowerCase() === 'matrixteam-403' && YOUTUBE_CHANNEL_ID) return YOUTUBE_CHANNEL_ID;
   throw new Error(`could not resolve a channel id for @${handle}`);
 }
 
 // YouTube's CDN hands out sharded hosts (i1…i9) that the page does not preconnect to;
-// the canonical i.ytimg.com host serves the same images.
-function normalizeThumbnail(url) {
-  return (url || '').replace(/^https?:\/\/i\d+\.ytimg\.com\//, 'https://i.ytimg.com/');
+// the canonical i.ytimg.com host serves the same images. hq720 is much sharper than
+// the 480x360 hqdefault that the Atom feed links to; the page falls back on error.
+function thumbnailFor(videoId, fallback) {
+  if (videoId) return `https://i.ytimg.com/vi/${videoId}/hq720.jpg`;
+  return (fallback || '').replace(/^https?:\/\/i\d+\.ytimg\.com\//, 'https://i.ytimg.com/');
 }
 
 async function fetchYoutube() {
@@ -112,7 +150,7 @@ async function fetchYoutube() {
       id: videoId,
       title: cleanTitle(textOf(entry, 'title'), 'YouTube'),
       url: link || (videoId ? `https://www.youtube.com/watch?v=${videoId}` : ''),
-      thumbnail: normalizeThumbnail(thumbnail) || (videoId ? `https://i.ytimg.com/vi/${videoId}/hqdefault.jpg` : ''),
+      thumbnail: thumbnailFor(videoId, thumbnail),
       published: toIso(textOf(entry, 'published')),
       kind: 'video',
     };
