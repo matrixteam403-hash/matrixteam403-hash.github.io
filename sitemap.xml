@@ -4,4 +4,36 @@
     <loc>https://matrixteam.cv/</loc>
     <priority>1.0</priority>
   </url>
+  <url>
+    <loc>https://matrixteam.cv/vpn-directory/</loc>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://matrixteam.cv/server-directory/</loc>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://matrixteam.cv/wallpaper-directory/</loc>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://matrixteam.cv/ai-api-directory/</loc>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://matrixteam.cv/temp-mail-directory/</loc>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://matrixteam.cv/v2ray-sub/</loc>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://matrixteam.cv/iran-logo-kit/</loc>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://matrixteam.cv/global-icon-kit/</loc>
+    <priority>0.8</priority>
+  </url>
 </urlset>
