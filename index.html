@@ -414,14 +414,33 @@
     @media (hover: hover) {
       .media-card:hover { transform: translateY(-4px); border-color: rgba(185, 255, 65, .34); background: rgba(21, 28, 38, .96); }
     }
-    .media-thumb { position: relative; display: block; aspect-ratio: 16 / 9; overflow: hidden; background: #0d131c; }
+    .media-thumb { position: relative; display: grid; place-items: center; aspect-ratio: 16 / 9; overflow: hidden; background: #0d131c; }
     .media-thumb img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .4s ease; }
     @media (hover: hover) {
       .media-card:hover .media-thumb img { transform: scale(1.04); }
+      .media-card:hover .thumb-mark { transform: scale(1.06); border-color: rgba(185, 255, 65, .5); }
+      .fb-instagram:hover .thumb-mark { border-color: rgba(233, 154, 255, .5); }
     }
+    /* Default cover for items without a thumbnail, or when the image fails to load. */
+    .media-thumb.is-placeholder { background: radial-gradient(circle at 28% 18%, rgba(185, 255, 65, .14), transparent 62%), linear-gradient(145deg, #131d26, #0b1118); }
+    .media-thumb.is-placeholder::after {
+      position: absolute; inset: 0; content: ""; pointer-events: none;
+      background-image: linear-gradient(rgba(255, 255, 255, .025) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, .025) 1px, transparent 1px);
+      background-size: 22px 22px;
+    }
+    .fb-instagram .media-thumb.is-placeholder { background: radial-gradient(circle at 28% 18%, rgba(233, 154, 255, .15), transparent 62%), linear-gradient(145deg, #171826, #0c1018); }
+    .thumb-mark {
+      position: relative; z-index: 1; display: grid; width: 46px; height: 46px; place-items: center;
+      border: 1px solid rgba(185, 255, 65, .3); border-radius: 14px; color: var(--lime); background: rgba(8, 12, 16, .55);
+      box-shadow: 0 8px 22px rgba(0, 0, 0, .3); transition: transform .25s ease, border-color .25s ease;
+    }
+    .fb-instagram .thumb-mark { color: #e99aff; border-color: rgba(233, 154, 255, .32); }
+    .thumb-mark svg { width: 20px; height: 20px; }
     .media-body { display: block; padding: 12px 14px 14px; }
     .media-title { display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 3; font-size: 13.5px; font-weight: 700; line-height: 1.8; }
     .media-meta { display: block; margin-top: 6px; color: var(--muted); font-size: 11.5px; }
+    html[lang="fa"] .media-meta { font-family: var(--font); }
+    .media-meta:empty { display: none; }
     .media-card.is-fallback {
       grid-column: 1 / -1; flex-direction: row; align-items: center; gap: 15px; padding: 17px 19px;
       background: linear-gradient(145deg, rgba(21, 30, 37, .9), rgba(12, 18, 26, .84));
@@ -437,6 +456,7 @@
     .fallback-desc { color: var(--muted); font-size: 12.5px; line-height: 1.85; }
     .fallback-cta { margin-top: 5px; color: var(--lime); font-size: 12px; font-weight: 800; }
     .fb-instagram .fallback-cta { color: #e99aff; }
+    .fallback-note { margin: 4px 0 1px; padding-top: 5px; border-top: 1px dashed var(--line); color: #87979a; font-size: 11px; line-height: 1.75; }
 
     /* Websites */
     .site-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
@@ -525,12 +545,13 @@
     [dir="rtl"] .scroll-progress { transform-origin: right; }
     @media (min-width: 961px) {
       .topbar {
-        position: sticky; top: 0; z-index: 30; margin: 0 -2px 12px; padding: 8px 2px;
-        border: 1px solid transparent; border-radius: 16px;
-        transition: background .25s ease, border-color .25s ease, box-shadow .25s ease;
+        position: sticky; top: 0; z-index: 30; margin: 0 -14px 12px; padding: 8px 14px;
+        border: 1px solid transparent; border-radius: 16px; background: transparent;
+        transition: background-color .3s ease, border-color .3s ease, box-shadow .3s ease;
       }
+      /* Padding stays constant, so the brand and nav never jump when the bar turns solid. */
       .topbar.is-scrolled {
-        padding-inline: 14px; background: rgba(9, 13, 18, .8); border-color: var(--line);
+        background: rgba(9, 13, 18, .82); border-color: var(--line);
         box-shadow: 0 10px 30px rgba(0, 0, 0, .3);
         -webkit-backdrop-filter: blur(14px) saturate(140%); backdrop-filter: blur(14px) saturate(140%);
       }
@@ -685,6 +706,7 @@
       .orbit, .emblem, .badge-dot, .hero::before, .hero::after, .hero-copy > *, .hero-art, .about-panel::before, .repo-status::before, .stat-value { animation: none !important; }
       .js .reveal, .js .reveal:not(.is-in) { opacity: 1 !important; transform: none !important; transition: none !important; }
       .to-top { transition: none !important; }
+      .topbar { transition: none !important; }
       ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
     }
 
@@ -694,7 +716,7 @@
     /* Higher contrast when the visitor asks for it */
     @media (prefers-contrast: more) {
       :root { --muted: #c3ced4; --line: rgba(196, 216, 220, .36); --line-strong: rgba(206, 226, 230, .52); }
-      .hero-text, .about-copy, .project-desc, .value p, .fallback-desc, .site-desc, .repo-desc, .section-caption, .media-meta { color: #d6dfe0; }
+      .hero-text, .about-copy, .project-desc, .value p, .fallback-desc, .fallback-note, .site-desc, .repo-desc, .section-caption, .media-meta { color: #d6dfe0; }
     }
 
     /* Print: drop the chrome and motion, keep the text readable on paper */
@@ -708,7 +730,7 @@
       .hero::before, .hero::after, .about-panel::before, .social-card::after, .social-card::before, .site-card::before, .value::before, .project::before, .repo::before, .stat::before, .media-card::before { display: none !important; }
       .hero, .about-panel, .social-card, .site-card, .value, .repo, .project, .stat, .contact-bar, .media-card { background: none !important; box-shadow: none !important; border-color: #bbb !important; color: #111 !important; }
       .section-title, .about-lede, .value h3, .project-name, .platform-name, .fallback-title { color: #111 !important; }
-      .hero-text, .about-copy, .project-desc, .value p, .fallback-desc, .site-desc, .repo-desc, .section-caption, .media-meta, .platform-desc, .platform-handle, .stat-sub, .stat-label, .contact-label, .repo-meta, .footer-tag, footer { color: #333 !important; }
+      .hero-text, .about-copy, .project-desc, .value p, .fallback-desc, .fallback-note, .site-desc, .repo-desc, .section-caption, .media-meta, .platform-desc, .platform-handle, .stat-sub, .stat-label, .contact-label, .repo-meta, .footer-tag, footer { color: #333 !important; }
       h1 .hero-name, .eyebrow, .stat-value, .about-kicker, .fallback-cta, .repo-all, .contact-value { color: #1b5e20 !important; text-shadow: none !important; }
       .hero, .about-panel { min-height: 0; }
       section { break-inside: avoid; }
@@ -1503,6 +1525,8 @@
         igFallbackTitle: 'ریلزهای تازه را در اینستاگرام ببین',
         igFallbackDesc: 'ریلزهای تیم در اینستاگرام منتشر می‌شوند. همین حالا صفحه را باز کن.',
         igFallbackCta: 'رفتن به اینستاگرام',
+        emptyNoItems: 'هنوز موردی منتشر نشده است؛ به‌محض انتشار، همین‌جا نمایش داده می‌شود.',
+        emptyUnavailable: 'دریافت خودکار فعلاً در دسترس نیست؛ همین حالا صفحه را مستقیم باز کن.',
         thumbAlt: 'تصویر بندانگشتی:',
         sitesTitle: 'سایت‌های Matrix Team', sitesCaption: 'پروژه‌ها و ابزارهای آنلاین تیم روی دامنه‌ی رسمی matrixteam.cv',
         siteDesc1: 'فهرست و راهنمای سرورها و سرویس‌های ابری',
@@ -1591,6 +1615,8 @@
         igFallbackTitle: 'See the newest reels on Instagram',
         igFallbackDesc: 'Team reels are published on Instagram. Open the profile now.',
         igFallbackCta: 'Open Instagram',
+        emptyNoItems: 'Nothing is published yet. New items appear here as soon as they go live.',
+        emptyUnavailable: 'Auto-update is unavailable right now. Open the page directly.',
         thumbAlt: 'Thumbnail:',
         sitesTitle: 'Matrix Team websites', sitesCaption: 'Our online projects and tools on the official matrixteam.cv domain',
         siteDesc1: 'A guide to cloud servers and hosting services',
@@ -1754,7 +1780,7 @@
       }
     ];
 
-    function buildFallbackCard(cfg) {
+    function buildFallbackCard(cfg, feed, key) {
       const t = translations[currentLang];
       const card = document.createElement('a');
       card.className = `media-card is-fallback ${cfg.cls}`;
@@ -1776,7 +1802,16 @@
       const cta = document.createElement('span');
       cta.className = 'fallback-cta';
       cta.textContent = t[cfg.ctaKey];
-      body.append(title, desc, cta);
+      body.append(title, desc);
+      // Explain the empty state from the feed status: a valid empty feed differs from a failed update.
+      const status = feed && feed.status && typeof feed.status[key] === 'string' ? feed.status[key] : '';
+      if (status) {
+        const note = document.createElement('span');
+        note.className = 'fallback-note';
+        note.textContent = /^ok/i.test(status) ? t.emptyNoItems : t.emptyUnavailable;
+        body.append(note);
+      }
+      body.append(cta);
       card.append(mark, body);
       return card;
     }
@@ -1791,17 +1826,28 @@
         grid.replaceChildren();
         if (!items.length) {
           // Keep the section useful when the feed is empty, stale or unreachable.
-          grid.append(buildFallbackCard(cfg.fallback));
+          grid.append(buildFallbackCard(cfg.fallback, feed, key));
         } else {
           items.slice(0, 6).forEach(item => {
             const card = document.createElement('a');
-            card.className = 'media-card';
+            card.className = `media-card ${cfg.fallback.cls}`;
             card.href = item.url;
             card.target = '_blank';
             card.rel = 'noopener noreferrer';
+            // Every card keeps its 16:9 cover. When there is no image, or it fails
+            // to load, the cover shows a platform mark instead of collapsing.
+            const frame = document.createElement('span');
+            frame.className = 'media-thumb';
+            const showPlaceholder = () => {
+              frame.replaceChildren();
+              frame.classList.add('is-placeholder');
+              const mark = document.createElement('span');
+              mark.className = 'thumb-mark';
+              mark.setAttribute('aria-hidden', 'true');
+              mark.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true"><use href="${cfg.fallback.icon}"></use></svg>`;
+              frame.append(mark);
+            };
             if (item.thumbnail && /^https?:\/\//i.test(item.thumbnail)) {
-              const frame = document.createElement('span');
-              frame.className = 'media-thumb';
               const image = document.createElement('img');
               image.src = item.thumbnail;
               image.alt = item.title ? `${t.thumbAlt} ${item.title}` : '';
@@ -1810,28 +1856,35 @@
               image.loading = 'lazy';
               image.decoding = 'async';
               image.referrerPolicy = 'no-referrer';
-              // hq720 is sharper than hqdefault; fall back once if a video has no HD still.
+              // hq720 is sharper than hqdefault; fall back once, then show the placeholder.
               image.addEventListener('error', () => {
                 if (!image.dataset.fallback && /\/hq720\.jpg$/.test(image.src)) {
                   image.dataset.fallback = '1';
                   image.src = image.src.replace(/\/hq720\.jpg$/, '/hqdefault.jpg');
                   return;
                 }
-                frame.remove();
+                showPlaceholder();
               });
               frame.append(image);
-              card.append(frame);
+            } else {
+              showPlaceholder();
             }
+            card.append(frame);
             const body = document.createElement('span');
             body.className = 'media-body';
             const title = document.createElement('span');
             title.className = 'media-title';
             title.textContent = item.title || '';
             body.append(title);
-            const meta = document.createElement('span');
-            meta.className = 'media-meta';
-            meta.textContent = formatDate(item.published);
-            body.append(meta);
+            const stamp = formatDate(item.published);
+            if (stamp) {
+              const meta = document.createElement('time');
+              meta.className = 'media-meta';
+              const iso = String(item.published || '').slice(0, 10);
+              if (/^\d{4}-\d{2}-\d{2}$/.test(iso)) meta.dateTime = iso;
+              meta.textContent = stamp;
+              body.append(meta);
+            }
             card.append(body);
             grid.append(card);
           });
