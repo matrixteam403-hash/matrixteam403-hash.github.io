@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080b10">
+  <meta name="color-scheme" content="dark">
+  <meta name="robots" content="noindex,follow">
+  <title>صفحه پیدا نشد | Matrix Team</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23080b10'/%3E%3Cpath d='M15 47V17h7l10 15 10-15h7v30h-8V30L32 43 23 30v17z' fill='%23b9ff41'/%3E%3C/svg%3E">
+  <style>
+    :root { color-scheme: dark; --bg: #080b10; --text: #eef2ee; --muted: #a3b1b0; --line: rgba(152, 175, 180, .2); --lime: #b9ff41; --font: Tahoma, "Noto Sans Arabic", "Noto Naskh Arabic", Arial, sans-serif; --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    * { box-sizing: border-box; }
+    body {
+      display: grid; min-height: 100vh; margin: 0; place-items: center; padding: 24px;
+      color: var(--text); font-family: var(--font); line-height: 1.75;
+      background:
+        radial-gradient(ellipse at 82% 8%, rgba(35, 109, 100, .16), transparent 32rem),
+        radial-gradient(ellipse at 8% 78%, rgba(33, 55, 103, .14), transparent 32rem),
+        var(--bg);
+      -webkit-font-smoothing: antialiased;
+    }
+    main {
+      width: min(100%, 620px); padding: clamp(24px, 5vw, 44px);
+      border: 1px solid var(--line); border-radius: 24px;
+      background: linear-gradient(150deg, rgba(19, 27, 32, .94), rgba(12, 17, 25, .92));
+      box-shadow: 0 28px 90px rgba(0, 0, 0, .3);
+    }
+    .eyebrow { margin: 0 0 8px; color: var(--lime); font-size: 12px; font-weight: 800; }
+    h1 { margin: 0; font-size: clamp(28px, 7vw, 44px); line-height: 1.35; font-weight: 900; letter-spacing: -.03em; }
+    html[lang="fa"] h1 { letter-spacing: normal; }
+    .code { display: inline-block; margin-inline-start: 8px; color: var(--lime); font: 900 .62em/1 var(--mono); vertical-align: middle; letter-spacing: .06em; direction: ltr; }
+    p { margin: 12px 0 0; color: var(--muted); font-size: 14px; }
+    .en { direction: ltr; text-align: left; font-size: 12.5px; }
+    .path { display: block; margin-top: 10px; padding: 8px 12px; border: 1px solid var(--line); border-radius: 10px; color: #c3cecd; background: rgba(8, 12, 16, .5); font: 12px/1.6 var(--mono); direction: ltr; text-align: left; overflow-wrap: anywhere; }
+    .path:empty { display: none; }
+    nav { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px; }
+    a {
+      display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 16px;
+      border: 1px solid var(--line); border-radius: 11px; color: var(--text); background: rgba(255, 255, 255, .03);
+      font-size: 13px; font-weight: 800; text-decoration: none;
+      transition: background .18s ease, border-color .18s ease, color .18s ease, transform .18s ease;
+    }
+    a:hover { color: var(--lime); border-color: rgba(185, 255, 65, .4); transform: translateY(-1px); }
+    a.primary { color: #121b10; background: var(--lime); border-color: rgba(185, 255, 65, .55); }
+    a.primary:hover { background: #c9ff66; color: #121b10; }
+    a:focus-visible { outline: 2px solid var(--lime); outline-offset: 3px; }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
+    }
+    @media print {
+      body { background: #fff; color: #111; }
+      main { box-shadow: none; background: #fff; border-color: #bbb; }
+      p, .en { color: #333; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <p class="eyebrow">Matrix Team · 404</p>
+    <h1>این صفحه پیدا نشد <span class="code" dir="ltr">404</span></h1>
+    <p>نشانی‌ای که باز کردی وجود ندارد یا جابه‌جا شده است. از صفحه‌ی اصلی به همه‌ی پروژه‌ها و لینک‌های تیم می‌رسی.</p>
+    <p class="en" lang="en" dir="ltr">This page does not exist or has moved. Use the home page to reach every Matrix Team project and link.</p>
+    <span class="path" id="missingPath" aria-hidden="true"></span>
+    <nav aria-label="مسیرهای اصلی">
+      <a class="primary" href="https://matrixteam.cv/">صفحه‌ی اصلی</a>
+      <a href="https://matrixteam.cv/#websites">سایت‌های تیم</a>
+      <a href="https://matrixteam.cv/#opensource">گیت‌هاب</a>
+      <a href="https://matrixteam.cv/#connect">ارتباط با ما</a>
+    </nav>
+  </main>
+  <script>
+    // Show the requested path as plain text so visitors can see what failed to load.
+    try {
+      var target = document.getElementById('missingPath');
+      if (target && location.pathname && location.pathname !== '/404.html') target.textContent = location.pathname;
+    } catch (_) {}
+  </script>
+</body>
+</html>

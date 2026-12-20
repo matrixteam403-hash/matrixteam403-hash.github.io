@@ -21,20 +21,21 @@ A single-page, bilingual (Persian/English) hub for Matrix Team: who we are, our 
 | Anchor | Section | What it shows / چه چیزی نشان می‌دهد |
 | --- | --- | --- |
 | `#top` | Hero | Name, one-line intro, main call-to-action, team numbers (8 sites, 9 repos, 4 channels). |
-| `#about` | About | Short introduction, four stat cards, three value cards. |
+| `#about` | About | Short introduction, four stat cards with count-up, three value cards. |
 | `#connect` | Connect | Four social cards and the email bar with a copy button. |
 | `#projects` | Projects | Three content tracks (short video, Telegram community, X notes). |
 | `#latest` | Latest | Newest YouTube videos and Instagram reels from `data/feeds.json`; clear fallback cards when a feed has no items. |
 | `#websites` | Websites | The eight online projects on the `matrixteam.cv` domain. |
-| `#opensource` | GitHub | The nine public repositories with language, stars and last update. The static rows render first; GitHub API refreshes them at idle time. |
+| `#opensource` | GitHub | The nine public repositories with language, stars and last update. The static rows render first; the GitHub API refreshes them at idle time. |
 
-The header quick-nav (`#about`, `#connect`, `#projects`, `#latest`, `#websites`, `#opensource`) highlights the section that is currently in view. On screens up to 960px it becomes a scrollable row of pills.
+The header quick-nav (`#about`, `#connect`, `#projects`, `#latest`, `#websites`, `#opensource`) highlights the section that is currently in view and scrolls the active pill into view. On screens up to 960px it becomes a scrollable row of pills.
 
 ## Repository structure / ساختار مخزن
 
 ```
 .
 ├── index.html                  # The whole site: HTML + CSS + JS, no build step, no external fonts
+├── 404.html                    # Bilingual not-found page served by GitHub Pages for missing paths
 ├── data/feeds.json             # Cache of the latest YouTube / Instagram items (written by the workflow)
 ├── scripts/update-feeds.mjs    # Feed collector: Node 20+, no dependencies, no API keys
 ├── .github/workflows/
@@ -53,26 +54,43 @@ The header quick-nav (`#about`, `#connect`, `#projects`, `#latest`, `#websites`,
 ### `index.html`
 
 - **No dependencies.** Plain HTML, CSS and JavaScript. No external fonts, no runtime libraries, no cookies or analytics. The only third-party requests are YouTube thumbnails (`i.ytimg.com`) and the public GitHub API.
-- **Language switch.** `فارسی / EN` toggles `lang` and `dir` on `<html>`, updates the text, `aria-label`s, meta description, Open Graph and Twitter tags, and saves the choice in `localStorage` under `matrix-team-language`. The saved language and direction are applied in `<head>` before first paint.
-- **Without JavaScript** all content stays visible: the reveal-on-scroll effect is opt-in through the `.js` class, and both feeds have static fallback cards in the HTML.
-- **Reveal on scroll.** Elements with `.reveal` fade and slide in through `IntersectionObserver`, with a short stagger between siblings. A 2.5 s safety timer shows everything even if the observer does not fire.
-- **Motion.** Hero entrance, ambient glow, card hover lift, pointer light, icon micro-interactions, a top scroll-progress bar and a back-to-top button. All motion is disabled or reduced under `prefers-reduced-motion: reduce`.
-- **Accessibility.** Skip link, visible `:focus-visible` outlines, landmark headings, `aria-label`s on icon links, a live region for copy feedback, and 40px+ touch targets on small screens.
-- **SEO and meta.** Canonical URL, Persian description, Open Graph and Twitter cards, `og-card.png`, `robots.txt`, `sitemap.xml`, and JSON-LD (`Organization` + `WebSite`).
+- **Language switch.** `فارسی / EN` toggles `lang` and `dir` on `<html>`, updates the text, `aria-label`s, meta description, Open Graph/Twitter tags and `og:locale`, and saves the choice in `localStorage` under `matrix-team-language`. The saved language and direction are applied in `<head>` before first paint, so the wrong direction never flashes. Browsers with the View Transitions API also cross-fade the switch; reduced-motion users get an instant swap.
+- **Without JavaScript** all content stays visible: the reveal-on-scroll effect is opt-in through the `.js` class, both feeds have static fallback cards in the HTML, and the repository rows carry their current data.
+- **Reveal on scroll.** Elements with `.reveal` fade and slide in through `IntersectionObserver`, with a short stagger between siblings. A 2.5 s safety timer only runs when the observer never reports at all, so sections below the fold still animate when the visitor scrolls to them.
+- **Motion and scroll UI.** Hero entrance and ambient glow, orbiting rings, card hover lift, pointer light, icon micro-interactions, back-to-top button, a top scroll-progress bar and a sticky blurred top bar on desktop (≥ 961px). Scroll handlers run inside `requestAnimationFrame` and use passive listeners. Everything is disabled or reduced under `prefers-reduced-motion: reduce`, and the pointer light only runs for fine pointers.
+- **RTL/LTR details.** External-link arrows are mirrored in Persian (`scaleX(-1)`) so they point outward (up-left) and up-right in English. Hover nudges follow the reading direction in both layouts.
+- **Accessibility.** Skip link, visible `:focus-visible` outlines, landmarks, one `h1` with ordered headings, `aria-label`s on icon links, `aria-current="location"` on the active nav item, decorative indices hidden from screen readers, a polite live region for copy feedback, and 40px+ touch targets on small screens. A `prefers-contrast: more` block raises muted text and border contrast.
+- **Print.** A compact `@media print` block removes the chrome, backgrounds and motion so the page prints as readable text.
+- **SEO and meta.** Canonical URL, Persian description, Open Graph and Twitter cards with image size/type/alt, `og-card.png`, `robots.txt`, `sitemap.xml`, and JSON-LD with `Organization` (logo, `sameAs`, `contactPoint`), `WebSite` and `WebPage`.
+- **Hardening.** Only `http(s)` URLs from `data/feeds.json` are rendered, generated links use `rel="noopener noreferrer"`, thumbnails fall back from `hq720.jpg` to `hqdefault.jpg` once, and broken or blocked requests show the built-in fallback cards instead of empty space.
+
+### `404.html`
+
+A small, self-contained, bilingual not-found page with the same colors and typography. It shows the requested path as plain text, offers links back to the home page and the main sections, and asks search engines not to index it. GitHub Pages serves it for any missing path on `matrixteam.cv`.
 
 ### `data/feeds.json` and `scripts/update-feeds.mjs`
 
 `update-feeds.yml` runs the collector every six hours (cron `23 */6 * * *`) and on manual dispatch from the Actions tab. It commits `data/feeds.json` only when the file changed, and that push triggers the Pages deploy.
 
-- **YouTube:** the channel's public Atom feed (`https://www.youtube.com/feeds/videos.xml?channel_id=...`). The script first tries to resolve the channel id from `@matrixteam-403` and falls back to `YOUTUBE_CHANNEL_ID`. Thumbnails use `i.ytimg.com/vi/<id>/hq720.jpg`; the page falls back to `hqdefault.jpg` once if a video has no HD still.
-- **Instagram:** the public web profile endpoint is tried first. Instagram answers anonymous requests from data-center IPs with a login wall or HTTP 429, so set the repository **variable** `INSTAGRAM_RSS_URL` (Settings → Secrets and variables → Actions → Variables) to an RSS bridge for the account. Without it the Instagram items stay empty and the page shows the fallback card.
-- **Failure safety:** on a network error, non-2xx status, unexpected body (not an Atom feed / RSS) or parse error, the previous items are kept and `status` records the reason. A valid feed with zero entries is stored as an empty list with status `ok (0)`; the page then shows its fallback card.
+```json
+{
+  "updated": "2026-12-20T00:00:00.000Z",
+  "status": { "youtube": "ok (0)", "instagram": "failed: HTTP 429 from www.instagram.com" },
+  "youtube": [{ "id": "…", "title": "…", "url": "https://www.youtube.com/watch?v=…", "thumbnail": "https://i.ytimg.com/vi/…/hq720.jpg", "published": "2026-12-20T00:00:00.000Z", "kind": "video" }],
+  "instagram": [{ "id": "…", "title": "…", "url": "https://www.instagram.com/p/…/", "thumbnail": "https://…", "published": "2026-12-20T00:00:00.000Z", "kind": "reel" }]
+}
+```
 
-Current data notes (December 2026):
+- **YouTube:** the channel's public Atom feed (`https://www.youtube.com/feeds/videos.xml?channel_id=...`). The script first tries to resolve the channel id from `@matrixteam-403` and falls back to `YOUTUBE_CHANNEL_ID`. Thumbnails use `i.ytimg.com/vi/<id>/hq720.jpg`; the page falls back to `hqdefault.jpg` once if a video has no HD still. Entries without a plain `http(s)` URL are dropped.
+- **Instagram:** the public web profile endpoint is tried first. Instagram answers anonymous requests from data-center IPs with a login wall or HTTP 429, so set the repository **variable** `INSTAGRAM_RSS_URL` (Settings → Secrets and variables → Actions → Variables) to an RSS bridge for the account. Without it the Instagram items stay empty and the page shows the fallback card. RSS/Atom items can take their link from `<link>` or `<guid>`.
+- **Failure safety:** on a network error, non-2xx status, unexpected body (not an Atom feed / RSS), invalid entities or parse error, the previous items are kept and `status` records the reason. A valid feed with zero entries is stored as an empty list with status `ok (0)`; the page then shows its fallback card.
 
-- `youtube` is `[]` with status `ok (0)` because the channel currently has **no public uploads** (`@MatrixTeam-403` resolves to `UCPBNyOb1QpN716QFinyCi7Q`, and its Atom feed is valid but empty). This is not a script error.
+Current data notes (December 20, 2026):
+
+- `youtube` is `[]` with status `ok (0)` because the channel currently has **no public uploads** (`@matrixteam-403` resolves to `UCPBNyOb1QpN716QFinyCi7Q`, and its Atom feed is valid but empty). This is not a script error.
 - `instagram` is `[]` with status `failed: HTTP 429 from www.instagram.com` because Instagram blocks anonymous data-center requests. Set `INSTAGRAM_RSS_URL` to enable reels.
 - The section is not hidden when both lists are empty; it shows clear fallback cards that link to the channel and profile.
+- The GitHub account has 11 repositories: 9 public, non-fork repositories are listed on the page; the 2 forks are skipped on purpose. The static rows were refreshed from the GitHub API on December 20, 2026.
 
 ## Local development / اجرای محلی
 
@@ -86,13 +104,34 @@ python3 -m http.server 8080
 # 2. Refresh the feed cache manually (no dependencies, Node 20+)
 node scripts/update-feeds.mjs
 # optional: FEED_LIMIT=6 YOUTUBE_HANDLE=matrixteam-403 node scripts/update-feeds.mjs
+
+# 3. Check the script and inline JavaScript syntax
+node --check scripts/update-feeds.mjs
 ```
 
-Open the site at `http://localhost:8080/`. Test the language switch, the copy-email button, the feeds and the console; the GitHub API works from localhost but has a 60 requests/hour per-IP limit.
+Open the site at `http://localhost:8080/`. Test the language switch, the copy-email button, the feeds and the console; the GitHub API works from localhost but has a 60 requests/hour per-IP limit. To try the 404 page locally, open a path that does not exist such as `http://localhost:8080/missing-page` (a plain static server returns its own 404; GitHub Pages uses `404.html`).
+
+## Quality checks / بررسی‌های کیفیت
+
+Checks done on the current version (December 20, 2026):
+
+- **Links:** every outbound link and every `matrixteam.cv` project page returned HTTP 200; `og-card.png`, `robots.txt`, `sitemap.xml` and `data/feeds.json` returned HTTP 200. All `target="_blank"` links carry `rel="noopener noreferrer"`.
+- **Layout:** no horizontal overflow at 320, 360, 390, 414, 480, 560, 600, 768, 800, 900, 960, 961, 1024, 1280, 1440, 1920 and 2560 px.
+- **Console:** zero errors and zero warnings in Persian and English.
+- **Feeds and failure states:** HTTP 500 and malformed JSON fall back to the fallback cards; a sample feed with a `javascript:` item drops that item; dates and titles re-render in both languages.
+- **Accessibility:** skip link, keyboard focus outlines, tap targets ≥ 36px at 320px, no duplicate ids, all translation keys present in `fa` and `en`, reduced-motion mode shows all content with animations off.
+- **SEO:** valid JSON-LD, valid `sitemap.xml` and `data/feeds.json`, canonical and social tags present.
+- **Live check:** GitHub Actions "Deploy Matrix Team site to GitHub Pages" succeeds for the latest commit and the live `index.html` matches the repository byte for byte.
+
+## Browser support / پشتیبانی مرورگر
+
+- **Baseline:** current Chrome, Edge, Firefox and Safari on desktop and mobile. The page uses CSS `color-mix()`, `inset-inline` logical properties and `aspect-ratio`.
+- **Progressive enhancements:** View Transitions for the language cross-fade, `IntersectionObserver` for reveal and scroll spy, `requestIdleCallback` for deferred data loading, and the Clipboard API (with an `execCommand` fallback for older or insecure contexts). If an enhancement is not supported, the page still works without it.
+- **Reduced motion and contrast:** `prefers-reduced-motion: reduce` and `prefers-contrast: more` are respected.
 
 ## Deployment / انتشار
 
-- Push to `main`. The pinned `pages.yml` workflow packs the repository root (without `.git` and `.github`) and deploys it with GitHub Pages. `CNAME` keeps the custom domain `matrixteam.cv`.
+- Push to `main`. The pinned `pages.yml` workflow packs the repository root (without `.git` and `.github`) and deploys it with GitHub Pages. `CNAME` keeps the custom domain `matrixteam.cv`. `404.html` and `data/` are part of the artifact.
 - `update-feeds.yml` commits `data/feeds.json` on its schedule, which in turn triggers `pages.yml`.
 - Do not put access tokens or secrets in this repository; the workflows use the built-in `GITHUB_TOKEN` with minimal permissions.
 
@@ -106,5 +145,6 @@ Open the site at `http://localhost:8080/`. Test the language switch, the copy-em
 | GitHub rows show “نمایش فهرست ذخیره‌شده” / “Showing saved list” | Public GitHub API rate limit or offline | The static rows stay visible; the status clears on the next load within the hourly limit. |
 | Page looks left-to-right in Persian | A saved language preference | Press the `EN / فارسی` button; the choice is stored per browser. |
 | Copy button says “کپی نشد” / “Copy failed” | Clipboard API blocked in an insecure context | Open the site over HTTPS or use the `mailto:` link. |
+| A missing path shows the 404 page with a blank code box | The path was `/404.html` itself or the script was blocked | Normal on `/404.html`; the links still work. |
 | Old content after deploy | GitHub Pages or browser cache | Wait for the Pages workflow to finish, then hard-refresh. |
 | Horizontal scroll on a small phone | A very wide element was added | Check at 320px width with DevTools; the page must not exceed the viewport width. |

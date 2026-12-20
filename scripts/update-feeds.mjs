@@ -70,15 +70,29 @@ async function request(url, headers = {}, attempts = 3) {
   throw lastError;
 }
 
+function fromCodePoint(code) {
+  // Invalid numeric entities (for example &#0; or a huge value) must not crash the run.
+  try {
+    return String.fromCodePoint(code);
+  } catch {
+    return '';
+  }
+}
+
 function decodeEntities(value = '') {
   return value
     .replace(/&lt;/g, '<')
     .replace(/&gt;/g, '>')
     .replace(/&quot;/g, '"')
     .replace(/&apos;/g, "'")
-    .replace(/&#(\d+);/g, (_, code) => String.fromCodePoint(Number(code)))
-    .replace(/&#x([0-9a-f]+);/gi, (_, code) => String.fromCodePoint(parseInt(code, 16)))
+    .replace(/&#(\d+);/g, (_, code) => fromCodePoint(Number(code)))
+    .replace(/&#x([0-9a-f]+);/gi, (_, code) => fromCodePoint(parseInt(code, 16)))
     .replace(/&amp;/g, '&');
+}
+
+// Only plain web links are kept, so a malformed feed can never inject another scheme.
+function isWebUrl(value) {
+  return typeof value === 'string' && /^https?:\/\//i.test(value.trim());
 }
 
 function textOf(block, tag) {
@@ -151,13 +165,13 @@ async function fetchYoutube() {
     return {
       id: videoId,
       title: cleanTitle(textOf(entry, 'title'), 'YouTube'),
-      url: link || (videoId ? `https://www.youtube.com/watch?v=${videoId}` : ''),
+              url: isWebUrl(link) ? link.trim() : (videoId ? `https://www.youtube.com/watch?v=${videoId}` : ''),
       thumbnail: thumbnailFor(videoId, thumbnail),
       published: toIso(textOf(entry, 'published')),
       kind: 'video',
     };
   });
-  return items.filter((item) => item.url);
+  return items.filter((item) => isWebUrl(item.url));
 }
 
 function parseInstagramRss(xml) {
@@ -165,7 +179,7 @@ function parseInstagramRss(xml) {
   return blocksOf(xml, 'item')
     .slice(0, LIMIT)
     .map((item) => {
-      const link = textOf(item, 'link');
+      const link = textOf(item, 'link') || textOf(item, 'guid');
       const image =
         (item.match(/<media:content[^>]*url="([^"]+)"/) || [])[1] ||
         (item.match(/<enclosure[^>]*url="([^"]+)"/) || [])[1] ||
@@ -180,7 +194,7 @@ function parseInstagramRss(xml) {
         kind: 'reel',
       };
     })
-    .filter((item) => item.url);
+    .filter((item) => isWebUrl(item.url));
 }
 
 async function fetchInstagram() {
