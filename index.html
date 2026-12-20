@@ -271,6 +271,9 @@
     .js .reveal:not(.is-done) { transition: opacity .7s cubic-bezier(.16, 1, .3, 1), transform .7s cubic-bezier(.16, 1, .3, 1), filter .7s cubic-bezier(.16, 1, .3, 1); transition-delay: calc(var(--d, 0) * 65ms); }
     .js .reveal:not(.is-in) { opacity: 0; transform: translateY(22px) scale(.98); filter: blur(5px); }
     .js .reveal.is-in { opacity: 1; }
+    /* Website cards arrive a little softer and slower, one row after another. */
+    .js .site-grid .site-card.reveal:not(.is-done) { transition-duration: .8s; }
+    .js .site-card.reveal:not(.is-in) { transform: translateY(26px) scale(.965); }
 
     /* About */
     .about-panel {
@@ -558,6 +561,9 @@
       background: linear-gradient(90deg, transparent, var(--lime), transparent);
       opacity: 0; transform: scaleX(.4); transition: opacity .3s ease, transform .3s ease;
     }
+    /* A short lime sweep runs across the top of each card as it arrives (no fill, so hover still works). */
+    @keyframes site-arrive { 0% { opacity: 0; transform: scaleX(.15); } 35% { opacity: .85; } 100% { opacity: 0; transform: scaleX(1); } }
+    .js .site-card.reveal.is-in::after { animation: site-arrive 1.1s cubic-bezier(.22, .7, .25, 1) .12s; }
     .site-card-head { display: flex; align-items: center; justify-content: space-between; color: var(--lime); }
     .site-id { font: 10px/1 var(--mono); color: #718482; transition: color .2s ease; }
     .site-card-head svg { width: 17px; height: 17px; transition: transform .2s ease; }
@@ -627,10 +633,12 @@
     .repo-status { display: inline-flex; align-items: center; gap: 7px; color: #8e9ca1; }
     .repo-status::before { width: 7px; height: 7px; border-radius: 50%; content: ""; background: var(--lime); box-shadow: 0 0 10px rgba(185, 255, 65, .7); }
     .repo-status.is-fallback::before { background: #a0a8b2; box-shadow: none; }
-    /* Repository sort pills, last-sync time and refresh button */
-    .repo-sort { display: none; flex-wrap: wrap; align-items: center; gap: 7px; margin: -4px 0 14px; }
-    html.js .repo-sort { display: flex; }
+    /* Repository tools: sort pills and the recent-only filter (shown only when JavaScript can drive them) */
+    .repo-tools { display: none; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin: -4px 0 14px; }
+    html.js .repo-tools { display: flex; }
+    .repo-sort { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; }
     .repo-sort-label { margin-inline-end: 2px; color: #8e9ca1; font-size: 11.5px; }
+    .repo-recent-btn svg { width: 14px; height: 14px; flex: none; }
     .repo-sort-btn {
       display: inline-flex; align-items: center; min-height: 40px; padding: 0 12px;
       border: 1px solid var(--line); border-radius: 999px; color: #b6c3c3;
@@ -642,6 +650,9 @@
       .repo-sort-btn:hover { color: #e9f0e8; border-color: var(--line-strong); background: rgba(255, 255, 255, .05); }
     }
     .repo-sort-btn.is-active { color: var(--lime); border-color: rgba(185, 255, 65, .55); background: rgba(185, 255, 65, .1); }
+    .repo-foot-main { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; }
+    .repo-summary { color: #9caab0; font-size: 11.5px; }
+    html[lang="fa"] .repo-summary { font-family: var(--font); }
     .repo-sync { display: inline-flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 8px 12px; }
     .repo-sync-time { color: #83938f; font-size: 11px; }
     .repo-sync-time time { direction: ltr; unicode-bidi: isolate; }
@@ -843,6 +854,8 @@
       .repo-all { justify-content: center; }
       .repo-status { justify-content: center; }
       .repo-sync { justify-content: center; }
+      .repo-foot-main { justify-content: center; }
+      .repo-tools { justify-content: center; }
       .repo-sort-label { flex-basis: 100%; margin-bottom: 1px; }
       .fallback-desc { font-size: 12px; }
     }
@@ -865,7 +878,7 @@
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
       *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
-      .orbit, .emblem, .badge-dot, .topbar, .hero::before, .hero::after, .hero-copy > *, .hero-art, .about-panel::before, .repo-status::before, .stat-value, .section-title, .repo-list > li, .feed-list.is-swapping, .feed-list.is-swapping .media-card, .repo-refresh.is-loading svg { animation: none !important; }
+      .orbit, .emblem, .badge-dot, .topbar, .hero::before, .hero::after, .hero-copy > *, .hero-art, .about-panel::before, .repo-status::before, .stat-value, .section-title, .repo-list > li, .feed-list.is-swapping, .feed-list.is-swapping .media-card, .repo-refresh.is-loading svg, .site-card::after { animation: none !important; }
       .js .reveal, .js .reveal:not(.is-in) { opacity: 1 !important; transform: none !important; filter: none !important; transition: none !important; }
       .to-top { transition: none !important; }
       .topbar { transition: none !important; }
@@ -885,7 +898,7 @@
     @media print {
       html { scroll-behavior: auto; }
       body { background: #fff; color: #111; }
-      body::before, .scroll-progress, .to-top, .quick-nav, .topbar-actions, .hero-art, .skip-link, .copy-button, .hero-actions, .about-actions, .page-guide, .topbar::after, .filter-bar, .filter-empty, .filter-hint, .feed-tabs, .repo-sort, .repo-refresh { display: none !important; }
+      body::before, .scroll-progress, .to-top, .quick-nav, .topbar-actions, .hero-art, .skip-link, .copy-button, .hero-actions, .about-actions, .page-guide, .topbar::after, .filter-bar, .filter-empty, .filter-hint, .feed-tabs, .repo-tools, .repo-refresh { display: none !important; }
       .repo-list > li { animation: none !important; opacity: 1 !important; transform: none !important; }
       .feed-list.is-swapping, .feed-list.is-swapping .media-card { animation: none !important; opacity: 1 !important; transform: none !important; }
       .page { width: auto; padding: 0; }
@@ -1313,11 +1326,17 @@
         <span class="filter-count" id="reposCount" role="status" aria-live="polite" hidden></span>
       </div>
       <p class="filter-hint" id="repoSearchHint" data-i18n="searchReposHint">نام، توضیح، زبان یا ستاره را بنویس؛ مثلاً «Android» یا «۱۶۷۱». برای پاک کردن Esc را بزن.</p>
-      <div class="repo-sort reveal" role="group" aria-label="مرتب‌سازی مخزن‌ها" data-i18n-aria="sortLabel">
-        <span class="repo-sort-label" data-i18n="sortBy">مرتب‌سازی:</span>
-        <button class="repo-sort-btn is-active" type="button" data-repo-sort="updated" aria-pressed="true"><span data-i18n="sortUpdated">آخرین به‌روزرسانی</span></button>
-        <button class="repo-sort-btn" type="button" data-repo-sort="stars" aria-pressed="false"><span data-i18n="sortStars">بیشترین ستاره</span></button>
-        <button class="repo-sort-btn" type="button" data-repo-sort="name" aria-pressed="false"><span data-i18n="sortName">نام</span></button>
+      <div class="repo-tools reveal">
+        <div class="repo-sort" role="group" aria-label="مرتب‌سازی مخزن‌ها" data-i18n-aria="sortLabel">
+          <span class="repo-sort-label" data-i18n="sortBy">مرتب‌سازی:</span>
+          <button class="repo-sort-btn is-active" type="button" data-repo-sort="updated" aria-pressed="true"><span data-i18n="sortUpdated">آخرین به‌روزرسانی</span></button>
+          <button class="repo-sort-btn" type="button" data-repo-sort="stars" aria-pressed="false"><span data-i18n="sortStars">بیشترین ستاره</span></button>
+          <button class="repo-sort-btn" type="button" data-repo-sort="name" aria-pressed="false"><span data-i18n="sortName">نام</span></button>
+        </div>
+        <button class="repo-sort-btn repo-recent-btn" id="repoRecent" type="button" aria-pressed="false" aria-controls="repoList" aria-label="فقط مخزن‌های به‌روزشده در ۳۰ روز اخیر" data-i18n-aria="repoRecentLabel">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-width="1.8"/><path d="M12 7.5V12l3 2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span data-i18n="repoRecent">فقط ۳۰ روز اخیر</span>
+        </button>
       </div>
       <ul class="repo-list" id="repoList">
         <li data-search="vpn proxy پروکسی کلاینت کلاینت‌ها">
@@ -1455,10 +1474,13 @@
       </ul>
       <p class="filter-empty" id="reposEmpty" data-i18n="searchEmpty" hidden>چیزی پیدا نشد. عبارت دیگری را امتحان کن.</p>
       <div class="repo-foot reveal">
-        <a class="repo-all" href="https://github.com/matrixteam403-hash?tab=repositories" target="_blank" rel="noopener noreferrer">
-          <span data-i18n="opensourceAll">دیدن همه در گیت‌هاب</span>
-          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="#icon-arrow-up-right"></use></svg>
-        </a>
+        <div class="repo-foot-main">
+          <a class="repo-all" href="https://github.com/matrixteam403-hash?tab=repositories" target="_blank" rel="noopener noreferrer">
+            <span data-i18n="opensourceAll">دیدن همه در گیت‌هاب</span>
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="#icon-arrow-up-right"></use></svg>
+          </a>
+          <span class="repo-summary" id="repoSummary">۹ مخزن، ۲۲ ستاره در کل</span>
+        </div>
         <span class="repo-sync">
           <span class="repo-status" id="repoStatus" aria-live="polite" hidden></span>
           <span class="repo-sync-time" id="repoSyncTime" hidden></span>
@@ -1516,12 +1538,12 @@
       // Stagger siblings so grids and lists cascade in instead of popping together.
       items.forEach(item => {
         const siblings = item.parentElement ? [...item.parentElement.children].filter(el => el.classList.contains('reveal')) : [item];
-        item.style.setProperty('--d', String(Math.min(Math.max(siblings.indexOf(item), 0), 5)));
+        item.style.setProperty('--d', String(Math.min(Math.max(siblings.indexOf(item), 0), 9)));
       });
       const finish = item => {
         item.classList.add('is-in');
         const delay = Number(item.style.getPropertyValue('--d')) * 65;
-        setTimeout(() => item.classList.add('is-done'), 770 + delay);
+        setTimeout(() => item.classList.add('is-done'), 860 + delay);
       };
       let observerFired = false;
       const observer = new IntersectionObserver(entries => {
@@ -1781,6 +1803,9 @@
         sortUpdated: 'آخرین به‌روزرسانی', sortStars: 'بیشترین ستاره', sortName: 'نام',
         repoSyncLabel: 'آخرین همگام‌سازی با گیت‌هاب:',
         repoRefresh: 'تازه‌سازی', repoRefreshLabel: 'تازه‌سازی فهرست مخزن‌ها از گیت‌هاب',
+        repoRecent: 'فقط ۳۰ روز اخیر', repoRecentLabel: 'فقط مخزن‌های به‌روزشده در ۳۰ روز اخیر',
+        repoRecentEmpty: 'مخزنی در ۳۰ روز اخیر به‌روز نشده است.',
+        repoSummary: '{repos} مخزن، {stars} ستاره در کل',
         sitesTitle: 'سایت‌های Matrix Team', sitesCaption: 'پروژه‌ها و ابزارهای آنلاین تیم روی دامنه‌ی رسمی matrixteam.cv',
         siteDesc1: 'فهرست و راهنمای سرورها و سرویس‌های ابری',
         siteDesc2: 'منابع والپیپر برای پیدا کردن تصاویر پس‌زمینه',
@@ -1895,6 +1920,9 @@
         sortUpdated: 'Last updated', sortStars: 'Most stars', sortName: 'Name',
         repoSyncLabel: 'Last GitHub sync:',
         repoRefresh: 'Refresh', repoRefreshLabel: 'Refresh the repository list from GitHub',
+        repoRecent: 'Last 30 days', repoRecentLabel: 'Only repositories updated in the last 30 days',
+        repoRecentEmpty: 'No repository was updated in the last 30 days.',
+        repoSummary: '{repos} repos, {stars} stars in total',
         sitesTitle: 'Matrix Team websites', sitesCaption: 'Our online projects and tools on the official matrixteam.cv domain',
         siteDesc1: 'A guide to cloud servers and hosting services',
         siteDesc2: 'Wallpaper sources for finding background images',
@@ -1959,11 +1987,15 @@
       status: document.getElementById('repoStatus'),
       sync: document.getElementById('repoSyncTime'),
       refresh: document.getElementById('repoRefresh'),
+      recent: document.getElementById('repoRecent'),
+      summary: document.getElementById('repoSummary'),
       template: document.getElementById('repoTemplate')
     };
     const REPO_SYNC_KEY = 'matrix-team-repo-sync';
     const REPO_SORT_KEYS = ['updated', 'stars', 'name'];
+    const REPO_RECENT_DAYS = 30;
     let repoSort = 'updated';
+    let repoRecentOnly = false;
     try {
       const fromUrl = new URLSearchParams(location.search).get('sort');
       if (REPO_SORT_KEYS.includes(fromUrl)) repoSort = fromUrl;
@@ -2069,6 +2101,46 @@
       });
     });
 
+    // Recent-only filter: keeps repositories updated in the last 30 days, read from the GitHub dates.
+    function isRecentStamp(value) {
+      const ts = Date.parse(value || '');
+      if (Number.isNaN(ts)) return false;
+      const age = Date.now() - ts;
+      return age >= 0 && age <= REPO_RECENT_DAYS * 86400000;
+    }
+    function refreshRepoRecent() {
+      if (!repoElements.list) return;
+      [...repoElements.list.children].forEach(row => {
+        const stamp = row.querySelector('time[data-repo-date]');
+        row.dataset.recent = isRecentStamp(stamp ? stamp.dataset.repoDate : '') ? '1' : '0';
+      });
+    }
+    function setRepoRecentUi() {
+      if (!repoElements.recent) return;
+      repoElements.recent.classList.toggle('is-active', repoRecentOnly);
+      repoElements.recent.setAttribute('aria-pressed', repoRecentOnly ? 'true' : 'false');
+    }
+    if (repoElements.recent) {
+      repoElements.recent.addEventListener('click', () => {
+        repoRecentOnly = !repoRecentOnly;
+        setRepoRecentUi();
+        applyFilters();
+      });
+    }
+    // "N repos, M stars in total" under the list, counted from the same row data.
+    function renderRepoSummary() {
+      if (!repoElements.summary || !repoElements.list) return;
+      const rows = [...repoElements.list.children];
+      const stars = rows.reduce((sum, row) => {
+        const pill = row.querySelector('.repo-stars');
+        const digits = pill ? filterNormalize(pill.textContent).match(/\d+/) : null;
+        return sum + (digits ? Number(digits[0]) : 0);
+      }, 0);
+      repoElements.summary.textContent = translations[currentLang].repoSummary
+        .replace('{repos}', filterNumber(rows.length))
+        .replace('{stars}', filterNumber(stars));
+    }
+
     // Dates live in UTC on data-repo-date and are localised for the active language.
     function refreshRepoDates(root) {
       (root || document).querySelectorAll('[data-repo-date]').forEach(element => {
@@ -2127,6 +2199,8 @@
         .sort((a, b) => new Date(b.pushed_at || 0) - new Date(a.pushed_at || 0));
       if (!items.length || !repoElements.list || !repoElements.template) return;
       repoElements.list.replaceChildren(...items.map(buildRepoRow));
+      refreshRepoRecent();
+      renderRepoSummary();
       applyRepoSort();
       applyFilters();
     }
@@ -2384,17 +2458,25 @@
       const t = translations[currentLang];
       filterGroups.forEach(group => {
         const query = filterNormalize(group.input.value);
+        const extra = group.extra && group.extra.active() ? group.extra : null;
+        const active = !!query || !!extra;
         let shown = 0;
         const items = [...group.list.children];
         items.forEach(item => {
-          const hit = !query || filterNormalize(`${item.textContent} ${item.getAttribute('href') || ''} ${item.dataset.search || ''}`).includes(query);
+          let hit = !query || filterNormalize(`${item.textContent} ${item.getAttribute('href') || ''} ${item.dataset.search || ''}`).includes(query);
+          if (hit && extra) hit = extra.test(item);
           item.hidden = !hit;
           if (hit) shown += 1;
         });
-        if (group.empty) group.empty.hidden = !(query && shown === 0);
+        if (group.empty) {
+          const showEmpty = active && shown === 0;
+          group.empty.hidden = !showEmpty;
+          // With only the 30-day filter on, explain that instead of asking for another word.
+          if (showEmpty) group.empty.textContent = t[group.emptyExtraKey && extra && !query ? group.emptyExtraKey : 'searchEmpty'];
+        }
         if (group.count) {
-          group.count.hidden = !query;
-          if (query) group.count.textContent = t.searchCount.replace('{shown}', filterNumber(shown)).replace('{total}', filterNumber(items.length));
+          group.count.hidden = !active;
+          if (active) group.count.textContent = t.searchCount.replace('{shown}', filterNumber(shown)).replace('{total}', filterNumber(items.length));
         }
         if (group.clear) group.clear.hidden = !group.input.value;
       });
@@ -2402,7 +2484,7 @@
     function setupFilter(inputId, listId, emptyId, countId, clearId) {
       const input = document.getElementById(inputId);
       const list = document.getElementById(listId);
-      if (!input || !list) return;
+      if (!input || !list) return null;
       const group = {
         input, list,
         empty: document.getElementById(emptyId),
@@ -2426,9 +2508,14 @@
           input.focus();
         });
       }
+      return group;
     }
     setupFilter('siteSearch', 'siteList', 'sitesEmpty', 'sitesCount', 'siteSearchClear');
-    setupFilter('repoSearch', 'repoList', 'reposEmpty', 'reposCount', 'repoSearchClear');
+    const repoFilterGroup = setupFilter('repoSearch', 'repoList', 'reposEmpty', 'reposCount', 'repoSearchClear');
+    if (repoFilterGroup) {
+      repoFilterGroup.extra = { active: () => repoRecentOnly, test: item => item.dataset.recent === '1' };
+      repoFilterGroup.emptyExtraKey = 'repoRecentEmpty';
+    }
 
     function renderLanguage() {
       const t = translations[currentLang];
@@ -2467,6 +2554,7 @@
       if (countEls.length) setFinalCounts();
       if (repoElements.status && repoState.status) repoElements.status.textContent = t[repoState.status];
       renderRepoSync();
+      renderRepoSummary();
       const copy = document.getElementById('copyEmail');
       if (copy) {
         copy.classList.remove('is-copied');
@@ -2550,6 +2638,8 @@
     });
 
     refreshRepoDates();
+    refreshRepoRecent();
+    renderRepoSummary();
     applyRepoSort();
     renderRepoSync();
     if ('requestIdleCallback' in window) requestIdleCallback(() => loadRepos(), { timeout: 1500 });
