@@ -27,16 +27,45 @@
   <meta name="twitter:title" content="Matrix Team | تیم محتوا و پروژه‌های آنلاین">
   <meta name="twitter:description" content="صفحه‌ی رسمی Matrix Team؛ معرفی تیم، شبکه‌های اجتماعی، پروژه‌های آنلاین، ابزارها و مخزن‌های متن‌باز در یک‌جا.">
   <meta name="twitter:image" content="https://matrixteam.cv/og-card.png">
+  <meta name="twitter:image:alt" content="Matrix Team — Official Links">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:secure_url" content="https://matrixteam.cv/og-card.png">
   <script type="application/ld+json">{
     "@context":"https://schema.org",
-    "@type":"Organization",
-    "name":"Matrix Team",
-    "description":"تیم خلاق تولید محتوا و سازنده پروژه‌ها و ابزارهای آنلاین و متن‌باز.",
-    "url":"https://matrixteam.cv/",
-    "email":"matrixteam403@gmail.com",
-    "sameAs":["https://github.com/matrixteam403-hash","https://youtube.com/@matrixteam-403","https://www.instagram.com/matrixteam403/","https://x.com/MatrixTeam403","https://t.me/matrixteam403"]
+    "@graph":[
+      {
+        "@type":"Organization",
+        "@id":"https://matrixteam.cv/#organization",
+        "name":"Matrix Team",
+        "description":"تیم خلاق تولید محتوا و سازنده پروژه‌ها و ابزارهای آنلاین و متن‌باز.",
+        "url":"https://matrixteam.cv/",
+        "logo":"https://matrixteam.cv/og-card.png",
+        "image":"https://matrixteam.cv/og-card.png",
+        "email":"matrixteam403@gmail.com",
+        "sameAs":["https://github.com/matrixteam403-hash","https://youtube.com/@matrixteam-403","https://www.instagram.com/matrixteam403/","https://x.com/MatrixTeam403","https://t.me/matrixteam403"]
+      },
+      {
+        "@type":"WebSite",
+        "@id":"https://matrixteam.cv/#website",
+        "name":"Matrix Team",
+        "url":"https://matrixteam.cv/",
+        "inLanguage":["fa-IR","en-US"],
+        "publisher":{"@id":"https://matrixteam.cv/#organization"}
+      }
+    ]
   }</script>
   <title>Matrix Team | تیم محتوا و پروژه‌های آنلاین</title>
+  <script>
+    // Set direction and the .js hook before first paint to avoid a flash of hidden or mis-directed content.
+    try {
+      document.documentElement.classList.add('js');
+      var savedLang = localStorage.getItem('matrix-team-language');
+      if (savedLang === 'en' || savedLang === 'fa') {
+        document.documentElement.lang = savedLang;
+        document.documentElement.dir = savedLang === 'fa' ? 'rtl' : 'ltr';
+      }
+    } catch (_) {}
+  </script>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23080b10'/%3E%3Cpath d='M15 47V17h7l10 15 10-15h7v30h-8V30L32 43 23 30v17z' fill='%23b9ff41'/%3E%3C/svg%3E">
   <style>
     :root {
@@ -125,8 +154,8 @@
       position: absolute; inset-inline: 0; bottom: 0; height: 1px; content: "";
       background: var(--lime); transform: scaleX(0); transform-origin: center; transition: transform .2s ease;
     }
-    .quick-nav a:hover { color: var(--lime); }
-    .quick-nav a:hover::after { transform: scaleX(1); }
+    .quick-nav a:hover, .quick-nav a.is-active { color: var(--lime); }
+    .quick-nav a:hover::after, .quick-nav a.is-active::after { transform: scaleX(1); }
     .topbar-actions { display: flex; align-items: center; gap: 9px; }
     .official-badge { display: inline-flex; align-items: center; gap: 8px; color: #a8b8ae; font-size: 11px; white-space: nowrap; }
     .badge-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--lime); box-shadow: 0 0 10px var(--lime); animation: pulse 2.8s ease-in-out infinite; }
@@ -216,9 +245,11 @@
     .section-index { flex: none; color: #6f807c; font: 10.5px/1.6 var(--mono); letter-spacing: .14em; direction: ltr; }
     html[lang="fa"] h1, html[lang="fa"] .section-title, html[lang="fa"] .brand-name, html[lang="fa"] .eyebrow { letter-spacing: normal; }
 
-    /* Reveal on scroll */
-    .js .reveal { opacity: 0; transform: translateY(16px); }
-    .js .reveal.is-in { opacity: 1; transform: none; transition: opacity .55s ease, transform .55s ease; }
+    /* Reveal on scroll: the transition lives on the hidden state, so card hover
+       transforms and transitions keep working after the element has arrived. */
+    .js .reveal:not(.is-done) { transition: opacity .6s cubic-bezier(.22, .7, .25, 1), transform .6s cubic-bezier(.22, .7, .25, 1); transition-delay: calc(var(--d, 0) * 55ms); }
+    .js .reveal:not(.is-in) { opacity: 0; transform: translateY(18px) scale(.985); }
+    .js .reveal.is-in { opacity: 1; }
 
     /* About */
     .about-panel {
@@ -262,6 +293,7 @@
     .value-icon {
       display: grid; width: 42px; height: 42px; flex: none; place-items: center;
       border: 1px solid rgba(185, 255, 65, .24); border-radius: 12px; color: var(--lime); background: rgba(185, 255, 65, .07);
+      transition: transform .25s ease, box-shadow .25s ease;
     }
     .value-icon svg { width: 20px; height: 20px; }
     .value h3 { margin: 0 0 4px; font-size: 14.5px; font-weight: 800; line-height: 1.6; }
@@ -289,6 +321,7 @@
       display: grid; width: 44px; height: 44px; place-items: center; border-radius: 13px; color: var(--accent);
       border: 1px solid color-mix(in srgb, var(--accent) 30%, transparent);
       background: color-mix(in srgb, var(--accent) 9%, transparent);
+      transition: transform .25s ease, box-shadow .25s ease;
     }
     .social-icon svg { width: 22px; height: 22px; }
     .arrow { display: grid; width: 30px; height: 30px; place-items: center; border: 1px solid var(--line); border-radius: 50%; color: #b8c2cc; transition: transform .2s ease, color .2s ease, border-color .2s ease; }
@@ -301,14 +334,14 @@
       .social-card:hover { transform: translateY(-5px); border-color: color-mix(in srgb, var(--accent) 44%, transparent); background: rgba(21, 28, 38, .96); }
       .social-card:hover::after { opacity: .13; transform: scale(1.2); }
       .social-card:hover .arrow { color: var(--accent); border-color: color-mix(in srgb, var(--accent) 40%, transparent); transform: translate(-2px, -2px); }
-      [dir="rtl"] .social-card:hover .arrow { transform: translate(2px, -2px) rotate(180deg); }
+      [dir="rtl"] .social-card:hover .arrow { transform: translate(-2px, -2px); }
     }
     .contact-bar { display: flex; align-items: center; gap: 13px; margin-top: 12px; padding: 14px 18px; border: 1px solid var(--line); border-radius: var(--radius-md); background: var(--panel); }
     .contact-icon { display: grid; width: 40px; height: 40px; flex: none; place-items: center; border: 1px solid rgba(255, 210, 122, .28); border-radius: 12px; color: var(--amber); background: rgba(255, 210, 122, .08); }
     .contact-icon svg { width: 19px; height: 19px; }
     .contact-text { display: flex; min-width: 0; flex-direction: column; }
     .contact-label { color: var(--muted); font-size: 11px; }
-    .contact-value { color: var(--text); font: 13px/1.7 var(--mono); text-decoration: none; direction: ltr; overflow-wrap: anywhere; }
+    .contact-value { display: inline-flex; align-items: center; min-height: 40px; color: var(--text); font: 13px/1.7 var(--mono); text-decoration: none; direction: ltr; overflow-wrap: anywhere; }
     .contact-value:hover { color: var(--amber); }
     .contact-bar .copy-button { margin-inline-start: auto; }
     .copy-button {
@@ -326,7 +359,7 @@
       border-radius: 13px; color: var(--text); background: rgba(15, 21, 29, .64); text-decoration: none;
       transition: border-color .18s ease, background .18s ease, transform .18s ease;
     }
-    .project-index { order: 2; flex: none; color: rgba(185, 255, 65, .82); font: 13px/1 var(--mono); font-weight: 900; letter-spacing: .08em; }
+    .project-index { order: 2; flex: none; color: rgba(185, 255, 65, .82); font: 13px/1 var(--mono); font-weight: 900; letter-spacing: .08em; transition: transform .25s ease; }
     .project-main { order: 1; min-width: 0; flex: 1; }
     .project-name { margin: 0; font-size: 16px; font-weight: 800; line-height: 1.55; }
     .project-desc { margin: 4px 0 0; color: var(--muted); font-size: 13px; line-height: 1.9; }
@@ -339,7 +372,7 @@
     @media (hover: hover) {
       .project:hover { transform: translateY(-2px); border-color: rgba(185, 255, 65, .32); background: rgba(21, 28, 38, .96); }
       .project:hover .project-link { color: var(--lime); border-color: rgba(185, 255, 65, .42); transform: translate(-2px, -2px); }
-      [dir="rtl"] .project:hover .project-link { transform: translate(2px, -2px) rotate(180deg); }
+      [dir="rtl"] .project:hover .project-link { transform: translate(-2px, -2px); }
     }
 
     /* Latest feed */
@@ -398,7 +431,7 @@
     @media (hover: hover) {
       .site-card:hover { transform: translateY(-4px); border-color: rgba(185, 255, 65, .4); }
       .site-card:hover .site-card-head svg { transform: translate(2px, -2px); }
-      [dir="rtl"] .site-card:hover .site-card-head svg { transform: translate(-2px, -2px) rotate(180deg); }
+      [dir="rtl"] .site-card:hover .site-card-head svg { transform: translate(-2px, -2px) scaleX(-1); }
     }
 
     /* Open source */
@@ -422,7 +455,7 @@
     @media (hover: hover) {
       .repo:hover { transform: translateY(-2px); border-color: rgba(185, 255, 65, .32); background: rgba(21, 28, 38, .96); }
       .repo:hover .repo-arrow { color: var(--lime); border-color: rgba(185, 255, 65, .42); transform: translate(-2px, -2px); }
-      [dir="rtl"] .repo:hover .repo-arrow { transform: translate(2px, -2px) rotate(180deg); }
+      [dir="rtl"] .repo:hover .repo-arrow { transform: translate(-2px, -2px); }
     }
     .repo-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px; margin: 14px 2px 0; font-size: 12px; }
     .repo-all {
@@ -450,6 +483,97 @@
     .footer-nav a:hover { color: var(--lime); }
     .footer-tag { color: #8e9ba2; font-size: 11px; letter-spacing: .06em; }
     html[lang="fa"] .footer-tag { letter-spacing: normal; }
+
+    /* Polish layer: scroll UI, hero entrance, hover light and RTL arrows */
+    .scroll-progress {
+      position: fixed; z-index: 60; inset-block-start: 0; inset-inline: 0; height: 2px; pointer-events: none;
+      background: linear-gradient(90deg, var(--lime), var(--cyan));
+      transform: scaleX(0); transform-origin: left; opacity: .9;
+    }
+    [dir="rtl"] .scroll-progress { transform-origin: right; }
+    @media (min-width: 961px) {
+      .topbar {
+        position: sticky; top: 0; z-index: 30; margin: 0 -2px 12px; padding: 8px 2px;
+        border: 1px solid transparent; border-radius: 16px;
+        transition: background .25s ease, border-color .25s ease, box-shadow .25s ease;
+      }
+      .topbar.is-scrolled {
+        padding-inline: 14px; background: rgba(9, 13, 18, .8); border-color: var(--line);
+        box-shadow: 0 10px 30px rgba(0, 0, 0, .3);
+        -webkit-backdrop-filter: blur(14px) saturate(140%); backdrop-filter: blur(14px) saturate(140%);
+      }
+      section:not(.hero) { scroll-margin-top: 96px; }
+    }
+
+    /* Hero entrance and ambient light */
+    @keyframes rise-in { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+    @keyframes hero-orb { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(26px, 18px, 0) scale(1.08); } }
+    @keyframes hero-glow { from { transform: translate3d(0, 0, 0) scale(1); opacity: .8; } to { transform: translate3d(-34px, 22px, 0) scale(1.12); opacity: 1; } }
+    @keyframes emblem-glow {
+      0%, 100% { box-shadow: 0 22px 50px rgba(0, 0, 0, .45), 0 0 46px rgba(185, 255, 65, .12), inset 0 1px 0 rgba(255, 255, 255, .18); }
+      50% { box-shadow: 0 22px 50px rgba(0, 0, 0, .45), 0 0 74px rgba(185, 255, 65, .28), inset 0 1px 0 rgba(255, 255, 255, .18); }
+    }
+    .hero::before { animation: hero-orb 11s ease-in-out infinite alternate; }
+    .hero::after {
+      position: absolute; z-index: -1; inset-inline-end: -190px; top: -250px; width: 540px; height: 540px;
+      content: ""; border-radius: 50%; pointer-events: none;
+      background: radial-gradient(circle, rgba(127, 230, 224, .11), transparent 66%);
+      animation: hero-glow 15s ease-in-out infinite alternate;
+    }
+    .emblem { animation: emblem-float 6s ease-in-out infinite, emblem-glow 5.5s ease-in-out infinite; }
+    .hero-copy > * { animation: rise-in .7s cubic-bezier(.22, .7, .25, 1) both; }
+    .hero-copy > :nth-child(1) { animation-delay: .05s; }
+    .hero-copy > :nth-child(2) { animation-delay: .13s; }
+    .hero-copy > :nth-child(3) { animation-delay: .21s; }
+    .hero-copy > :nth-child(4) { animation-delay: .29s; }
+    .hero-copy > :nth-child(5) { animation-delay: .37s; }
+    .hero-art { animation: rise-in .9s cubic-bezier(.22, .7, .25, 1) .18s both; }
+
+    /* Pointer light on interactive cards (updated by pointermove in JS) */
+    .social-card, .site-card, .value, .project, .repo, .stat, .media-card { position: relative; }
+    .social-card::before, .site-card::before, .value::before, .project::before, .repo::before, .stat::before, .media-card::before {
+      position: absolute; inset: 0; z-index: 0; content: ""; border-radius: inherit; pointer-events: none;
+      background: radial-gradient(240px circle at var(--mx, 50%) var(--my, 50%), rgba(185, 255, 65, .1), transparent 66%);
+      opacity: 0; transition: opacity .25s ease;
+    }
+    @media (hover: hover) {
+      .social-card:hover::before, .site-card:hover::before, .value:hover::before, .project:hover::before,
+      .repo:hover::before, .stat:hover::before, .media-card:hover::before { opacity: 1; }
+      .social-card:hover .social-icon { transform: translateY(-2px) scale(1.06); box-shadow: 0 8px 22px rgba(0, 0, 0, .28); }
+      .value:hover .value-icon { transform: translateY(-2px) scale(1.05) rotate(-4deg); }
+      .project:hover .project-index { transform: translateX(3px); }
+      [dir="rtl"] .project:hover .project-index { transform: translateX(-3px); }
+    }
+    .btn:active, .lang-button:active, .copy-button:active, .repo-all:active { transform: translateY(0) scale(.98); }
+    .stat-value { font-variant-numeric: tabular-nums; }
+
+    /* Mirror external-link arrows in RTL so they point outward (up-left), not down-left */
+    [dir="rtl"] .arrow > svg, [dir="rtl"] .project-link > svg, [dir="rtl"] .repo-arrow > svg,
+    [dir="rtl"] .site-card-head > svg, [dir="rtl"] .repo-all > svg, [dir="rtl"] .btn-primary > svg { transform: scaleX(-1); }
+
+    /* Back to top */
+    .to-top {
+      position: fixed; z-index: 35; inset-block-end: max(18px, env(safe-area-inset-bottom)); inset-inline-end: max(18px, env(safe-area-inset-right));
+      display: grid; width: 44px; height: 44px; place-items: center; padding: 0; border-radius: 50%;
+      border: 1px solid var(--lime-line); color: var(--lime); background: rgba(12, 18, 24, .86);
+      cursor: pointer; opacity: 0; transform: translateY(12px) scale(.9); pointer-events: none;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, .35);
+      -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+      transition: opacity .25s ease, transform .25s ease, background .2s ease, border-color .2s ease;
+    }
+    .to-top.is-visible { opacity: 1; transform: none; pointer-events: auto; }
+    .to-top:hover { background: rgba(185, 255, 65, .14); border-color: var(--lime); }
+    .to-top svg { width: 18px; height: 18px; }
+    .page { padding-bottom: max(84px, env(safe-area-inset-bottom)); }
+    @media (max-width: 560px) {
+      .quick-nav { flex-wrap: nowrap; -webkit-overflow-scrolling: touch; }
+      .quick-nav a { display: inline-flex; flex: none; align-items: center; min-height: 40px; padding: 8px 15px; }
+      .footer-nav a { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 40px; padding: 0 8px; }
+      .lang-button { min-height: 42px; }
+    }
+    @media (max-width: 390px) {
+      .to-top { width: 42px; height: 42px; inset-block-end: max(14px, env(safe-area-inset-bottom)); inset-inline-end: max(14px, env(safe-area-inset-right)); }
+    }
 
     /* Responsive */
     @media (max-width: 960px) {
@@ -514,8 +638,9 @@
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
       *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
-      .orbit, .emblem, .badge-dot { animation: none !important; }
-      .js .reveal { opacity: 1 !important; transform: none !important; }
+      .orbit, .emblem, .badge-dot, .hero::before, .hero::after, .hero-copy > *, .hero-art { animation: none !important; }
+      .js .reveal, .js .reveal:not(.is-in) { opacity: 1 !important; transform: none !important; transition: none !important; }
+      .to-top { transition: none !important; }
     }
   </style>
 </head>
@@ -526,7 +651,9 @@
     <symbol id="icon-play" viewBox="0 0 24 24"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l11-6.5a1 1 0 0 0 0-1.72l-11-6.5A1 1 0 0 0 8 5.5Z" fill="currentColor"/></symbol>
     <symbol id="icon-grid" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="3.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.6"/></g></symbol>
     <symbol id="icon-chat" viewBox="0 0 24 24"><path d="M20 4H4a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h5v4l5-4h6a1 1 0 0 0 1-1V5a1 1 0 0 0-1-1Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+    <symbol id="icon-arrow-up" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   </svg>
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
   <a class="skip-link" href="#main-content" data-i18n="skip">رفتن به محتوای اصلی</a>
   <main class="page" id="main-content" tabindex="-1">
     <header class="topbar">
@@ -600,22 +727,22 @@
         </div>
         <div class="about-stats" aria-label="شاخص‌های تیم" data-i18n-aria="heroChipsLabel">
           <a class="stat" href="#websites">
-            <strong class="stat-value" data-i18n="stat1Value">۸</strong>
+            <strong class="stat-value" data-count="8" data-i18n="stat1Value">۸</strong>
             <span class="stat-label" data-i18n="stat1Label">پروژه‌ی آنلاین</span>
             <span class="stat-sub" data-i18n="stat1Sub">روی دامنه‌ی رسمی matrixteam.cv</span>
           </a>
           <a class="stat" href="#opensource">
-            <strong class="stat-value" data-i18n="stat2Value">۹</strong>
+            <strong class="stat-value" data-count="9" data-i18n="stat2Value">۹</strong>
             <span class="stat-label" data-i18n="stat2Label">مخزن عمومی</span>
             <span class="stat-sub" data-i18n="stat2Sub">روی گیت‌هاب برای همه باز است</span>
           </a>
           <a class="stat" href="#connect">
-            <strong class="stat-value" data-i18n="stat3Value">۴</strong>
+            <strong class="stat-value" data-count="4" data-i18n="stat3Value">۴</strong>
             <span class="stat-label" data-i18n="stat3Label">شبکه‌ی اجتماعی</span>
             <span class="stat-sub" data-i18n="stat3Sub">یوتیوب، اینستاگرام، تلگرام و X</span>
           </a>
           <a class="stat" href="#projects">
-            <strong class="stat-value" data-i18n="stat4Value">۳</strong>
+            <strong class="stat-value" data-count="3" data-i18n="stat4Value">۳</strong>
             <span class="stat-label" data-i18n="stat4Label">مسیر محتوا</span>
             <span class="stat-sub" data-i18n="stat4Sub">ویدیو، کامیونیتی و یادداشت</span>
           </a>
@@ -781,7 +908,7 @@
         </div>
         <span class="section-index">03 / LATEST</span>
       </div>
-      <div class="feed-list" id="latestYoutube">
+      <div class="feed-list reveal" id="latestYoutube">
         <h3 class="feed-heading" data-i18n="youtubeHeading">آخرین ویدیوها</h3>
         <div class="feed-grid" id="youtubeGrid">
           <a class="media-card is-fallback fb-youtube" href="https://youtube.com/@matrixteam-403" target="_blank" rel="noopener noreferrer">
@@ -794,7 +921,7 @@
           </a>
         </div>
       </div>
-      <div class="feed-list" id="latestInstagram">
+      <div class="feed-list reveal" id="latestInstagram">
         <h3 class="feed-heading" data-i18n="instagramHeading">آخرین ریلزها</h3>
         <div class="feed-grid" id="instagramGrid">
           <a class="media-card is-fallback fb-instagram" href="https://www.instagram.com/matrixteam403/" target="_blank" rel="noopener noreferrer">
@@ -1032,6 +1159,10 @@
     </footer>
   </main>
 
+  <button class="to-top" id="toTop" type="button" aria-label="بازگشت به بالای صفحه" data-i18n-aria="toTopLabel">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-arrow-up"></use></svg>
+  </button>
+
   <template id="repoTemplate">
     <li>
       <a class="repo" href="https://github.com/matrixteam403-hash" aria-label="GitHub repository" target="_blank" rel="noopener noreferrer">
@@ -1053,19 +1184,148 @@
       const items = document.querySelectorAll('.reveal');
       const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       if (reduceMotion || !('IntersectionObserver' in window)) {
-        items.forEach(item => item.classList.add('is-in'));
+        items.forEach(item => item.classList.add('is-in', 'is-done'));
         return;
       }
+      // Stagger siblings so grids and lists cascade in instead of popping together.
+      items.forEach(item => {
+        const siblings = item.parentElement ? [...item.parentElement.children].filter(el => el.classList.contains('reveal')) : [item];
+        item.style.setProperty('--d', String(Math.min(Math.max(siblings.indexOf(item), 0), 5)));
+      });
+      const finish = item => {
+        item.classList.add('is-in');
+        const delay = Number(item.style.getPropertyValue('--d')) * 55;
+        setTimeout(() => item.classList.add('is-done'), 650 + delay);
+      };
       const observer = new IntersectionObserver(entries => {
         entries.forEach(entry => {
           if (!entry.isIntersecting) return;
-          entry.target.classList.add('is-in');
+          finish(entry.target);
           observer.unobserve(entry.target);
         });
       }, { threshold: 0.12, rootMargin: '0px 0px -30px 0px' });
       items.forEach(item => observer.observe(item));
       // Safety net: never leave content hidden if the observer does not fire.
-      setTimeout(() => items.forEach(item => item.classList.add('is-in')), 2500);
+      setTimeout(() => items.forEach(item => item.classList.add('is-in', 'is-done')), 2500);
+    })();
+
+    // ---------- Shared motion preference ----------
+    const reduceMotionQuery = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : { matches: false };
+
+    // ---------- Scroll UI: progress bar, sticky top bar, back to top ----------
+    const scrollRoot = document.documentElement;
+    const progressBar = document.getElementById('scrollProgress');
+    const topbar = document.querySelector('.topbar');
+    const toTopButton = document.getElementById('toTop');
+    let scrollQueued = false;
+    function updateScrollUi() {
+      scrollQueued = false;
+      const y = window.scrollY || scrollRoot.scrollTop || 0;
+      const max = Math.max(scrollRoot.scrollHeight - window.innerHeight, 1);
+      if (progressBar) progressBar.style.transform = `scaleX(${Math.min(y / max, 1).toFixed(4)})`;
+      if (topbar) topbar.classList.toggle('is-scrolled', y > 8);
+      if (toTopButton) toTopButton.classList.toggle('is-visible', y > 560);
+    }
+    function queueScrollUi() {
+      if (scrollQueued) return;
+      scrollQueued = true;
+      requestAnimationFrame(updateScrollUi);
+    }
+    window.addEventListener('scroll', queueScrollUi, { passive: true });
+    window.addEventListener('resize', queueScrollUi, { passive: true });
+    updateScrollUi();
+    if (toTopButton) {
+      toTopButton.addEventListener('click', () => {
+        window.scrollTo({ top: 0, behavior: reduceMotionQuery.matches ? 'auto' : 'smooth' });
+      });
+    }
+
+    // ---------- Highlight the section in view in the quick nav ----------
+    (function initActiveNav() {
+      if (!('IntersectionObserver' in window)) return;
+      const links = [...document.querySelectorAll('.quick-nav a[href^="#"]')];
+      const byId = new Map(links.map(link => [link.getAttribute('href').slice(1), link]));
+      const sections = [...byId.keys()].map(id => document.getElementById(id)).filter(Boolean);
+      if (!sections.length) return;
+      // The hero clears the highlight: no nav item points to #top.
+      const hero = document.getElementById('top');
+      if (hero) sections.unshift(hero);
+      const setActive = id => links.forEach(link => {
+        const on = link === byId.get(id);
+        link.classList.toggle('is-active', on);
+        if (on) link.setAttribute('aria-current', 'location');
+        else link.removeAttribute('aria-current');
+      });
+      const observer = new IntersectionObserver(entries => {
+        const visible = entries
+          .filter(entry => entry.isIntersecting)
+          .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
+        if (visible.length) setActive(visible[0].target.id);
+      }, { rootMargin: '-35% 0px -55% 0px', threshold: 0 });
+      sections.forEach(section => observer.observe(section));
+    })();
+
+    // ---------- Pointer light on cards (fine pointers only) ----------
+    (function initSpotlight() {
+      if (!window.matchMedia || !window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+      if (reduceMotionQuery.matches) return;
+      const selector = '.social-card, .site-card, .value, .project, .repo, .stat, .media-card';
+      let frame = 0;
+      let last = null;
+      document.addEventListener('pointermove', event => {
+        const host = event.target instanceof Element ? event.target.closest(selector) : null;
+        if (!host) return;
+        last = { host, x: event.clientX, y: event.clientY };
+        if (frame) return;
+        frame = requestAnimationFrame(() => {
+          frame = 0;
+          if (!last) return;
+          const rect = last.host.getBoundingClientRect();
+          last.host.style.setProperty('--mx', `${last.x - rect.left}px`);
+          last.host.style.setProperty('--my', `${last.y - rect.top}px`);
+        });
+      }, { passive: true });
+    })();
+
+    // ---------- Count-up for the about stats ----------
+    const countEls = [...document.querySelectorAll('.stat-value[data-count]')];
+    let countToken = 0;
+    function countText(value) {
+      return currentLang === 'fa' ? Number(value).toLocaleString('fa-IR', { useGrouping: false }) : String(value);
+    }
+    function setFinalCounts() {
+      countToken += 1;
+      countEls.forEach(el => { el.textContent = countText(Number(el.dataset.count) || 0); });
+    }
+    function runCountUp() {
+      if (!countEls.length) return;
+      if (reduceMotionQuery.matches) { setFinalCounts(); return; }
+      countToken += 1;
+      const token = countToken;
+      const start = performance.now();
+      const duration = 900;
+      const step = now => {
+        if (token !== countToken) return;
+        const progress = Math.min((now - start) / duration, 1);
+        const eased = 1 - Math.pow(1 - progress, 3);
+        countEls.forEach(el => {
+          const target = Number(el.dataset.count) || 0;
+          el.textContent = countText(Math.round(target * eased));
+        });
+        if (progress < 1) requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
+    }
+    (function initCountUp() {
+      if (!countEls.length || reduceMotionQuery.matches || !('IntersectionObserver' in window)) return;
+      const stats = document.querySelector('.about-stats');
+      if (!stats) return;
+      const observer = new IntersectionObserver(entries => {
+        if (!entries.some(entry => entry.isIntersecting)) return;
+        observer.disconnect();
+        runCountUp();
+      }, { threshold: 0.3 });
+      observer.observe(stats);
     })();
 
     const translations = {
@@ -1153,7 +1413,8 @@
         repoDesc7: 'دایرکتوری دوزبانه و واکنش‌گرای منابع والپیپر.',
         repoDesc8: 'دایرکتوری فارسی و قابل جست‌وجوی سرورها، سرویس‌های میزبانی و ابزارهای مرتبط.',
         repoDesc9: 'اپلیکیشن اندروید مبتنی بر پردازش آفلاین که اپ‌های ایرانی را با ۱۰ نشانه‌ی مستند شناسایی می‌کند، کلاینت‌های VPN را با ۵ روش مستقل پیدا می‌کند و اپ‌ها را یکی‌یکی و با تأیید کاربر حذف می‌کند.',
-        footerLine: 'لینک‌های رسمی', footerTag: 'در ارتباط بمانید'
+        footerLine: 'لینک‌های رسمی', footerTag: 'در ارتباط بمانید',
+        toTopLabel: 'بازگشت به بالای صفحه'
       },
       en: {
         pageTitle: 'Matrix Team | Content Team and Online Projects',
@@ -1239,7 +1500,8 @@
         repoDesc7: 'A bilingual, responsive directory of wallpaper resources.',
         repoDesc8: 'A searchable Persian directory of cloud servers, hosting and related tools.',
         repoDesc9: 'An offline-first Android app that detects Iranian apps with 10 evidence-based signals, finds VPN clients with 5 independent methods and removes apps one confirmed app at a time.',
-        footerLine: 'Official links', footerTag: 'STAY CONNECTED'
+        footerLine: 'Official links', footerTag: 'STAY CONNECTED',
+        toTopLabel: 'Back to top'
       }
     };
 
@@ -1283,9 +1545,7 @@
       const date = new Date(value);
       if (Number.isNaN(date.getTime())) return '';
       try {
-        return date.toLocaleDateString(currentLang === 'fa' ? 'fa-IR' : 'en-US', withYear
-          ? { year: 'numeric', month: 'short', day: 'numeric' }
-          : { year: 'numeric', month: 'short', day: 'numeric' });
+        return date.toLocaleDateString(currentLang === 'fa' ? 'fa-IR' : 'en-US', { year: 'numeric', month: 'short', day: 'numeric' });
       } catch (_) {
         return String(value).slice(0, 10);
       }
@@ -1412,7 +1672,7 @@
       feedGroups.forEach(cfg => {
         const { key, grid } = cfg;
         const items = Array.isArray(feed && feed[key])
-          ? feed[key].filter(item => item && item.url && !/^javascript:/i.test(item.url))
+          ? feed[key].filter(item => item && typeof item.url === 'string' && /^https?:\/\//i.test(item.url))
           : [];
         grid.replaceChildren();
         if (!items.length) {
@@ -1472,7 +1732,7 @@
 
     // Fetch after first paint so the feed never competes with the initial render.
     function loadFeed() {
-      fetch('data/feeds.json')
+      fetch('data/feeds.json', { cache: 'no-cache' })
         .then(response => (response.ok ? response.json() : Promise.reject(new Error(String(response.status)))))
         .then(feed => {
           feedCache = feed && typeof feed === 'object' ? feed : null;
@@ -1513,9 +1773,14 @@
       if (feedLoaded) renderFeed(feedCache);
       if (repoState.items) renderRepos(repoState.items);
       refreshRepoDates();
+      if (countEls.length) setFinalCounts();
       if (repoElements.status && repoState.status) repoElements.status.textContent = t[repoState.status];
       const copy = document.getElementById('copyEmail');
-      if (copy && !copy.classList.contains('is-copied')) copy.setAttribute('aria-label', copy.textContent);
+      if (copy) {
+        copy.classList.remove('is-copied');
+        copy.textContent = t.copyEmail;
+        copy.setAttribute('aria-label', t.copyEmail);
+      }
       const toggle = document.getElementById('languageToggle');
       toggle.textContent = currentLang === 'fa' ? 'EN' : 'فارسی';
       toggle.setAttribute('aria-label', currentLang === 'fa' ? 'Switch to English' : 'Switch to Persian');

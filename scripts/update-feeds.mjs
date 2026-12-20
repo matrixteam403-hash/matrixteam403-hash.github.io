@@ -141,6 +141,8 @@ function thumbnailFor(videoId, fallback) {
 async function fetchYoutube() {
   const channelId = await resolveYoutubeChannelId(YOUTUBE_HANDLE);
   const xml = await request(`https://www.youtube.com/feeds/videos.xml?channel_id=${channelId}`);
+  // A consent page, an error page or a truncated body must not wipe the stored items.
+  if (!/<feed[\s>]/.test(xml)) throw new Error('YouTube returned an unexpected response (not an Atom feed)');
   const entries = blocksOf(xml, 'entry').slice(0, LIMIT);
   const items = entries.map((entry) => {
     const videoId = textOf(entry, 'yt:videoId');
@@ -159,6 +161,7 @@ async function fetchYoutube() {
 }
 
 function parseInstagramRss(xml) {
+  if (!/<rss[\s>]|<feed[\s>]|<rdf:RDF[\s>]/i.test(xml)) throw new Error('Instagram bridge returned an unexpected response (not RSS/Atom)');
   return blocksOf(xml, 'item')
     .slice(0, LIMIT)
     .map((item) => {
