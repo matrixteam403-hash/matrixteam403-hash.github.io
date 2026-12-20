@@ -458,6 +458,28 @@
     .fb-instagram .fallback-cta { color: #e99aff; }
     .fallback-note { margin: 4px 0 1px; padding-top: 5px; border-top: 1px dashed var(--line); color: #87979a; font-size: 11px; line-height: 1.75; }
 
+    /* Short page guide */
+    .page-guide { margin-top: 14px; padding: 16px 18px; border: 1px solid var(--line); border-radius: var(--radius-md); background: var(--panel); }
+    .guide-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 14px; margin-bottom: 11px; }
+    .guide-title { margin: 0; color: #d6dee4; font-size: 13.5px; font-weight: 800; }
+    .guide-caption { margin: 0; color: var(--muted); font-size: 11.5px; line-height: 1.8; }
+    .guide-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 0; padding: 0; list-style: none; }
+    .guide-item {
+      display: flex; align-items: center; gap: 11px; min-height: 52px; padding: 9px 12px;
+      border: 1px solid transparent; border-radius: 11px; background: rgba(255, 255, 255, .025); text-decoration: none;
+      transition: background .2s ease, border-color .2s ease, transform .2s ease;
+    }
+    .guide-num { flex: none; color: rgba(185, 255, 65, .8); font: 800 10.5px/1 var(--mono); letter-spacing: .08em; direction: ltr; }
+    .guide-body { display: flex; min-width: 0; flex-direction: column; gap: 1px; }
+    .guide-name { color: #e9f0e8; font-size: 12.5px; font-weight: 800; line-height: 1.6; transition: color .2s ease; }
+    .guide-desc { color: var(--muted); font-size: 11px; line-height: 1.7; }
+    .guide-arrow { flex: none; margin-inline-start: auto; color: #6f807c; font-size: 12px; line-height: 1; transition: color .2s ease, transform .2s ease; }
+    @media (hover: hover) {
+      .guide-item:hover { background: rgba(185, 255, 65, .06); border-color: rgba(185, 255, 65, .28); transform: translateY(-1px); }
+      .guide-item:hover .guide-name, .guide-item:hover .guide-arrow { color: var(--lime); }
+      .guide-item:hover .guide-arrow { transform: translateY(3px); }
+    }
+
     /* Websites */
     .site-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
     .site-card {
@@ -466,14 +488,22 @@
       background: linear-gradient(145deg, rgba(24, 34, 42, .92), rgba(13, 18, 27, .86));
       transition: transform .2s ease, border-color .2s ease;
     }
+    .site-card::after {
+      position: absolute; inset-block-start: 0; inset-inline: 12px; height: 1px; content: ""; pointer-events: none;
+      background: linear-gradient(90deg, transparent, var(--lime), transparent);
+      opacity: 0; transform: scaleX(.4); transition: opacity .3s ease, transform .3s ease;
+    }
     .site-card-head { display: flex; align-items: center; justify-content: space-between; color: var(--lime); }
-    .site-id { font: 10px/1 var(--mono); color: #718482; }
+    .site-id { font: 10px/1 var(--mono); color: #718482; transition: color .2s ease; }
     .site-card-head svg { width: 17px; height: 17px; transition: transform .2s ease; }
-    .site-card strong { direction: ltr; text-align: left; font: 700 15px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; overflow-wrap: anywhere; }
+    .site-card strong { direction: ltr; text-align: left; font: 700 15px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; overflow-wrap: anywhere; transition: color .2s ease; }
     .site-desc { color: #a3b1b0; font-size: 12px; line-height: 1.85; flex: 1; }
-    .site-card small { direction: ltr; text-align: left; color: #6f8080; font: 10.5px/1.5 var(--mono); overflow-wrap: anywhere; }
+    .site-card small { direction: ltr; text-align: left; color: #6f8080; font: 10.5px/1.5 var(--mono); overflow-wrap: anywhere; transition: color .2s ease; }
     @media (hover: hover) {
       .site-card:hover { transform: translateY(-4px); border-color: rgba(185, 255, 65, .4); }
+      .site-card:hover::after { opacity: .9; transform: scaleX(1); }
+      .site-card:hover strong, .site-card:hover .site-id { color: var(--lime); }
+      .site-card:hover small { color: #9fb0ae; }
       .site-card:hover .site-card-head svg { transform: translate(2px, -2px); }
       [dir="rtl"] .site-card:hover .site-card-head svg { transform: translate(-2px, -2px) scaleX(-1); }
     }
@@ -555,11 +585,20 @@
         box-shadow: 0 10px 30px rgba(0, 0, 0, .3);
         -webkit-backdrop-filter: blur(14px) saturate(140%); backdrop-filter: blur(14px) saturate(140%);
       }
+      /* A thin accent line fades in under the bar once it turns solid. */
+      .topbar::after {
+        position: absolute; inset-inline: 16px; bottom: -1px; height: 1px; content: ""; pointer-events: none;
+        background: linear-gradient(90deg, transparent, rgba(185, 255, 65, .55), rgba(127, 230, 224, .5), transparent);
+        opacity: 0; transform: scaleX(.55); transition: opacity .35s ease, transform .35s ease;
+      }
+      .topbar.is-scrolled::after { opacity: 1; transform: scaleX(1); }
       section:not(.hero) { scroll-margin-top: 96px; }
     }
 
     /* Hero entrance and ambient light */
+    @keyframes topbar-in { from { opacity: 0; transform: translateY(-12px); } to { opacity: 1; transform: none; } }
     @keyframes rise-in { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+    .topbar { animation: topbar-in .55s cubic-bezier(.22, .7, .25, 1) both; }
     @keyframes hero-orb { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(26px, 18px, 0) scale(1.08); } }
     @keyframes hero-glow { from { transform: translate3d(0, 0, 0) scale(1); opacity: .8; } to { transform: translate3d(-34px, 22px, 0) scale(1.12); opacity: 1; } }
     @keyframes emblem-glow {
@@ -643,6 +682,7 @@
       .quick-nav a::after { display: none; }
       .footer-nav a { display: inline-flex; align-items: center; min-height: 40px; padding: 0 4px; }
       .topbar-actions { margin-inline-start: auto; }
+      .guide-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .social-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .site-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .about-panel { grid-template-columns: 1fr; }
@@ -673,6 +713,8 @@
     @media (max-width: 560px) {
       .section-head { flex-direction: column; align-items: flex-start; gap: 3px; }
       .section-index { order: -1; }
+      .page-guide { padding: 14px; }
+      .guide-list { grid-template-columns: 1fr; }
       .hero-nowrap { white-space: normal; }
       h1 .hero-name { white-space: normal; }
       .contact-bar { flex-wrap: wrap; row-gap: 11px; padding: 13px 15px; }
@@ -703,7 +745,7 @@
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
       *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
-      .orbit, .emblem, .badge-dot, .hero::before, .hero::after, .hero-copy > *, .hero-art, .about-panel::before, .repo-status::before, .stat-value { animation: none !important; }
+      .orbit, .emblem, .badge-dot, .topbar, .hero::before, .hero::after, .hero-copy > *, .hero-art, .about-panel::before, .repo-status::before, .stat-value { animation: none !important; }
       .js .reveal, .js .reveal:not(.is-in) { opacity: 1 !important; transform: none !important; transition: none !important; }
       .to-top { transition: none !important; }
       .topbar { transition: none !important; }
@@ -716,18 +758,18 @@
     /* Higher contrast when the visitor asks for it */
     @media (prefers-contrast: more) {
       :root { --muted: #c3ced4; --line: rgba(196, 216, 220, .36); --line-strong: rgba(206, 226, 230, .52); }
-      .hero-text, .about-copy, .project-desc, .value p, .fallback-desc, .fallback-note, .site-desc, .repo-desc, .section-caption, .media-meta { color: #d6dfe0; }
+      .hero-text, .about-copy, .project-desc, .value p, .fallback-desc, .fallback-note, .site-desc, .repo-desc, .section-caption, .media-meta, .guide-caption, .guide-desc { color: #d6dfe0; }
     }
 
     /* Print: drop the chrome and motion, keep the text readable on paper */
     @media print {
       html { scroll-behavior: auto; }
       body { background: #fff; color: #111; }
-      body::before, .scroll-progress, .to-top, .quick-nav, .topbar-actions, .hero-art, .skip-link, .copy-button, .hero-actions, .about-actions { display: none !important; }
+      body::before, .scroll-progress, .to-top, .quick-nav, .topbar-actions, .hero-art, .skip-link, .copy-button, .hero-actions, .about-actions, .page-guide, .topbar::after { display: none !important; }
       .page { width: auto; padding: 0; }
       .topbar { position: static !important; }
       .js .reveal, .js .reveal:not(.is-in) { opacity: 1 !important; transform: none !important; transition: none !important; }
-      .hero::before, .hero::after, .about-panel::before, .social-card::after, .social-card::before, .site-card::before, .value::before, .project::before, .repo::before, .stat::before, .media-card::before { display: none !important; }
+      .hero::before, .hero::after, .about-panel::before, .social-card::after, .social-card::before, .site-card::before, .site-card::after, .value::before, .project::before, .repo::before, .stat::before, .media-card::before { display: none !important; }
       .hero, .about-panel, .social-card, .site-card, .value, .repo, .project, .stat, .contact-bar, .media-card { background: none !important; box-shadow: none !important; border-color: #bbb !important; color: #111 !important; }
       .section-title, .about-lede, .value h3, .project-name, .platform-name, .fallback-title { color: #111 !important; }
       .hero-text, .about-copy, .project-desc, .value p, .fallback-desc, .fallback-note, .site-desc, .repo-desc, .section-caption, .media-meta, .platform-desc, .platform-handle, .stat-sub, .stat-label, .contact-label, .repo-meta, .footer-tag, footer { color: #333 !important; }
@@ -776,7 +818,7 @@
       <div class="hero-copy">
         <p class="eyebrow" data-i18n="eyebrow">به دنیای ما خوش اومدی</p>
         <h1 id="hero-title"><span data-i18n="heroLead">همه‌ی مسیرهای</span><br><span class="hero-nowrap"><span class="hero-name" lang="en" dir="ltr">Matrix Team</span><span data-i18n="heroTail">، یک‌جا.</span></span></h1>
-        <p class="hero-text" data-i18n="heroText">ما یک تیم خلاق ایرانی هستیم؛ محتوا می‌سازیم، کامیونیتی می‌سازیم و ایده‌ها را به پروژه‌های واقعی تبدیل می‌کنیم. از همین‌جا به تمام کارهای ما دسترسی داری.</p>
+        <p class="hero-text" data-i18n="heroText">ما یک تیم خلاق ایرانی هستیم. محتوا می‌سازیم و ایده‌ها را به ابزار و پروژه‌ی واقعی تبدیل می‌کنیم. همه‌ی کارهای ما از همین صفحه در دسترس است.</p>
         <div class="hero-actions">
           <a class="btn btn-primary" href="https://youtube.com/@matrixteam-403" target="_blank" rel="noopener noreferrer">
             <span data-i18n="youtubeCta">کانال یوتیوب ما</span>
@@ -798,6 +840,21 @@
       </div>
     </section>
 
+    <nav class="page-guide reveal" aria-labelledby="guide-title" aria-label="راهنمای بخش‌های صفحه" data-i18n-aria="guideLabel">
+      <div class="guide-head">
+        <p class="guide-title" id="guide-title" data-i18n="guideTitle">راهنمای کوتاه این صفحه</p>
+        <p class="guide-caption" data-i18n="guideCaption">هر بخش چه چیزی دارد؟ روی هر کدام بزن تا مستقیم بروی.</p>
+      </div>
+      <ul class="guide-list">
+        <li><a class="guide-item" href="#about"><span class="guide-num" aria-hidden="true">00</span><span class="guide-body"><span class="guide-name" data-i18n="guide1Title">درباره</span><span class="guide-desc" data-i18n="guide1Desc">تیم کیست و چه کاری انجام می‌دهد</span></span><span class="guide-arrow" aria-hidden="true">↓</span></a></li>
+        <li><a class="guide-item" href="#connect"><span class="guide-num" aria-hidden="true">01</span><span class="guide-body"><span class="guide-name" data-i18n="guide2Title">ارتباط</span><span class="guide-desc" data-i18n="guide2Desc">چهار شبکه‌ی رسمی و ایمیل تیم</span></span><span class="guide-arrow" aria-hidden="true">↓</span></a></li>
+        <li><a class="guide-item" href="#projects"><span class="guide-num" aria-hidden="true">02</span><span class="guide-body"><span class="guide-name" data-i18n="guide3Title">پروژه‌ها</span><span class="guide-desc" data-i18n="guide3Desc">ویدیو، کامیونیتی و یادداشت‌های روزانه</span></span><span class="guide-arrow" aria-hidden="true">↓</span></a></li>
+        <li><a class="guide-item" href="#latest"><span class="guide-num" aria-hidden="true">03</span><span class="guide-body"><span class="guide-name" data-i18n="guide4Title">تازه‌ترین‌ها</span><span class="guide-desc" data-i18n="guide4Desc">آخرین ویدیوها و ریلزها؛ خودکار به‌روز می‌شود</span></span><span class="guide-arrow" aria-hidden="true">↓</span></a></li>
+        <li><a class="guide-item" href="#websites"><span class="guide-num" aria-hidden="true">04</span><span class="guide-body"><span class="guide-name" data-i18n="guide5Title">سایت‌ها</span><span class="guide-desc" data-i18n="guide5Desc">هشت پروژه‌ی آنلاین روی matrixteam.cv</span></span><span class="guide-arrow" aria-hidden="true">↓</span></a></li>
+        <li><a class="guide-item" href="#opensource"><span class="guide-num" aria-hidden="true">05</span><span class="guide-body"><span class="guide-name" data-i18n="guide6Title">گیت‌هاب</span><span class="guide-desc" data-i18n="guide6Desc">نُه مخزن عمومی با زبان، ستاره و آخرین تغییر</span></span><span class="guide-arrow" aria-hidden="true">↓</span></a></li>
+      </ul>
+    </nav>
+
     <section class="about-section" id="about" aria-labelledby="about-title">
       <div class="section-head reveal">
         <div>
@@ -810,9 +867,9 @@
       <div class="about-panel reveal">
         <div class="about-intro">
           <p class="about-kicker" data-i18n="aboutKicker">معرفی رسمی</p>
-          <p class="about-lede" data-i18n="aboutLede">Matrix Team یک تیم خلاق ایرانی است که محتوای دیجیتال می‌سازد، کامیونیتی می‌سازد و پروژه‌های آنلاین توسعه می‌دهد.</p>
-          <p class="about-copy" data-i18n="aboutP1">کار ما از ویدیوهای کوتاه در یوتیوب و اینستاگرام شروع می‌شود؛ محتواهایی که یک ایده یا ابزار کاربردی را ساده و سریع توضیح می‌دهند. همان ایده‌ها بعداً به پروژه‌های واقعی تبدیل می‌شوند: دایرکتوری‌ها، ابزارهای آنلاین و مخزن‌های متن‌باز.</p>
-          <p class="about-copy" data-i18n="aboutP2">همه‌ی این مسیرها زیر یک نام جمع شده‌اند: سایت رسمی matrixteam.cv، کانال یوتیوب، اینستاگرام، تلگرام و X. کد و پروژه‌های عمومی ما هم روی گیت‌هاب باز است و هر کسی می‌تواند از آن‌ها استفاده کند.</p>
+          <p class="about-lede" data-i18n="aboutLede">Matrix Team یک تیم خلاق ایرانی است؛ محتوا می‌سازد، کامیونیتی می‌سازد و ایده‌ها را به پروژه‌های آنلاین تبدیل می‌کند.</p>
+          <p class="about-copy" data-i18n="aboutP1">کار ما با ویدیوهای کوتاه در یوتیوب و اینستاگرام شروع می‌شود؛ ویدیوهایی که یک ایده یا ابزار را ساده توضیح می‌دهند. همان ایده‌ها بعداً به پروژه‌های واقعی می‌رسند: دایرکتوری‌ها، ابزارهای آنلاین و مخزن‌های متن‌باز.</p>
+          <p class="about-copy" data-i18n="aboutP2">همه‌ی این‌ها زیر یک نام جمع شده‌اند: سایت رسمی matrixteam.cv و شبکه‌های یوتیوب، اینستاگرام، تلگرام و X. کد و پروژه‌های عمومی ما هم روی گیت‌هاب باز است و همه می‌توانند از آن‌ها استفاده کنند.</p>
           <div class="about-actions">
             <a class="btn btn-primary" href="#connect" data-i18n="aboutCtaConnect">همه‌ی راه‌های ارتباط</a>
             <a class="btn btn-ghost" href="#websites" data-i18n="aboutCtaSites">دیدن سایت‌ها</a>
@@ -848,7 +905,7 @@
           <span class="value-icon" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-play"></use></svg></span>
           <div>
             <h3 data-i18n="value1Title">محتوای ساده و کاربردی</h3>
-            <p data-i18n="value1Desc">ویدیوهای کوتاه و ریلزهایی که یک موضوع یا ابزار را بی‌حاشیه توضیح می‌دهند؛ از ایده تا انتشار.</p>
+            <p data-i18n="value1Desc">ویدیوهای کوتاه و ریلزهایی که یک موضوع یا ابزار را ساده و بی‌حاشیه توضیح می‌دهند.</p>
           </div>
         </article>
         <article class="value reveal">
@@ -862,7 +919,7 @@
           <span class="value-icon" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-chat"></use></svg></span>
           <div>
             <h3 data-i18n="value3Title">کامیونیتی و ارتباط مستقیم</h3>
-            <p data-i18n="value3Desc">کانال تلگرام، شبکه‌های اجتماعی و ایمیل برای خبرهای تیم، پشت‌صحنه و گفت‌وگو با مخاطب‌ها.</p>
+            <p data-i18n="value3Desc">تلگرام، شبکه‌های اجتماعی و ایمیل برای خبرهای تیم و گفت‌وگوی مستقیم با مخاطب‌ها.</p>
           </div>
         </article>
       </div>
@@ -1107,8 +1164,8 @@
               <span class="repo-desc" dir="auto" data-i18n="repoDesc1">فهرست جامع و فارسی کلاینت‌های VPN و پروکسی با لینک‌های رسمی، گوگل‌پلی، اپ‌استور و دانلود مستقیم گیت‌هاب.</span>
               <span class="repo-meta">
                 <span class="repo-lang"><i class="lang-dot" style="--dot:#3178c6" aria-hidden="true"></i>TypeScript</span>
-                <span class="repo-stars">1 <span data-i18n="repoStarOne">ستاره</span></span>
-                <span class="repo-date"><span class="repo-label" data-i18n="repoUpdated">به‌روزرسانی</span> <time datetime="2026-12-20" data-repo-date="2026-12-20T18:16:48Z">20 Dec 2026</time></span>
+                <span class="repo-stars">۱ <span data-i18n="repoStarOne">ستاره</span></span>
+                <span class="repo-date"><span class="repo-label" data-i18n="repoUpdated">به‌روزرسانی</span> <time datetime="2026-12-20" data-repo-date="2026-12-20T18:16:48Z">۲۹ آذر ۱۴۰۵</time></span>
               </span>
             </span>
             <span class="repo-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="#icon-arrow-up-right"></use></svg></span>
@@ -1122,8 +1179,8 @@
               <span class="repo-desc" dir="auto" data-i18n="repoDesc2">صفحه‌ی رسمی Matrix Team؛ همین صفحه که شبکه‌های اجتماعی، پروژه‌های آنلاین و مخزن‌های متن‌باز را یک‌جا نشان می‌دهد.</span>
               <span class="repo-meta">
                 <span class="repo-lang"><i class="lang-dot" style="--dot:#e34c26" aria-hidden="true"></i>HTML</span>
-                <span class="repo-stars">2 <span data-i18n="repoStars">ستاره</span></span>
-                <span class="repo-date"><span class="repo-label" data-i18n="repoUpdated">به‌روزرسانی</span> <time datetime="2026-12-20" data-repo-date="2026-12-20T18:17:32Z">20 Dec 2026</time></span>
+                <span class="repo-stars">۲ <span data-i18n="repoStars">ستاره</span></span>
+                <span class="repo-date"><span class="repo-label" data-i18n="repoUpdated">به‌روزرسانی</span> <time datetime="2026-12-20" data-repo-date="2026-12-20T18:17:32Z">۲۹ آذر ۱۴۰۵</time></span>
               </span>
             </span>
             <span class="repo-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="#icon-arrow-up-right"></use></svg></span>
@@ -1137,8 +1194,8 @@
               <span class="repo-desc" dir="auto" data-i18n="repoDesc3">گالری آیکون متن‌باز با ۱٬۶۷۱ آیکون از مجموعه‌ی Iconoir در دو پکیج کامل Regular و Solid، به‌صورت SVG و PNG و قابل جست‌وجو.</span>
               <span class="repo-meta">
                 <span class="repo-lang"><i class="lang-dot" style="--dot:#f1e05a" aria-hidden="true"></i>JavaScript</span>
-                <span class="repo-stars">2 <span data-i18n="repoStars">ستاره</span></span>
-                <span class="repo-date"><span class="repo-label" data-i18n="repoUpdated">به‌روزرسانی</span> <time datetime="2026-12-20" data-repo-date="2026-12-20T18:07:36Z">20 Dec 2026</time></span>
+                <span class="repo-stars">۲ <span data-i18n="repoStars">ستاره</span></span>
+                <span class="repo-date"><span class="repo-label" data-i18n="repoUpdated">به‌روزرسانی</span> <time datetime="2026-12-20" data-repo-date="2026-12-20T18:07:36Z">۲۹ آذر ۱۴۰۵</time></span>
               </span>
             </span>
             <span class="repo-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="#icon-arrow-up-right"></use></svg></span>
@@ -1152,8 +1209,8 @@
               <span class="repo-desc" dir="auto" data-i18n="repoDesc4">لوگوهای برندهای ایرانی به‌صورت SVG و PNG در یک گالری قابل جست‌وجو و قابل دانلود.</span>
               <span class="repo-meta">
                 <span class="repo-lang"><i class="lang-dot" style="--dot:#f1e05a" aria-hidden="true"></i>JavaScript</span>
-                <span class="repo-stars">15 <span data-i18n="repoStars">ستاره</span></span>
-                <span class="repo-date"><span class="repo-label" data-i18n="repoUpdated">به‌روزرسانی</span> <time datetime="2026-12-18" data-repo-date="2026-12-18T09:17:50Z">18 Dec 2026</time></span>
+                <span class="repo-stars">۱۵ <span data-i18n="repoStars">ستاره</span></span>
+                <span class="repo-date"><span class="repo-label" data-i18n="repoUpdated">به‌روزرسانی</span> <time datetime="2026-12-18" data-repo-date="2026-12-18T09:17:50Z">۲۷ آذر ۱۴۰۵</time></span>
               </span>
             </span>
             <span class="repo-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="#icon-arrow-up-right"></use></svg></span>
@@ -1167,7 +1224,7 @@
               <span class="repo-desc" dir="auto" data-i18n="repoDesc5">دایرکتوری فارسی و واکنش‌گرای سرویس‌های ایمیل موقت و ربات‌های تلگرامی.</span>
               <span class="repo-meta">
                 <span class="repo-lang"><i class="lang-dot" style="--dot:#563d7c" aria-hidden="true"></i>CSS</span>
-                <span class="repo-date"><span class="repo-label" data-i18n="repoUpdated">به‌روزرسانی</span> <time datetime="2026-12-20" data-repo-date="2026-12-20T18:01:24Z">20 Dec 2026</time></span>
+                <span class="repo-date"><span class="repo-label" data-i18n="repoUpdated">به‌روزرسانی</span> <time datetime="2026-12-20" data-repo-date="2026-12-20T18:01:24Z">۲۹ آذر ۱۴۰۵</time></span>
               </span>
             </span>
             <span class="repo-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="#icon-arrow-up-right"></use></svg></span>
@@ -1181,7 +1238,7 @@
               <span class="repo-desc" dir="auto" data-i18n="repoDesc6">دایرکتوری فارسی و واکنش‌گرای ارائه‌دهندگان API هوش مصنوعی، همراه با جست‌وجو و توضیح کاربرد.</span>
               <span class="repo-meta">
                 <span class="repo-lang"><i class="lang-dot" style="--dot:#e34c26" aria-hidden="true"></i>HTML</span>
-                <span class="repo-date"><span class="repo-label" data-i18n="repoUpdated">به‌روزرسانی</span> <time datetime="2026-12-20" data-repo-date="2026-12-20T18:03:24Z">20 Dec 2026</time></span>
+                <span class="repo-date"><span class="repo-label" data-i18n="repoUpdated">به‌روزرسانی</span> <time datetime="2026-12-20" data-repo-date="2026-12-20T18:03:24Z">۲۹ آذر ۱۴۰۵</time></span>
               </span>
             </span>
             <span class="repo-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="#icon-arrow-up-right"></use></svg></span>
@@ -1195,8 +1252,8 @@
               <span class="repo-desc" dir="auto" data-i18n="repoDesc7">دایرکتوری دوزبانه و واکنش‌گرای منابع والپیپر.</span>
               <span class="repo-meta">
                 <span class="repo-lang"><i class="lang-dot" style="--dot:#e34c26" aria-hidden="true"></i>HTML</span>
-                <span class="repo-stars">1 <span data-i18n="repoStarOne">ستاره</span></span>
-                <span class="repo-date"><span class="repo-label" data-i18n="repoUpdated">به‌روزرسانی</span> <time datetime="2026-12-20" data-repo-date="2026-12-20T18:05:39Z">20 Dec 2026</time></span>
+                <span class="repo-stars">۱ <span data-i18n="repoStarOne">ستاره</span></span>
+                <span class="repo-date"><span class="repo-label" data-i18n="repoUpdated">به‌روزرسانی</span> <time datetime="2026-12-20" data-repo-date="2026-12-20T18:05:39Z">۲۹ آذر ۱۴۰۵</time></span>
               </span>
             </span>
             <span class="repo-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="#icon-arrow-up-right"></use></svg></span>
@@ -1210,7 +1267,7 @@
               <span class="repo-desc" dir="auto" data-i18n="repoDesc8">دایرکتوری فارسی و قابل جست‌وجوی سرورها، سرویس‌های میزبانی و ابزارهای مرتبط.</span>
               <span class="repo-meta">
                 <span class="repo-lang"><i class="lang-dot" style="--dot:#e34c26" aria-hidden="true"></i>HTML</span>
-                <span class="repo-date"><span class="repo-label" data-i18n="repoUpdated">به‌روزرسانی</span> <time datetime="2026-12-20" data-repo-date="2026-12-20T18:18:04Z">20 Dec 2026</time></span>
+                <span class="repo-date"><span class="repo-label" data-i18n="repoUpdated">به‌روزرسانی</span> <time datetime="2026-12-20" data-repo-date="2026-12-20T18:18:04Z">۲۹ آذر ۱۴۰۵</time></span>
               </span>
             </span>
             <span class="repo-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="#icon-arrow-up-right"></use></svg></span>
@@ -1224,8 +1281,8 @@
               <span class="repo-desc" dir="auto" data-i18n="repoDesc9">اپلیکیشن اندروید مبتنی بر پردازش آفلاین که اپ‌های ایرانی را با ۱۰ نشانه‌ی مستند شناسایی می‌کند، کلاینت‌های VPN را با ۵ روش مستقل پیدا می‌کند و اپ‌ها را یکی‌یکی و با تأیید کاربر حذف می‌کند.</span>
               <span class="repo-meta">
                 <span class="repo-lang"><i class="lang-dot" style="--dot:#A97BFF" aria-hidden="true"></i>Kotlin</span>
-                <span class="repo-stars">1 <span data-i18n="repoStarOne">ستاره</span></span>
-                <span class="repo-date"><span class="repo-label" data-i18n="repoUpdated">به‌روزرسانی</span> <time datetime="2026-11-18" data-repo-date="2026-11-18T09:25:09Z">18 Nov 2026</time></span>
+                <span class="repo-stars">۱ <span data-i18n="repoStarOne">ستاره</span></span>
+                <span class="repo-date"><span class="repo-label" data-i18n="repoUpdated">به‌روزرسانی</span> <time datetime="2026-11-18" data-repo-date="2026-11-18T09:25:09Z">۲۷ آبان ۱۴۰۵</time></span>
               </span>
             </span>
             <span class="repo-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="#icon-arrow-up-right"></use></svg></span>
@@ -1474,27 +1531,36 @@
         officialBadge: 'صفحه‌ی رسمی لینک‌ها',
         eyebrow: 'به دنیای ما خوش اومدی',
         heroLead: 'همه‌ی مسیرهای', heroTail: '، یک‌جا.',
-        heroText: 'ما یک تیم خلاق ایرانی هستیم؛ محتوا می‌سازیم، کامیونیتی می‌سازیم و ایده‌ها را به پروژه‌های واقعی تبدیل می‌کنیم. همه‌ی کارهای ما از همین صفحه در دسترس است.',
+        heroText: 'ما یک تیم خلاق ایرانی هستیم. محتوا می‌سازیم و ایده‌ها را به ابزار و پروژه‌ی واقعی تبدیل می‌کنیم. همه‌ی کارهای ما از همین صفحه در دسترس است.',
+        guideLabel: 'راهنمای بخش‌های صفحه',
+        guideTitle: 'راهنمای کوتاه این صفحه',
+        guideCaption: 'هر بخش چه چیزی دارد؟ روی هر کدام بزن تا مستقیم بروی.',
+        guide1Title: 'درباره', guide1Desc: 'تیم کیست و چه کاری انجام می‌دهد',
+        guide2Title: 'ارتباط', guide2Desc: 'چهار شبکه‌ی رسمی و ایمیل تیم',
+        guide3Title: 'پروژه‌ها', guide3Desc: 'ویدیو، کامیونیتی و یادداشت‌های روزانه',
+        guide4Title: 'تازه‌ترین‌ها', guide4Desc: 'آخرین ویدیوها و ریلزها؛ خودکار به‌روز می‌شود',
+        guide5Title: 'سایت‌ها', guide5Desc: 'هشت پروژه‌ی آنلاین روی matrixteam.cv',
+        guide6Title: 'گیت‌هاب', guide6Desc: 'نُه مخزن عمومی با زبان، ستاره و آخرین تغییر',
         youtubeCta: 'کانال یوتیوب ما', moreCta: 'بیشتر بشناس',
         heroChipsLabel: 'شاخص‌های تیم',
         heroChip1: '۸ پروژه‌ی آنلاین', heroChip2: '۹ مخزن متن‌باز', heroChip3: '۴ شبکه‌ی رسمی',
         aboutTitle: 'Matrix Team چیست؟',
         aboutCaption: 'معرفی رسمی تیم، کاری که می‌کنیم و مسیرهای ارتباطی',
         aboutKicker: 'معرفی رسمی',
-        aboutLede: 'Matrix Team یک تیم خلاق ایرانی است که محتوای دیجیتال تولید می‌کند، کامیونیتی می‌سازد و ایده‌ها را به پروژه‌های آنلاین تبدیل می‌کند.',
-        aboutP1: 'کار ما از ویدیوهای کوتاه در یوتیوب و اینستاگرام شروع می‌شود؛ محتواهایی که یک ایده یا ابزار کاربردی را ساده و سریع توضیح می‌دهند. همان ایده‌ها بعداً به پروژه‌های واقعی تبدیل می‌شوند: دایرکتوری‌ها، ابزارهای آنلاین و مخزن‌های متن‌باز.',
-        aboutP2: 'همه‌ی این مسیرها زیر یک نام جمع شده‌اند: سایت رسمی matrixteam.cv، کانال یوتیوب، اینستاگرام، تلگرام و X. کد و پروژه‌های عمومی ما هم روی گیت‌هاب باز است و هر کسی می‌تواند از آن‌ها استفاده کند.',
+        aboutLede: 'Matrix Team یک تیم خلاق ایرانی است؛ محتوا می‌سازد، کامیونیتی می‌سازد و ایده‌ها را به پروژه‌های آنلاین تبدیل می‌کند.',
+        aboutP1: 'کار ما با ویدیوهای کوتاه در یوتیوب و اینستاگرام شروع می‌شود؛ ویدیوهایی که یک ایده یا ابزار را ساده توضیح می‌دهند. همان ایده‌ها بعداً به پروژه‌های واقعی می‌رسند: دایرکتوری‌ها، ابزارهای آنلاین و مخزن‌های متن‌باز.',
+        aboutP2: 'همه‌ی این‌ها زیر یک نام جمع شده‌اند: سایت رسمی matrixteam.cv و شبکه‌های یوتیوب، اینستاگرام، تلگرام و X. کد و پروژه‌های عمومی ما هم روی گیت‌هاب باز است و همه می‌توانند از آن‌ها استفاده کنند.',
         aboutCtaConnect: 'همه‌ی راه‌های ارتباط', aboutCtaSites: 'دیدن سایت‌ها', aboutCtaMail: 'ایمیل به تیم',
         stat1Value: '۸', stat1Label: 'پروژه‌ی آنلاین', stat1Sub: 'روی دامنه‌ی رسمی matrixteam.cv',
         stat2Value: '۹', stat2Label: 'مخزن عمومی', stat2Sub: 'روی گیت‌هاب برای همه باز است',
         stat3Value: '۴', stat3Label: 'شبکه‌ی اجتماعی', stat3Sub: 'یوتیوب، اینستاگرام، تلگرام و X',
         stat4Value: '۳', stat4Label: 'مسیر محتوا', stat4Sub: 'ویدیو، کامیونیتی و یادداشت',
         value1Title: 'محتوای ساده و کاربردی',
-        value1Desc: 'ویدیوهای کوتاه و ریلزهایی که یک موضوع یا ابزار را بی‌حاشیه توضیح می‌دهند؛ از ایده تا انتشار.',
+        value1Desc: 'ویدیوهای کوتاه و ریلزهایی که یک موضوع یا ابزار را ساده و بی‌حاشیه توضیح می‌دهند.',
         value2Title: 'ابزار آنلاین و متن‌باز',
         value2Desc: 'دایرکتوری‌ها و ابزارهای کاربردی روی دامنه‌ی رسمی، همراه با مخزن‌های عمومی روی گیت‌هاب.',
         value3Title: 'کامیونیتی و ارتباط مستقیم',
-        value3Desc: 'کانال تلگرام، شبکه‌های اجتماعی و ایمیل برای خبرهای تیم، پشت‌صحنه و گفت‌وگو با مخاطب‌ها.',
+        value3Desc: 'تلگرام، شبکه‌های اجتماعی و ایمیل برای خبرهای تیم و گفت‌وگوی مستقیم با مخاطب‌ها.',
         socialTitle: 'از اینجا پیدامون کن',
         socialCaption: 'شبکه‌های اجتماعی رسمی و راه‌های ارتباط با Matrix Team',
         socialDesc1: 'ویدیوهای کوتاه و شورت‌هایی که یک موضوع یا ابزار را سریع توضیح می‌دهند.',
@@ -1564,27 +1630,36 @@
         officialBadge: 'Official links',
         eyebrow: 'WELCOME TO OUR WORLD',
         heroLead: 'All our channels', heroTail: ' — together.',
-        heroText: 'We are a creative Iranian team. We make content, build a community and turn ideas into real projects. Every channel and project is one click away from here.',
+        heroText: 'We are a creative Iranian team. We make content and turn ideas into real projects. Every channel and project is one click away from here.',
+        guideLabel: 'Page section guide',
+        guideTitle: 'A short guide to this page',
+        guideCaption: 'What each section holds. Click one to jump straight there.',
+        guide1Title: 'About', guide1Desc: 'Who the team is and what we do',
+        guide2Title: 'Connect', guide2Desc: 'Four official channels and our email',
+        guide3Title: 'Projects', guide3Desc: 'Video, community and daily notes',
+        guide4Title: 'Latest', guide4Desc: 'Newest videos and reels, updated automatically',
+        guide5Title: 'Websites', guide5Desc: 'Eight online projects on matrixteam.cv',
+        guide6Title: 'GitHub', guide6Desc: 'Nine public repos with language, stars and last update',
         youtubeCta: 'Our YouTube channel', moreCta: 'Get to know us',
         heroChipsLabel: 'Team at a glance',
         heroChip1: '8 online projects', heroChip2: '9 public repos', heroChip3: '4 social channels',
         aboutTitle: 'What is Matrix Team?',
         aboutCaption: 'The official introduction: what we do and where to find us',
         aboutKicker: 'WHO WE ARE',
-        aboutLede: 'Matrix Team is a creative Iranian team that produces digital content, builds a community and turns ideas into online projects.',
-        aboutP1: 'Our work starts with short-form video on YouTube and Instagram, where we explain an idea or a useful tool in a simple, fast way. Those same ideas then turn into real projects: directories, online tools and open-source repositories.',
-        aboutP2: 'Everything lives under one name: our official site matrixteam.cv, our YouTube channel, Instagram, Telegram and X. Our public code and projects are open on GitHub for anyone to use.',
+        aboutLede: 'Matrix Team is a creative Iranian team that makes digital content, builds a community and turns ideas into online projects.',
+        aboutP1: 'Our work starts with short videos on YouTube and Instagram that explain one idea or useful tool in a simple way. Those ideas then turn into real projects: directories, online tools and open-source repositories.',
+        aboutP2: 'Everything lives under one name: our official site matrixteam.cv and our YouTube, Instagram, Telegram and X channels. Our public code is open on GitHub for anyone to use.',
         aboutCtaConnect: 'All contact links', aboutCtaSites: 'See the websites', aboutCtaMail: 'Email the team',
         stat1Value: '8', stat1Label: 'Online projects', stat1Sub: 'on the official matrixteam.cv domain',
         stat2Value: '9', stat2Label: 'Public repos', stat2Sub: 'open on GitHub for everyone',
         stat3Value: '4', stat3Label: 'Social channels', stat3Sub: 'YouTube, Instagram, Telegram and X',
         stat4Value: '3', stat4Label: 'Content tracks', stat4Sub: 'video, community and notes',
         value1Title: 'Simple, useful content',
-        value1Desc: 'Short videos and reels that explain one topic or tool without the fluff, from idea to publish.',
+        value1Desc: 'Short videos and reels that explain one topic or tool in a simple, straight way.',
         value2Title: 'Online tools and open source',
         value2Desc: 'Directories and handy tools on our official domain, plus public repositories on GitHub.',
         value3Title: 'Community and direct contact',
-        value3Desc: 'A Telegram channel, social profiles and email for team news, behind the scenes and talking with viewers.',
+        value3Desc: 'Telegram, social channels and email for team news and talking directly with viewers.',
         socialTitle: 'Find us here',
         socialCaption: 'Official social channels and ways to contact Matrix Team',
         socialDesc1: 'Short videos and shorts that explain a topic or tool fast.',
