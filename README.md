@@ -23,7 +23,7 @@ A single-page, bilingual (Persian/English) hub for Matrix Team: who we are, our 
 | `#top` | Hero | Name, one-line intro, main call-to-action, team numbers (8 sites, 9 repos, 4 channels). |
 | `#about` | About | Short introduction, four stat cards with count-up, three value cards. |
 | `#connect` | Connect | Four social cards and the email bar with a copy button. |
-| `#projects` | Projects | Three content tracks (short video, Telegram community, X notes). |
+| `#projects` | Projects | Three content tracks (short video, Telegram community, X notes). On phones the title and description take the first row, with the index, tag and arrow in a second row. |
 | `#latest` | Latest | Newest YouTube videos and Instagram reels from `data/feeds.json`; clear fallback cards when a feed has no items. |
 | `#websites` | Websites | The eight online projects on the `matrixteam.cv` domain. |
 | `#opensource` | GitHub | The nine public repositories with language, stars and last update. The static rows render first; the GitHub API refreshes them at idle time. |
@@ -58,12 +58,21 @@ The header quick-nav (`#about`, `#connect`, `#projects`, `#latest`, `#websites`,
 - **Without JavaScript** all content stays visible: the reveal-on-scroll effect is opt-in through the `.js` class, both feeds have static fallback cards in the HTML, and the repository rows carry their current data.
 - **Reveal on scroll.** Elements with `.reveal` fade and slide in through `IntersectionObserver`, with a short stagger between siblings. A 2.5 s safety timer only runs when the observer never reports at all, so sections below the fold still animate when the visitor scrolls to them.
 - **Responsive hero.** The hero grid gives more room to the headline column (`1.2fr / 0.8fr`), and the English headline has its own smaller type scale (`clamp(30px, 4vw, 49px)`) so `Matrix Team — together.` stays inside its column. Below 800px the headline wraps normally and the art column hides; no width from 320 to 2560px clips the headline or lets it touch the art.
-- **Motion and scroll UI.** Hero entrance and ambient glow, orbiting rings, an animated accent line on the about panel, a pulsing live-status dot, card hover lift, pointer light, icon micro-interactions, back-to-top button, a top scroll-progress bar and a sticky blurred top bar on desktop (≥ 961px). The brand link and the back-to-top button both scroll to the true page top, and the active quick-nav pill scrolls into view on narrow screens. Scroll handlers run inside `requestAnimationFrame` and use passive listeners. Everything is disabled or reduced under `prefers-reduced-motion: reduce`, and the pointer light only runs for fine pointers.
+- **Motion and scroll UI.** Hero entrance and ambient glow, orbiting rings, an animated accent line on the about panel, a pulsing live-status dot, card hover lift, pointer light, icon micro-interactions, back-to-top button, a top scroll-progress bar and a sticky blurred top bar on desktop (≥ 961px). The brand link and the back-to-top button both scroll to the true page top, and the active quick-nav pill scrolls into view on narrow screens. Section reveals use a 0.7 s ease-out curve with a 65 ms sibling stagger; the four stat numbers count up one after another (90 ms apart) and finish with a small pop. Scroll handlers run inside `requestAnimationFrame` and use passive listeners. Everything is disabled or reduced under `prefers-reduced-motion: reduce`, and the pointer light only runs for fine pointers.
 - **RTL/LTR details.** External-link arrows are mirrored in Persian (`scaleX(-1)`) so they point outward (up-left) and up-right in English. Hover nudges follow the reading direction in both layouts.
 - **Accessibility.** Skip link, visible `:focus-visible` outlines that keep each element's own shape (cards do not change corner radius when focused), landmarks, one `h1` with ordered headings, `aria-label`s on icon links, `aria-current="location"` on the active nav item, decorative indices hidden from screen readers, `lang="en"` on Latin brand and platform names inside the Persian page, a polite live region for copy feedback, and 40px+ touch targets on phones and tablets (quick-nav pills and footer links included). A `prefers-contrast: more` block raises muted text and border contrast.
 - **Print.** A compact `@media print` block removes the chrome, backgrounds and motion so the page prints as readable text.
 - **SEO and meta.** Canonical URL, Persian description, Open Graph and Twitter cards with image size/type/alt, `og-card.png`, `robots.txt`, `sitemap.xml`, and JSON-LD with `Organization` (logo, `sameAs`, `contactPoint`), `WebSite` and `WebPage`.
 - **Hardening.** Only `http(s)` URLs from `data/feeds.json` are rendered, generated links use `rel="noopener noreferrer"`, thumbnails fall back from `hq720.jpg` to `hqdefault.jpg` once, and broken or blocked requests show the built-in fallback cards instead of empty space.
+
+### Keyboard shortcuts
+
+| Shortcut | Action |
+| --- | --- |
+| `Alt+L` | Switch between Persian and English (same as the `EN / فارسی` button). |
+| `Alt+T` | Scroll back to the top of the page (same as the back-to-top button). |
+
+The shortcuts are ignored while typing in a form field or when Ctrl, Cmd or Shift is held. Both buttons also carry `aria-keyshortcuts` and the footer shows the hints. The first Tab stop is the skip link to `#main-content`, and it sits above the top bar.
 
 ### `404.html`
 
@@ -121,7 +130,7 @@ Checks done on the current version (December 20, 2026):
 - **Console:** zero errors and zero warnings in Persian and English.
 - **Feeds and failure states:** HTTP 500 and malformed JSON fall back to the fallback cards; a sample feed with a `javascript:` item drops that item; dates and titles re-render in both languages.
 - **Accessibility and keyboard:** first Tab focuses the skip link and shows it; Enter moves focus to `main`; keyboard focus outlines preserve element shape; tap targets checked at 320px and 768px (none under 36px); no duplicate ids or unnamed links/buttons; no missing image `alt`; heading order `h1` → `h2` → `h3`; no low-contrast text found; all translation keys present in `fa` and `en`; reduced-motion mode shows all content with animations off and final stat numbers.
-- **Interactions:** language switch keeps the scroll position; copy-email writes the address to the clipboard, shows a confirmation and resets after 2 s; deep links such as `#opensource` land 96px below the top (under the sticky bar) and set the active nav item; print mode hides the chrome and shows every reveal; higher-contrast mode raises muted colors; `hover: none` devices get a press effect on cards.
+- **Interactions:** language switch keeps the scroll position; copy-email writes the address to the clipboard, shows a confirmation and resets after 2 s; `Alt+L` switches language and `Alt+T` scrolls to the top; deep links such as `#opensource` land 96px below the top (under the sticky bar) and set the active nav item; print mode hides the chrome and shows every reveal; higher-contrast mode raises muted colors; `hover: none` devices get a press effect on cards.
 - **Feeds:** a loading thumbnail renders with `alt`, `loading="lazy"` and `no-referrer`; a failing `hq720.jpg` is retried once as `hqdefault.jpg` and then removed while the card text stays.
 - **SEO:** valid JSON-LD, valid `sitemap.xml` and `data/feeds.json`, canonical and social tags present.
 - **Live check:** GitHub Actions "Deploy Matrix Team site to GitHub Pages" succeeds for the latest commit and the live `index.html` matches the repository byte for byte.

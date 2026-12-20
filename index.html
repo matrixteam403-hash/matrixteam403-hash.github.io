@@ -140,7 +140,7 @@
     a:focus-visible, button:focus-visible { outline: 2px solid var(--lime); outline-offset: 3px; }
     .quick-nav a:focus-visible, .footer-nav a:focus-visible { border-radius: 6px; }
     .skip-link {
-      position: fixed; z-index: 30; top: -70px; inset-inline-start: 12px;
+      position: fixed; z-index: 60; top: -70px; inset-inline-start: 12px;
       padding: 9px 14px; border: 1px solid var(--lime); border-radius: 10px;
       color: #10180d; background: var(--lime); text-decoration: none; font-size: 12px; font-weight: 800;
       transition: top .18s ease;
@@ -268,8 +268,8 @@
 
     /* Reveal on scroll: the transition lives on the hidden state, so card hover
        transforms and transitions keep working after the element has arrived. */
-    .js .reveal:not(.is-done) { transition: opacity .6s cubic-bezier(.22, .7, .25, 1), transform .6s cubic-bezier(.22, .7, .25, 1); transition-delay: calc(var(--d, 0) * 55ms); }
-    .js .reveal:not(.is-in) { opacity: 0; transform: translateY(18px) scale(.985); }
+    .js .reveal:not(.is-done) { transition: opacity .7s cubic-bezier(.16, 1, .3, 1), transform .7s cubic-bezier(.16, 1, .3, 1); transition-delay: calc(var(--d, 0) * 65ms); }
+    .js .reveal:not(.is-in) { opacity: 0; transform: translateY(22px) scale(.98); }
     .js .reveal.is-in { opacity: 1; }
 
     /* About */
@@ -302,6 +302,8 @@
     }
     .stat:hover { transform: translateY(-3px); border-color: var(--lime-line); background: rgba(15, 22, 27, .82); }
     .stat-value { color: var(--lime); font-size: clamp(28px, 3.2vw, 38px); font-weight: 900; line-height: 1.15; }
+    @keyframes stat-pop { 0% { transform: scale(1); } 45% { transform: scale(1.1); color: #dcff96; } 100% { transform: scale(1); } }
+    .stat-value.is-counted { animation: stat-pop .45s cubic-bezier(.2, .8, .25, 1); }
     .stat-label { color: #e9f0e8; font-size: 13px; font-weight: 800; }
     .stat-sub { color: var(--muted); font-size: 11px; line-height: 1.75; margin-top: 3px; }
     .about-values { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 14px; }
@@ -378,20 +380,21 @@
     .project {
       display: flex; align-items: center; gap: 16px; padding: 17px 20px; border: 1px solid var(--line);
       border-radius: 13px; color: var(--text); background: rgba(15, 21, 29, .64); text-decoration: none;
-      transition: border-color .18s ease, background .18s ease, transform .18s ease;
+      transition: border-color .18s ease, background .18s ease, transform .18s ease, box-shadow .2s ease;
     }
     .project-index { order: 2; flex: none; color: rgba(185, 255, 65, .82); font: 13px/1 var(--mono); font-weight: 900; letter-spacing: .08em; transition: transform .25s ease; }
     .project-main { order: 1; min-width: 0; flex: 1; }
-    .project-name { margin: 0; font-size: 16px; font-weight: 800; line-height: 1.55; }
-    .project-desc { margin: 4px 0 0; color: var(--muted); font-size: 13px; line-height: 1.9; }
-    .project-tag { order: 3; flex: none; padding: 5px 11px; border: 1px solid var(--line); border-radius: 999px; color: #c3cdd6; background: rgba(255, 255, 255, .03); font: 800 10px/1.4 var(--mono); letter-spacing: .1em; direction: ltr; }
+    .project-name { margin: 0; font-size: 16.5px; font-weight: 800; line-height: 1.55; transition: color .2s ease; }
+    .project-desc { margin: 5px 0 0; color: #a6b3b5; font-size: 13.5px; line-height: 1.95; }
+    .project-tag { order: 3; flex: none; display: inline-flex; align-items: center; padding: 5px 11px; border: 1px solid var(--line); border-radius: 999px; color: #c3cdd6; background: rgba(255, 255, 255, .03); font: 800 10px/1.4 var(--mono); letter-spacing: .1em; direction: ltr; }
     .project-tag.tag-video { color: var(--lime); border-color: rgba(185, 255, 65, .3); background: rgba(185, 255, 65, .08); }
     .project-tag.tag-telegram { color: #78caff; border-color: rgba(120, 202, 255, .3); background: rgba(120, 202, 255, .08); }
     .project-tag.tag-notes { color: #ff9ec4; border-color: rgba(255, 158, 196, .3); background: rgba(255, 158, 196, .08); }
     .project-link { order: 4; display: grid; width: 34px; height: 34px; flex: none; place-items: center; border: 1px solid var(--line); border-radius: 50%; color: #b8c2cc; transition: color .18s ease, border-color .18s ease, transform .18s ease; }
     .project-link svg { width: 15px; height: 15px; }
     @media (hover: hover) {
-      .project:hover { transform: translateY(-2px); border-color: rgba(185, 255, 65, .32); background: rgba(21, 28, 38, .96); }
+      .project:hover { transform: translateY(-2px); border-color: rgba(185, 255, 65, .32); background: rgba(21, 28, 38, .96); box-shadow: 0 12px 28px rgba(0, 0, 0, .22); }
+      .project:hover .project-name { color: var(--lime); }
       .project:hover .project-link { color: var(--lime); border-color: rgba(185, 255, 65, .42); transform: translate(2px, -2px); }
       [dir="rtl"] .project:hover .project-link { transform: translate(-2px, -2px); }
     }
@@ -506,6 +509,12 @@
     .footer-nav a:hover { color: var(--lime); }
     .footer-tag { color: #8e9ba2; font-size: 11px; letter-spacing: .06em; }
     html[lang="fa"] .footer-tag { letter-spacing: normal; }
+    .footer-meta { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 4px 14px; }
+    .shortcut-hint { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 2px 4px; color: #87979a; font-size: 11px; }
+    .shortcut-hint kbd {
+      display: inline-block; margin-inline: 2px; padding: 1px 5px; border: 1px solid var(--line); border-radius: 5px;
+      color: #bcc8c9; background: rgba(255, 255, 255, .035); font: 10.5px/1.5 var(--mono); direction: ltr;
+    }
 
     /* Polish layer: scroll UI, hero entrance, hover light and RTL arrows */
     .scroll-progress {
@@ -631,8 +640,11 @@
       .feed-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .about-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .stat { min-height: 108px; }
-      .project { flex-wrap: wrap; gap: 10px 14px; padding: 15px 17px; }
-      .project-tag { display: none; }
+      .project { flex-wrap: wrap; gap: 10px 14px; padding: 16px 17px; }
+      .project-main { flex: 1 1 100%; order: 1; }
+      .project-index { order: 2; }
+      .project-tag { order: 3; }
+      .project-link { order: 4; margin-inline-start: auto; }
       .repo { gap: 12px; padding: 14px 15px; }
       .repo-mark { width: 36px; height: 36px; border-radius: 11px; }
       footer { margin-top: 48px; }
@@ -670,7 +682,7 @@
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
       *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
-      .orbit, .emblem, .badge-dot, .hero::before, .hero::after, .hero-copy > *, .hero-art, .about-panel::before, .repo-status::before { animation: none !important; }
+      .orbit, .emblem, .badge-dot, .hero::before, .hero::after, .hero-copy > *, .hero-art, .about-panel::before, .repo-status::before, .stat-value { animation: none !important; }
       .js .reveal, .js .reveal:not(.is-in) { opacity: 1 !important; transform: none !important; transition: none !important; }
       .to-top { transition: none !important; }
       ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
@@ -734,7 +746,7 @@
       </nav>
       <div class="topbar-actions">
         <span class="official-badge"><span class="badge-dot" aria-hidden="true"></span><span data-i18n="officialBadge">صفحه‌ی رسمی لینک‌ها</span></span>
-        <button class="lang-button" id="languageToggle" type="button" aria-label="Switch to English">EN</button>
+        <button class="lang-button" id="languageToggle" type="button" aria-label="Switch to English" aria-keyshortcuts="Alt+L">EN</button>
       </div>
     </header>
 
@@ -1215,11 +1227,14 @@
         <a href="#websites" data-i18n="navSites">سایت‌ها</a>
         <a href="#opensource" data-i18n="navGit">گیت‌هاب</a>
       </nav>
-      <span class="footer-tag"><span data-i18n="footerTag">در ارتباط بمانید</span> · <span id="year">2026</span></span>
+      <span class="footer-meta">
+        <span class="footer-tag"><span data-i18n="footerTag">در ارتباط بمانید</span> · <span id="year">2026</span></span>
+        <span class="shortcut-hint"><kbd dir="ltr">Alt+L</kbd> <span data-i18n="shortcutLang">تغییر زبان</span> · <kbd dir="ltr">Alt+T</kbd> <span data-i18n="shortcutTop">بازگشت به بالا</span></span>
+      </span>
     </footer>
   </main>
 
-  <button class="to-top" id="toTop" type="button" aria-label="بازگشت به بالای صفحه" data-i18n-aria="toTopLabel">
+  <button class="to-top" id="toTop" type="button" aria-label="بازگشت به بالای صفحه" data-i18n-aria="toTopLabel" aria-keyshortcuts="Alt+T">
     <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-arrow-up"></use></svg>
   </button>
 
@@ -1254,8 +1269,8 @@
       });
       const finish = item => {
         item.classList.add('is-in');
-        const delay = Number(item.style.getPropertyValue('--d')) * 55;
-        setTimeout(() => item.classList.add('is-done'), 650 + delay);
+        const delay = Number(item.style.getPropertyValue('--d')) * 65;
+        setTimeout(() => item.classList.add('is-done'), 770 + delay);
       };
       let observerFired = false;
       const observer = new IntersectionObserver(entries => {
@@ -1300,10 +1315,14 @@
     window.addEventListener('scroll', queueScrollUi, { passive: true });
     window.addEventListener('resize', queueScrollUi, { passive: true });
     updateScrollUi();
+    function goToTop(clearHash) {
+      window.scrollTo({ top: 0, behavior: reduceMotionQuery.matches ? 'auto' : 'smooth' });
+      if (clearHash && location.hash) {
+        try { history.replaceState(null, '', location.pathname + location.search); } catch (_) {}
+      }
+    }
     if (toTopButton) {
-      toTopButton.addEventListener('click', () => {
-        window.scrollTo({ top: 0, behavior: reduceMotionQuery.matches ? 'auto' : 'smooth' });
-      });
+      toTopButton.addEventListener('click', () => goToTop(false));
     }
     // The brand link returns to the true top of the page, not the hero offset
     // that would leave the hero half covered by the sticky bar.
@@ -1311,10 +1330,7 @@
       link.addEventListener('click', event => {
         if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
         event.preventDefault();
-        window.scrollTo({ top: 0, behavior: reduceMotionQuery.matches ? 'auto' : 'smooth' });
-        if (location.hash) {
-          try { history.replaceState(null, '', location.pathname + location.search); } catch (_) {}
-        }
+        goToTop(true);
       });
     });
 
@@ -1395,15 +1411,20 @@
       const token = countToken;
       const start = performance.now();
       const duration = 900;
+      const stagger = 90;
       const step = now => {
         if (token !== countToken) return;
-        const progress = Math.min((now - start) / duration, 1);
-        const eased = 1 - Math.pow(1 - progress, 3);
-        countEls.forEach(el => {
+        let done = true;
+        countEls.forEach((el, index) => {
           const target = Number(el.dataset.count) || 0;
+          const elapsed = Math.max(0, now - start - index * stagger);
+          const progress = Math.min(elapsed / duration, 1);
+          if (progress < 1) done = false;
+          const eased = 1 - Math.pow(1 - progress, 3);
           el.textContent = countText(Math.round(target * eased));
+          if (progress === 1) el.classList.add('is-counted');
         });
-        if (progress < 1) requestAnimationFrame(step);
+        if (!done) requestAnimationFrame(step);
       };
       requestAnimationFrame(step);
     }
@@ -1431,14 +1452,14 @@
         officialBadge: 'صفحه‌ی رسمی لینک‌ها',
         eyebrow: 'به دنیای ما خوش اومدی',
         heroLead: 'همه‌ی مسیرهای', heroTail: '، یک‌جا.',
-        heroText: 'ما یک تیم خلاق ایرانی هستیم؛ محتوا می‌سازیم، کامیونیتی می‌سازیم و ایده‌ها را به پروژه‌های واقعی تبدیل می‌کنیم. از همین‌جا به تمام کارهای ما دسترسی داری.',
+        heroText: 'ما یک تیم خلاق ایرانی هستیم؛ محتوا می‌سازیم، کامیونیتی می‌سازیم و ایده‌ها را به پروژه‌های واقعی تبدیل می‌کنیم. همه‌ی کارهای ما از همین صفحه در دسترس است.',
         youtubeCta: 'کانال یوتیوب ما', moreCta: 'بیشتر بشناس',
         heroChipsLabel: 'شاخص‌های تیم',
         heroChip1: '۸ پروژه‌ی آنلاین', heroChip2: '۹ مخزن متن‌باز', heroChip3: '۴ شبکه‌ی رسمی',
         aboutTitle: 'Matrix Team چیست؟',
         aboutCaption: 'معرفی رسمی تیم، کاری که می‌کنیم و مسیرهای ارتباطی',
         aboutKicker: 'معرفی رسمی',
-        aboutLede: 'Matrix Team یک تیم خلاق ایرانی است که محتوای دیجیتال می‌سازد، کامیونیتی می‌سازد و پروژه‌های آنلاین توسعه می‌دهد.',
+        aboutLede: 'Matrix Team یک تیم خلاق ایرانی است که محتوای دیجیتال تولید می‌کند، کامیونیتی می‌سازد و ایده‌ها را به پروژه‌های آنلاین تبدیل می‌کند.',
         aboutP1: 'کار ما از ویدیوهای کوتاه در یوتیوب و اینستاگرام شروع می‌شود؛ محتواهایی که یک ایده یا ابزار کاربردی را ساده و سریع توضیح می‌دهند. همان ایده‌ها بعداً به پروژه‌های واقعی تبدیل می‌شوند: دایرکتوری‌ها، ابزارهای آنلاین و مخزن‌های متن‌باز.',
         aboutP2: 'همه‌ی این مسیرها زیر یک نام جمع شده‌اند: سایت رسمی matrixteam.cv، کانال یوتیوب، اینستاگرام، تلگرام و X. کد و پروژه‌های عمومی ما هم روی گیت‌هاب باز است و هر کسی می‌تواند از آن‌ها استفاده کند.',
         aboutCtaConnect: 'همه‌ی راه‌های ارتباط', aboutCtaSites: 'دیدن سایت‌ها', aboutCtaMail: 'ایمیل به تیم',
@@ -1505,6 +1526,7 @@
         repoDesc8: 'دایرکتوری فارسی و قابل جست‌وجوی سرورها، سرویس‌های میزبانی و ابزارهای مرتبط.',
         repoDesc9: 'اپلیکیشن اندروید مبتنی بر پردازش آفلاین که اپ‌های ایرانی را با ۱۰ نشانه‌ی مستند شناسایی می‌کند، کلاینت‌های VPN را با ۵ روش مستقل پیدا می‌کند و اپ‌ها را یکی‌یکی و با تأیید کاربر حذف می‌کند.',
         footerLine: 'لینک‌های رسمی', footerTag: 'در ارتباط بمانید',
+        shortcutLang: 'تغییر زبان', shortcutTop: 'بازگشت به بالا',
         toTopLabel: 'بازگشت به بالای صفحه'
       },
       en: {
@@ -1518,14 +1540,14 @@
         officialBadge: 'Official links',
         eyebrow: 'WELCOME TO OUR WORLD',
         heroLead: 'All our channels', heroTail: ' — together.',
-        heroText: 'We are a creative Iranian team that makes content, builds a community and turns ideas into real projects. Everything we make is one click away.',
+        heroText: 'We are a creative Iranian team. We make content, build a community and turn ideas into real projects. Every channel and project is one click away from here.',
         youtubeCta: 'Our YouTube channel', moreCta: 'Get to know us',
         heroChipsLabel: 'Team at a glance',
         heroChip1: '8 online projects', heroChip2: '9 public repos', heroChip3: '4 social channels',
         aboutTitle: 'What is Matrix Team?',
         aboutCaption: 'The official introduction: what we do and where to find us',
         aboutKicker: 'WHO WE ARE',
-        aboutLede: 'Matrix Team is a creative Iranian team that makes digital content, builds a community and develops online projects.',
+        aboutLede: 'Matrix Team is a creative Iranian team that produces digital content, builds a community and turns ideas into online projects.',
         aboutP1: 'Our work starts with short-form video on YouTube and Instagram, where we explain an idea or a useful tool in a simple, fast way. Those same ideas then turn into real projects: directories, online tools and open-source repositories.',
         aboutP2: 'Everything lives under one name: our official site matrixteam.cv, our YouTube channel, Instagram, Telegram and X. Our public code and projects are open on GitHub for anyone to use.',
         aboutCtaConnect: 'All contact links', aboutCtaSites: 'See the websites', aboutCtaMail: 'Email the team',
@@ -1592,6 +1614,7 @@
         repoDesc8: 'A searchable Persian directory of cloud servers, hosting and related tools.',
         repoDesc9: 'An offline-first Android app that detects Iranian apps with 10 evidence-based signals, finds VPN clients with 5 independent methods and removes apps one confirmed app at a time.',
         footerLine: 'Official links', footerTag: 'STAY CONNECTED',
+        shortcutLang: 'switch language', shortcutTop: 'back to top',
         toTopLabel: 'Back to top'
       }
     };
@@ -1882,7 +1905,7 @@
     }
 
     renderLanguage();
-    document.getElementById('languageToggle').addEventListener('click', () => {
+    function toggleLanguage() {
       currentLang = currentLang === 'fa' ? 'en' : 'fa';
       try { localStorage.setItem('matrix-team-language', currentLang); } catch (_) {}
       // Cross-fade when the browser supports View Transitions; otherwise switch at once.
@@ -1890,6 +1913,22 @@
         document.startViewTransition(() => renderLanguage());
       } else {
         renderLanguage();
+      }
+    }
+    document.getElementById('languageToggle').addEventListener('click', toggleLanguage);
+
+    // Keyboard shortcuts: Alt+L switches language, Alt+T returns to the top.
+    // aria-keyshortcuts on the two buttons exposes them to assistive technology.
+    window.addEventListener('keydown', event => {
+      if (!event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+      const target = event.target;
+      if (target instanceof HTMLElement && (target.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(target.tagName))) return;
+      if (event.code === 'KeyL') {
+        event.preventDefault();
+        toggleLanguage();
+      } else if (event.code === 'KeyT') {
+        event.preventDefault();
+        goToTop(false);
       }
     });
 
