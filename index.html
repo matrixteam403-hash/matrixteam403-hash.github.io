@@ -105,7 +105,8 @@
       --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
     }
     * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+    html { scroll-behavior: smooth; scrollbar-color: rgba(152, 175, 180, .38) #0a0e14; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+    ::selection { color: #fff; background: rgba(185, 255, 65, .3); }
     body {
       margin: 0;
       min-height: 100vh;
@@ -136,7 +137,8 @@
     .icon-sprite { position: absolute; width: 0; height: 0; overflow: hidden; }
     .sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
     a { color: inherit; }
-    a:focus-visible, button:focus-visible { outline: 2px solid var(--lime); outline-offset: 3px; border-radius: 8px; }
+    a:focus-visible, button:focus-visible { outline: 2px solid var(--lime); outline-offset: 3px; }
+    .quick-nav a:focus-visible, .footer-nav a:focus-visible { border-radius: 6px; }
     .skip-link {
       position: fixed; z-index: 30; top: -70px; inset-inline-start: 12px;
       padding: 9px 14px; border: 1px solid var(--lime); border-radius: 10px;
@@ -538,6 +540,9 @@
       animation: hero-glow 15s ease-in-out infinite alternate;
     }
     .emblem { animation: emblem-float 6s ease-in-out infinite, emblem-glow 5.5s ease-in-out infinite; }
+    @keyframes about-line { 0%, 100% { opacity: .35; transform: scaleX(.84); } 50% { opacity: .75; transform: scaleX(1); } }
+    .about-panel::before { animation: about-line 6s ease-in-out infinite; }
+    .repo-status:not(.is-fallback)::before { animation: pulse 2.6s ease-in-out infinite; }
     .hero-copy > * { animation: rise-in .7s cubic-bezier(.22, .7, .25, 1) both; }
     .hero-copy > :nth-child(1) { animation-delay: .05s; }
     .hero-copy > :nth-child(2) { animation-delay: .13s; }
@@ -597,8 +602,9 @@
     @media (max-width: 960px) {
       .quick-nav { order: 3; flex-basis: 100%; margin-inline-start: 0; gap: 6px; overflow-x: auto; padding-bottom: 3px; scrollbar-width: none; }
       .quick-nav::-webkit-scrollbar { display: none; }
-      .quick-nav a { white-space: nowrap; padding: 6px 12px; border: 1px solid var(--line); border-radius: 999px; background: rgba(255, 255, 255, .02); }
+      .quick-nav a { display: inline-flex; align-items: center; min-height: 40px; white-space: nowrap; padding: 6px 12px; border: 1px solid var(--line); border-radius: 999px; background: rgba(255, 255, 255, .02); }
       .quick-nav a::after { display: none; }
+      .footer-nav a { display: inline-flex; align-items: center; min-height: 40px; padding: 0 4px; }
       .topbar-actions { margin-inline-start: auto; }
       .social-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .site-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -656,7 +662,7 @@
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
       *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
-      .orbit, .emblem, .badge-dot, .hero::before, .hero::after, .hero-copy > *, .hero-art { animation: none !important; }
+      .orbit, .emblem, .badge-dot, .hero::before, .hero::after, .hero-copy > *, .hero-art, .about-panel::before, .repo-status::before { animation: none !important; }
       .js .reveal, .js .reveal:not(.is-in) { opacity: 1 !important; transform: none !important; transition: none !important; }
       .to-top { transition: none !important; }
       ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
@@ -677,6 +683,7 @@
       body { background: #fff; color: #111; }
       body::before, .scroll-progress, .to-top, .quick-nav, .topbar-actions, .hero-art, .skip-link, .copy-button, .hero-actions, .about-actions { display: none !important; }
       .page { width: auto; padding: 0; }
+      .topbar { position: static !important; }
       .js .reveal, .js .reveal:not(.is-in) { opacity: 1 !important; transform: none !important; transition: none !important; }
       .hero::before, .hero::after, .about-panel::before, .social-card::after, .social-card::before, .site-card::before, .value::before, .project::before, .repo::before, .stat::before, .media-card::before { display: none !important; }
       .hero, .about-panel, .social-card, .site-card, .value, .repo, .project, .stat, .contact-bar, .media-card { background: none !important; box-shadow: none !important; border-color: #bbb !important; color: #111 !important; }
@@ -705,8 +712,8 @@
       <a class="brand" href="#top" aria-label="Matrix Team، صفحه اصلی" data-i18n-aria="brandLabel">
         <span class="brand-mark" aria-hidden="true">M</span>
         <span>
-          <span class="brand-name">Matrix Team</span>
-          <span class="brand-caption">OFFICIAL LINKS</span>
+          <span class="brand-name" lang="en">Matrix Team</span>
+          <span class="brand-caption" lang="en">OFFICIAL LINKS</span>
         </span>
       </a>
       <nav class="quick-nav" aria-label="بخش‌های صفحه" data-i18n-aria="navLabel">
@@ -726,7 +733,7 @@
     <section class="hero" id="top" aria-labelledby="hero-title">
       <div class="hero-copy">
         <p class="eyebrow" data-i18n="eyebrow">به دنیای ما خوش اومدی</p>
-        <h1 id="hero-title"><span data-i18n="heroLead">همه‌ی مسیرهای</span><br><span class="hero-nowrap"><span class="hero-name">Matrix Team</span><span data-i18n="heroTail">، یک‌جا.</span></span></h1>
+        <h1 id="hero-title"><span data-i18n="heroLead">همه‌ی مسیرهای</span><br><span class="hero-nowrap"><span class="hero-name" lang="en" dir="ltr">Matrix Team</span><span data-i18n="heroTail">، یک‌جا.</span></span></h1>
         <p class="hero-text" data-i18n="heroText">ما یک تیم خلاق ایرانی هستیم؛ محتوا می‌سازیم، کامیونیتی می‌سازیم و ایده‌ها را به پروژه‌های واقعی تبدیل می‌کنیم. از همین‌جا به تمام کارهای ما دسترسی داری.</p>
         <div class="hero-actions">
           <a class="btn btn-primary" href="https://youtube.com/@matrixteam-403" target="_blank" rel="noopener noreferrer">
@@ -837,7 +844,7 @@
             <span class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="#icon-arrow-up-right"></use></svg></span>
           </span>
           <span class="card-body">
-            <span class="platform-name">YouTube</span>
+            <span class="platform-name" lang="en">YouTube</span>
             <span class="platform-handle" dir="ltr">@matrixteam-403</span>
             <span class="platform-desc" data-i18n="socialDesc1">ویدیوهای کوتاه و شورت‌هایی که یک موضوع یا ابزار را سریع توضیح می‌دهند.</span>
           </span>
@@ -851,7 +858,7 @@
             <span class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="#icon-arrow-up-right"></use></svg></span>
           </span>
           <span class="card-body">
-            <span class="platform-name">Instagram</span>
+            <span class="platform-name" lang="en">Instagram</span>
             <span class="platform-handle" dir="ltr">@matrixteam403</span>
             <span class="platform-desc" data-i18n="socialDesc2">ریلزها، پشت‌صحنه و تازه‌های تیم.</span>
           </span>
@@ -865,7 +872,7 @@
             <span class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="#icon-arrow-up-right"></use></svg></span>
           </span>
           <span class="card-body">
-            <span class="platform-name">Telegram</span>
+            <span class="platform-name" lang="en">Telegram</span>
             <span class="platform-handle" dir="ltr">@matrixteam403</span>
             <span class="platform-desc" data-i18n="socialDesc3">خبرهای تیم، آپدیت پروژه‌ها و گفت‌وگو با مخاطب‌ها.</span>
           </span>
@@ -879,7 +886,7 @@
             <span class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="#icon-arrow-up-right"></use></svg></span>
           </span>
           <span class="card-body">
-            <span class="platform-name">X / Twitter</span>
+            <span class="platform-name" lang="en">X / Twitter</span>
             <span class="platform-handle" dir="ltr">@MatrixTeam403</span>
             <span class="platform-desc" data-i18n="socialDesc4">یادداشت‌های کوتاه، نکته‌ها و آپدیت‌های سریع.</span>
           </span>
@@ -1193,7 +1200,7 @@
     </section>
 
     <footer>
-      <span class="footer-main"><span class="footer-brand">Matrix Team</span> · <span data-i18n="footerLine">لینک‌های رسمی</span></span>
+      <span class="footer-main"><span class="footer-brand" lang="en">Matrix Team</span> · <span data-i18n="footerLine">لینک‌های رسمی</span></span>
       <nav class="footer-nav" aria-label="لینک‌های سریع" data-i18n-aria="footerNavLabel">
         <a href="#about" data-i18n="navAbout">درباره</a>
         <a href="#connect" data-i18n="navConnect">ارتباط</a>
@@ -1290,6 +1297,18 @@
         window.scrollTo({ top: 0, behavior: reduceMotionQuery.matches ? 'auto' : 'smooth' });
       });
     }
+    // The brand link returns to the true top of the page, not the hero offset
+    // that would leave the hero half covered by the sticky bar.
+    document.querySelectorAll('a[href="#top"]').forEach(link => {
+      link.addEventListener('click', event => {
+        if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        window.scrollTo({ top: 0, behavior: reduceMotionQuery.matches ? 'auto' : 'smooth' });
+        if (location.hash) {
+          try { history.replaceState(null, '', location.pathname + location.search); } catch (_) {}
+        }
+      });
+    });
 
     // ---------- Highlight the section in view in the quick nav ----------
     (function initActiveNav() {
