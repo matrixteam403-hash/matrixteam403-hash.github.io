@@ -555,6 +555,9 @@
       margin: 0 0 12px; padding: 14px 16px; border: 1px dashed var(--line-strong); border-radius: 12px;
       color: var(--muted); background: rgba(8, 12, 16, .4); font-size: 12.5px; line-height: 1.85;
     }
+    /* The empty message pops in when a query matches nothing. */
+    @keyframes empty-pop { from { transform: translateY(6px) scale(.98); opacity: 0; } to { transform: none; opacity: 1; } }
+    .filter-empty:not([hidden]) { animation: empty-pop .25s ease; }
     .filter-hint { margin: -6px 2px 13px; color: #81918f; font-size: 11.5px; line-height: 1.85; }
 
     /* Websites */
@@ -767,16 +770,16 @@
     .hero-art { animation: rise-in .9s cubic-bezier(.22, .7, .25, 1) .18s both; }
 
     /* Pointer light on interactive cards (updated by pointermove in JS) */
-    .social-card, .site-card, .value, .project, .repo, .stat, .media-card { position: relative; }
-    .social-card > *, .site-card > *, .value > *, .project > *, .repo > *, .stat > *, .media-card > * { position: relative; z-index: 1; }
-    .social-card::before, .site-card::before, .value::before, .project::before, .repo::before, .stat::before, .media-card::before {
+    .social-card, .site-card, .value, .project, .repo, .stat, .media-card, .guide-item { position: relative; }
+    .social-card > *, .site-card > *, .value > *, .project > *, .repo > *, .stat > *, .media-card > *, .guide-item > * { position: relative; z-index: 1; }
+    .social-card::before, .site-card::before, .value::before, .project::before, .repo::before, .stat::before, .media-card::before, .guide-item::before {
       position: absolute; inset: 0; z-index: 0; content: ""; border-radius: inherit; pointer-events: none;
       background: radial-gradient(240px circle at var(--mx, 50%) var(--my, 50%), rgba(185, 255, 65, .1), transparent 66%);
       opacity: 0; transition: opacity .25s ease;
     }
     @media (hover: hover) {
       .social-card:hover::before, .site-card:hover::before, .value:hover::before, .project:hover::before,
-      .repo:hover::before, .stat:hover::before, .media-card:hover::before { opacity: 1; }
+      .repo:hover::before, .stat:hover::before, .media-card:hover::before, .guide-item:hover::before { opacity: 1; }
       .social-card:hover .social-icon { transform: translateY(-2px) scale(1.06); box-shadow: 0 8px 22px rgba(0, 0, 0, .28); }
       .value:hover .value-icon { transform: translateY(-2px) scale(1.05) rotate(-4deg); }
       .project:hover .project-index { transform: translateX(3px); }
@@ -893,7 +896,7 @@
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
       *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
-      .orbit, .emblem, .badge-dot, .topbar, .hero::before, .hero::after, .hero-copy > *, .hero-art, .about-panel::before, .repo-status::before, .stat-value, .section-title, .repo-list > li, .feed-list.is-swapping, .feed-list.is-swapping .media-card, .repo-refresh.is-loading svg, .site-card::after, .feed-tab.is-active .feed-tab-count, .repo-sort-btn.is-active, .repo-recent-btn.is-active, .lang-button.is-flipping, .filter-clear { animation: none !important; }
+      .orbit, .emblem, .badge-dot, .topbar, .hero::before, .hero::after, .hero-copy > *, .hero-art, .about-panel::before, .repo-status::before, .stat-value, .section-title, .repo-list > li, .feed-list.is-swapping, .feed-list.is-swapping .media-card, .repo-refresh.is-loading svg, .site-card::after, .feed-tab.is-active .feed-tab-count, .repo-sort-btn.is-active, .repo-recent-btn.is-active, .lang-button.is-flipping, .filter-clear, .filter-empty { animation: none !important; }
       .js .reveal, .js .reveal:not(.is-in) { opacity: 1 !important; transform: none !important; filter: none !important; transition: none !important; }
       .to-top { transition: none !important; }
       .topbar { transition: none !important; }
@@ -1320,7 +1323,7 @@
           <small dir="ltr">global-icon-kit ↗</small>
         </a>
       </div>
-      <p class="filter-empty" id="sitesEmpty" data-i18n="searchEmpty" hidden>چیزی پیدا نشد. عبارت دیگری را امتحان کن.</p>
+      <p class="filter-empty" id="sitesEmpty" data-i18n="searchEmpty" role="status" hidden>چیزی پیدا نشد. عبارت دیگری را امتحان کن.</p>
     </section>
 
     <section id="opensource" aria-labelledby="opensource-title">
@@ -1487,7 +1490,7 @@
           </a>
         </li>
       </ul>
-      <p class="filter-empty" id="reposEmpty" data-i18n="searchEmpty" hidden>چیزی پیدا نشد. عبارت دیگری را امتحان کن.</p>
+      <p class="filter-empty" id="reposEmpty" data-i18n="searchEmpty" role="status" hidden>چیزی پیدا نشد. عبارت دیگری را امتحان کن.</p>
       <div class="repo-foot reveal">
         <div class="repo-foot-main">
           <a class="repo-all" href="https://github.com/matrixteam403-hash?tab=repositories" target="_blank" rel="noopener noreferrer">
@@ -1652,6 +1655,8 @@
           }
         }
       };
+      // Highlight on click at once, not only after the smooth scroll lands.
+      links.forEach(link => link.addEventListener('click', () => setActive(link.getAttribute('href').slice(1))));
       const observer = new IntersectionObserver(entries => {
         const visible = entries
           .filter(entry => entry.isIntersecting)
@@ -1665,7 +1670,7 @@
     (function initSpotlight() {
       if (!window.matchMedia || !window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
       if (reduceMotionQuery.matches) return;
-      const selector = '.social-card, .site-card, .value, .project, .repo, .stat, .media-card';
+      const selector = '.social-card, .site-card, .value, .project, .repo, .stat, .media-card, .guide-item';
       let frame = 0;
       let last = null;
       document.addEventListener('pointermove', event => {
