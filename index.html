@@ -1311,7 +1311,7 @@
         </div>
         <span class="filter-count" id="sitesCount" role="status" aria-live="polite" hidden></span>
       </div>
-      <p class="filter-hint" id="siteSearchHint" data-i18n="searchSitesHint">با `/` این کادر را فعال کن؛ نام، توضیح یا دامنه را بنویس؛ مثلاً «VPN» یا «آیکون». برای پاک کردن Esc را بزن و با Enter به اولین نتیجه برو.</p>
+      <p class="filter-hint" id="siteSearchHint" data-i18n="searchSitesHint">با `/` نزدیک‌ترین جست‌وجو فعال می‌شود؛ نام، توضیح یا دامنه را بنویس؛ مثلاً «VPN» یا «آیکون». برای پاک کردن Esc را بزن و با Enter به اولین نتیجه برو.</p>
       <div class="site-grid" id="siteList">
         <a class="site-card reveal" href="https://matrixteam.cv/server-directory/" target="_blank" rel="noopener noreferrer">
           <span class="site-card-head"><span class="site-id" aria-hidden="true">01</span><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="#icon-arrow-up-right"></use></svg></span>
@@ -1382,7 +1382,7 @@
         </div>
         <span class="filter-count" id="reposCount" role="status" aria-live="polite" hidden></span>
       </div>
-      <p class="filter-hint" id="repoSearchHint" data-i18n="searchReposHint">با `/` جست‌وجوی سایت‌ها فعال می‌شود؛ اینجا نام، توضیح، زبان یا ستاره را بنویس؛ مثلاً «Android» یا «۱۶۷۱». برای پاک کردن Esc را بزن و با Enter به اولین نتیجه برو.</p>
+      <p class="filter-hint" id="repoSearchHint" data-i18n="searchReposHint">با `/` نزدیک‌ترین جست‌وجو فعال می‌شود؛ اینجا نام، توضیح، زبان یا ستاره را بنویس؛ مثلاً «Android» یا «۱۶۷۱». برای پاک کردن Esc را بزن و با Enter به اولین نتیجه برو.</p>
       <div class="repo-tools reveal">
         <div class="repo-sort" role="group" aria-label="مرتب‌سازی مخزن‌ها" data-i18n-aria="sortLabel">
           <span class="repo-sort-label" data-i18n="sortBy">مرتب‌سازی:</span>
@@ -1864,8 +1864,8 @@
         searchClear: 'پاک کردن جست‌وجو',
         searchCount: '{shown} از {total} نتیجه',
         searchEmpty: 'چیزی پیدا نشد. عبارت دیگری را امتحان کن.',
-        searchSitesHint: 'با `/` این کادر را فعال کن؛ نام، توضیح یا دامنه را بنویس؛ مثلاً «VPN» یا «آیکون». برای پاک کردن Esc را بزن و با Enter به اولین نتیجه برو.',
-        searchReposHint: 'با `/` جست‌وجوی سایت‌ها فعال می‌شود؛ اینجا نام، توضیح، زبان یا ستاره را بنویس؛ مثلاً «Android» یا «۱۶۷۱». برای پاک کردن Esc را بزن و با Enter به اولین نتیجه برو.',
+        searchSitesHint: 'با `/` نزدیک‌ترین جست‌وجو فعال می‌شود؛ نام، توضیح یا دامنه را بنویس؛ مثلاً «VPN» یا «آیکون». برای پاک کردن Esc را بزن و با Enter به اولین نتیجه برو.',
+        searchReposHint: 'با `/` نزدیک‌ترین جست‌وجو فعال می‌شود؛ اینجا نام، توضیح، زبان یا ستاره را بنویس؛ مثلاً «Android» یا «۱۶۷۱». برای پاک کردن Esc را بزن و با Enter به اولین نتیجه برو.',
         feedFilterLabel: 'فیلتر پلتفرم',
         feedFilterAll: 'همه', feedFilterYoutube: 'یوتیوب', feedFilterInstagram: 'اینستاگرام',
         sortLabel: 'مرتب‌سازی مخزن‌ها', sortBy: 'مرتب‌سازی:',
@@ -1984,8 +1984,8 @@
         searchClear: 'Clear search',
         searchCount: '{shown} of {total} results',
         searchEmpty: 'Nothing matches. Try another word.',
-        searchSitesHint: 'Press / to focus this box. Type a name, description or domain, e.g. "VPN" or "icons". Press Esc to clear, Enter to jump to the first result.',
-        searchReposHint: 'Press / to focus the websites search. Here type a name, description, language or star count, e.g. "Android" or "1671". Press Esc to clear, Enter to jump to the first result.',
+        searchSitesHint: 'Press / to focus the nearest search box. Type a name, description or domain, e.g. "VPN" or "icons". Press Esc to clear, Enter to jump to the first result.',
+        searchReposHint: 'Press / to focus the nearest search box. Here type a name, description, language or star count, e.g. "Android" or "1671". Press Esc to clear, Enter to jump to the first result.',
         feedFilterLabel: 'Filter by platform',
         feedFilterAll: 'All', feedFilterYoutube: 'YouTube', feedFilterInstagram: 'Instagram',
         sortLabel: 'Sort repositories', sortBy: 'Sort:',
@@ -2610,6 +2610,8 @@
         .replace(/[\u200c\u200e\u200f]/g, ' ')
         .replace(/[\u064a\u0649]/g, '\u06cc')
         .replace(/\u0643/g, '\u06a9')
+        // Unify آ / أ / إ with ا, so «ایکون» and «آیکون» match the same cards.
+        .replace(/[\u0622\u0623\u0625]/g, '\u0627')
         .replace(/[\u06f0-\u06f9]/g, d => String('\u06f0\u06f1\u06f2\u06f3\u06f4\u06f5\u06f6\u06f7\u06f8\u06f9'.indexOf(d)))
         .replace(/[\u0660-\u0669]/g, d => String('\u0660\u0661\u0662\u0663\u0664\u0665\u0666\u0667\u0668\u0669'.indexOf(d)))
         // Join digit groups so 1,671 / 1٬671 / 1.671 all read as 1671.
