@@ -234,6 +234,11 @@
       font-size: 11.5px; font-weight: 700;
     }
     .hero-chips li::before { content: ""; width: 5px; height: 5px; border-radius: 50%; background: var(--lime); opacity: .85; }
+    /* Chips cascade in one after another instead of landing together. */
+    .hero-chips li { animation: rise-in .55s cubic-bezier(.22, .7, .25, 1) both; }
+    .hero-chips li:nth-child(2) { animation-delay: 70ms; }
+    .hero-chips li:nth-child(3) { animation-delay: 140ms; }
+    .hero-chips li:nth-child(4) { animation-delay: 210ms; }
     .hero-art { position: relative; display: grid; min-height: 300px; place-items: center; }
     .orbit {
       position: absolute; z-index: 0; width: min(280px, 74vw); height: 98px; border-radius: 50%;
@@ -307,6 +312,15 @@
       transition: transform .2s ease, border-color .2s ease, background .2s ease;
     }
     .stat:hover { transform: translateY(-3px); border-color: var(--lime-line); background: rgba(15, 22, 27, .82); }
+    /* A small arrow appears on hover so the stat reads as a link, not a card. */
+    .stat::after {
+      position: absolute; inset-inline-end: 14px; inset-block-start: 14px; content: "↗";
+      color: var(--lime); font-size: 13px; opacity: 0; transform: translateY(3px);
+      transition: opacity .2s ease, transform .2s ease;
+    }
+    @media (hover: hover) {
+      .stat:hover::after { opacity: 1; transform: none; }
+    }
     .stat-value { color: var(--lime); font-size: clamp(28px, 3.2vw, 38px); font-weight: 900; line-height: 1.15; }
     @keyframes stat-pop { 0% { transform: scale(1); } 45% { transform: scale(1.1); color: #dcff96; } 100% { transform: scale(1); } }
     .stat-value.is-counted { animation: stat-pop .45s cubic-bezier(.2, .8, .25, 1); }
@@ -896,7 +910,7 @@
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
       *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
-      .orbit, .emblem, .badge-dot, .topbar, .hero::before, .hero::after, .hero-copy > *, .hero-art, .about-panel::before, .repo-status::before, .stat-value, .section-title, .repo-list > li, .feed-list.is-swapping, .feed-list.is-swapping .media-card, .repo-refresh.is-loading svg, .site-card::after, .feed-tab.is-active .feed-tab-count, .repo-sort-btn.is-active, .repo-recent-btn.is-active, .lang-button.is-flipping, .filter-clear, .filter-empty { animation: none !important; }
+      .orbit, .emblem, .badge-dot, .topbar, .hero::before, .hero::after, .hero-copy > *, .hero-art, .about-panel::before, .repo-status::before, .stat-value, .section-title, .repo-list > li, .feed-list.is-swapping, .feed-list.is-swapping .media-card, .repo-refresh.is-loading svg, .site-card::after, .feed-tab.is-active .feed-tab-count, .repo-sort-btn.is-active, .repo-recent-btn.is-active, .lang-button.is-flipping, .filter-clear, .filter-empty, .hero-chips li { animation: none !important; }
       .js .reveal, .js .reveal:not(.is-in) { opacity: 1 !important; transform: none !important; filter: none !important; transition: none !important; }
       .to-top { transition: none !important; }
       .topbar { transition: none !important; }
