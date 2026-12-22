@@ -2184,13 +2184,30 @@
       repoElements.recent.classList.toggle('is-active', repoRecentOnly);
       repoElements.recent.setAttribute('aria-pressed', repoRecentOnly ? 'true' : 'false');
     }
+    function writeRecentUrl() {
+      try {
+        const url = new URL(location.href);
+        if (repoRecentOnly) url.searchParams.set('recent', '1');
+        else url.searchParams.delete('recent');
+        history.replaceState(null, '', url.pathname + url.search + url.hash);
+      } catch (_) {}
+    }
     if (repoElements.recent) {
       repoElements.recent.addEventListener('click', () => {
         repoRecentOnly = !repoRecentOnly;
         setRepoRecentUi();
         applyFilters();
+        writeRecentUrl();
       });
     }
+    // Restore the recent-only toggle from the URL on first load.
+    try {
+      if (new URLSearchParams(location.search).get('recent') === '1') {
+        repoRecentOnly = true;
+        setRepoRecentUi();
+        applyFilters();
+      }
+    } catch (_) {}
     // "N repos, M stars in total" under the list, counted from the same row data.
     function renderRepoSummary() {
       if (!repoElements.summary || !repoElements.list) return;
