@@ -1635,7 +1635,13 @@
       const max = Math.max(scrollRoot.scrollHeight - window.innerHeight, 1);
       if (progressBar) progressBar.style.transform = `scaleX(${Math.min(y / max, 1).toFixed(4)})`;
       if (topbar) topbar.classList.toggle('is-scrolled', y > 8);
-      if (toTopButton) toTopButton.classList.toggle('is-visible', y > 560);
+      if (toTopButton) {
+        const showToTop = y > 560;
+        toTopButton.classList.toggle('is-visible', showToTop);
+        // Keep the hidden button out of the tab order and the accessibility tree.
+        toTopButton.setAttribute('aria-hidden', String(!showToTop));
+        toTopButton.tabIndex = showToTop ? 0 : -1;
+      }
     }
     function queueScrollUi() {
       if (scrollQueued) return;
