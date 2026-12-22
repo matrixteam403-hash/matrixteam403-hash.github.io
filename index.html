@@ -2787,13 +2787,15 @@
     document.getElementById('languageToggle').addEventListener('click', toggleLanguage);
 
     // Keyboard shortcuts: Alt+L switches language, Alt+T returns to the top,
-    // and / focuses the first search box. aria-keyshortcuts exposes them to assistive technology.
+    // and / focuses the nearest search box. aria-keyshortcuts exposes them to assistive technology.
     window.addEventListener('keydown', event => {
       const target = event.target;
       const typing = target instanceof HTMLElement && (target.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(target.tagName));
-      // Plain / jumps to the websites search; never while typing or with a modifier held.
+      // Plain / jumps to the search box nearest the current scroll spot; never while typing or with a modifier held.
       if (event.key === '/' && !event.altKey && !event.ctrlKey && !event.metaKey && !event.shiftKey && !typing) {
-        const search = document.getElementById('siteSearch') || document.getElementById('repoSearch');
+        const candidates = ['siteSearch', 'repoSearch'].map(id => document.getElementById(id)).filter(Boolean);
+        const below = candidates.filter(el => el.getBoundingClientRect().top >= 0);
+        const search = below.length ? below.reduce((a, b) => a.getBoundingClientRect().top <= b.getBoundingClientRect().top ? a : b) : candidates[candidates.length - 1];
         if (search) { event.preventDefault(); search.focus(); search.scrollIntoView({ block: 'center' }); }
         return;
       }
