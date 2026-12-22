@@ -430,6 +430,9 @@
       box-shadow: 0 0 0 1px rgba(185, 255, 65, .12), 0 6px 18px rgba(0, 0, 0, .25);
     }
     .feed-tab.is-active .feed-tab-count { color: #0f1609; background: var(--lime); }
+    /* The active tab's count pops once when the tab is picked. */
+    @keyframes tab-pop { 0% { transform: scale(.6); } 60% { transform: scale(1.15); } 100% { transform: scale(1); } }
+    .feed-tab.is-active .feed-tab-count { animation: tab-pop .3s cubic-bezier(.2, .8, .25, 1); }
     /* Enter animation when a platform tab brings a feed list back into view */
     @keyframes feed-swap { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
     @keyframes feed-card-swap { from { opacity: 0; transform: translateY(12px) scale(.985); } to { opacity: 1; transform: none; } }
@@ -785,11 +788,13 @@
       display: grid; width: 44px; height: 44px; place-items: center; padding: 0; border-radius: 50%;
       border: 1px solid var(--lime-line); color: var(--lime); background: rgba(12, 18, 24, .86);
       cursor: pointer; opacity: 0; transform: translateY(12px) scale(.9); pointer-events: none;
+      /* visibility keeps the hidden button out of the Tab order, not just out of sight. */
+      visibility: hidden;
       box-shadow: 0 12px 30px rgba(0, 0, 0, .35);
       -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
-      transition: opacity .25s ease, transform .25s ease, background .2s ease, border-color .2s ease;
+      transition: opacity .25s ease, transform .25s ease, background .2s ease, border-color .2s ease, visibility .25s;
     }
-    .to-top.is-visible { opacity: 1; transform: none; pointer-events: auto; }
+    .to-top.is-visible { opacity: 1; transform: none; pointer-events: auto; visibility: visible; }
     .to-top:hover { background: rgba(185, 255, 65, .14); border-color: var(--lime); }
     .to-top svg { width: 18px; height: 18px; }
     .page { padding-bottom: max(84px, env(safe-area-inset-bottom)); }
@@ -878,7 +883,7 @@
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
       *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
-      .orbit, .emblem, .badge-dot, .topbar, .hero::before, .hero::after, .hero-copy > *, .hero-art, .about-panel::before, .repo-status::before, .stat-value, .section-title, .repo-list > li, .feed-list.is-swapping, .feed-list.is-swapping .media-card, .repo-refresh.is-loading svg, .site-card::after { animation: none !important; }
+      .orbit, .emblem, .badge-dot, .topbar, .hero::before, .hero::after, .hero-copy > *, .hero-art, .about-panel::before, .repo-status::before, .stat-value, .section-title, .repo-list > li, .feed-list.is-swapping, .feed-list.is-swapping .media-card, .repo-refresh.is-loading svg, .site-card::after, .feed-tab.is-active .feed-tab-count { animation: none !important; }
       .js .reveal, .js .reveal:not(.is-in) { opacity: 1 !important; transform: none !important; filter: none !important; transition: none !important; }
       .to-top { transition: none !important; }
       .topbar { transition: none !important; }
@@ -1249,7 +1254,7 @@
         <div class="filter-field">
           <span class="filter-icon" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-search"></use></svg></span>
           <label class="sr-only" for="siteSearch" data-i18n="searchSitesLabel">جست‌وجو در سایت‌ها</label>
-          <input class="filter-input" id="siteSearch" type="search" autocomplete="off" spellcheck="false" enterkeyhint="search" placeholder="جست‌وجو در سایت‌ها… مثلاً VPN یا آیکون" data-i18n-placeholder="searchSitesPlaceholder" aria-controls="siteList" aria-describedby="siteSearchHint">
+          <input class="filter-input" id="siteSearch" type="search" autocomplete="off" spellcheck="false" enterkeyhint="search" placeholder="جست‌وجو در سایت‌ها… مثلاً VPN یا آیکون" data-i18n-placeholder="searchSitesPlaceholder" aria-controls="siteList" aria-describedby="siteSearchHint" aria-keyshortcuts="/">
           <button class="filter-clear" id="siteSearchClear" type="button" aria-label="پاک کردن جست‌وجو" data-i18n-aria="searchClear" hidden><span aria-hidden="true">×</span></button>
         </div>
         <span class="filter-count" id="sitesCount" role="status" aria-live="polite" hidden></span>
@@ -1320,7 +1325,7 @@
         <div class="filter-field">
           <span class="filter-icon" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-search"></use></svg></span>
           <label class="sr-only" for="repoSearch" data-i18n="searchReposLabel">جست‌وجو در مخزن‌ها</label>
-          <input class="filter-input" id="repoSearch" type="search" autocomplete="off" spellcheck="false" enterkeyhint="search" placeholder="جست‌وجو در مخزن‌ها… مثلاً Android یا لوگو" data-i18n-placeholder="searchReposPlaceholder" aria-controls="repoList" aria-describedby="repoSearchHint">
+          <input class="filter-input" id="repoSearch" type="search" autocomplete="off" spellcheck="false" enterkeyhint="search" placeholder="جست‌وجو در مخزن‌ها… مثلاً Android یا لوگو" data-i18n-placeholder="searchReposPlaceholder" aria-controls="repoList" aria-describedby="repoSearchHint" aria-keyshortcuts="/">
           <button class="filter-clear" id="repoSearchClear" type="button" aria-label="پاک کردن جست‌وجو" data-i18n-aria="searchClear" hidden><span aria-hidden="true">×</span></button>
         </div>
         <span class="filter-count" id="reposCount" role="status" aria-live="polite" hidden></span>
@@ -2581,12 +2586,19 @@
     }
     document.getElementById('languageToggle').addEventListener('click', toggleLanguage);
 
-    // Keyboard shortcuts: Alt+L switches language, Alt+T returns to the top.
-    // aria-keyshortcuts on the two buttons exposes them to assistive technology.
+    // Keyboard shortcuts: Alt+L switches language, Alt+T returns to the top,
+    // and / focuses the first search box. aria-keyshortcuts exposes them to assistive technology.
     window.addEventListener('keydown', event => {
-      if (!event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
       const target = event.target;
-      if (target instanceof HTMLElement && (target.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(target.tagName))) return;
+      const typing = target instanceof HTMLElement && (target.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(target.tagName));
+      // Plain / jumps to the websites search; never while typing or with a modifier held.
+      if (event.key === '/' && !event.altKey && !event.ctrlKey && !event.metaKey && !event.shiftKey && !typing) {
+        const search = document.getElementById('siteSearch') || document.getElementById('repoSearch');
+        if (search) { event.preventDefault(); search.focus(); search.scrollIntoView({ block: 'center' }); }
+        return;
+      }
+      if (!event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+      if (typing) return;
       if (event.code === 'KeyL') {
         event.preventDefault();
         toggleLanguage();
