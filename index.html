@@ -160,6 +160,9 @@
       transition: transform .25s ease;
     }
     .brand:hover .brand-mark { transform: rotate(0deg) scale(1.04); }
+    /* The brand mark wobbles once when the page loads, before the hero rises. */
+    @keyframes mark-wobble { 0% { transform: rotate(-7deg) scale(1); } 40% { transform: rotate(2deg) scale(1.06); } 100% { transform: rotate(-7deg) scale(1); } }
+    .brand-mark { animation: mark-wobble .8s cubic-bezier(.2, .8, .25, 1) .3s backwards; }
     .brand-name { display: block; font-size: 13px; font-weight: 800; line-height: 1.3; letter-spacing: .2px; }
     .brand-caption { display: block; margin-top: 3px; color: var(--muted); font: 9px/1.4 var(--mono); letter-spacing: .14em; }
     .quick-nav { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 20px; margin-inline-start: auto; }
@@ -175,6 +178,8 @@
     .quick-nav a:hover::after, .quick-nav a.is-active::after { transform: scaleX(1); }
     .topbar-actions { display: flex; align-items: center; gap: 9px; }
     .official-badge { display: inline-flex; align-items: center; gap: 8px; color: #a8b8ae; font-size: 11px; white-space: nowrap; }
+    /* The badge fades in a beat after the top bar slides down. */
+    .official-badge { animation: rise-in .5s cubic-bezier(.22, .7, .25, 1) .35s both; }
     .badge-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--lime); box-shadow: 0 0 10px var(--lime); animation: pulse 2.8s ease-in-out infinite; }
     @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: .45; } }
     .lang-button {
@@ -910,7 +915,7 @@
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
       *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
-      .orbit, .emblem, .badge-dot, .topbar, .hero::before, .hero::after, .hero-copy > *, .hero-art, .about-panel::before, .repo-status::before, .stat-value, .section-title, .repo-list > li, .feed-list.is-swapping, .feed-list.is-swapping .media-card, .repo-refresh.is-loading svg, .site-card::after, .feed-tab.is-active .feed-tab-count, .repo-sort-btn.is-active, .repo-recent-btn.is-active, .lang-button.is-flipping, .filter-clear, .filter-empty, .hero-chips li { animation: none !important; }
+      .orbit, .emblem, .badge-dot, .topbar, .hero::before, .hero::after, .hero-copy > *, .hero-art, .about-panel::before, .repo-status::before, .stat-value, .section-title, .repo-list > li, .feed-list.is-swapping, .feed-list.is-swapping .media-card, .repo-refresh.is-loading svg, .site-card::after, .feed-tab.is-active .feed-tab-count, .repo-sort-btn.is-active, .repo-recent-btn.is-active, .lang-button.is-flipping, .filter-clear, .filter-empty, .hero-chips li, .official-badge, .brand-mark { animation: none !important; }
       .js .reveal, .js .reveal:not(.is-in) { opacity: 1 !important; transform: none !important; filter: none !important; transition: none !important; }
       .to-top { transition: none !important; }
       .topbar { transition: none !important; }
