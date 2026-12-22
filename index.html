@@ -184,6 +184,9 @@
       transition: background .18s ease, transform .18s ease, border-color .18s ease;
     }
     .lang-button:hover { background: rgba(185, 255, 65, .14); border-color: var(--lime-line); transform: translateY(-1px); }
+    /* One quick pop when the language switches. */
+    @keyframes lang-pop { 0% { transform: scale(.92); } 60% { transform: scale(1.06); } 100% { transform: scale(1); } }
+    .lang-button.is-flipping { animation: lang-pop .32s cubic-bezier(.2, .8, .25, 1); }
 
     /* Hero */
     .hero {
@@ -541,6 +544,9 @@
       width: 36px; height: 36px; padding: 0; border: 0; border-radius: 9px; color: #a9b6b5; background: transparent;
       font: inherit; font-size: 16px; line-height: 1; cursor: pointer; transition: color .18s ease, background .18s ease;
     }
+    /* The clear button pops in when a query appears, instead of snapping on. */
+    @keyframes clear-pop { from { transform: scale(.6); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+    .filter-clear:not([hidden]) { animation: clear-pop .2s ease; }
     .filter-clear:hover { color: var(--lime); background: rgba(185, 255, 65, .1); }
     .filter-clear:focus-visible { outline: 2px solid var(--lime); outline-offset: 1px; }
     .filter-count { color: #8e9ca1; font-size: 11.5px; }
@@ -655,7 +661,8 @@
     .repo-sort-btn.is-active { color: var(--lime); border-color: rgba(185, 255, 65, .55); background: rgba(185, 255, 65, .1); }
     /* The picked sort or recent toggle pops once when it becomes active. */
     @keyframes sort-pop { 0% { transform: scale(.94); } 60% { transform: scale(1.04); } 100% { transform: scale(1); } }
-    .repo-sort-btn.is-active, .repo-recent-btn.is-active { animation: sort-pop .28s cubic-bezier(.2, .8, .25, 1); }
+          .repo-sort-btn.is-active, .repo-recent-btn.is-active { animation: sort-pop .28s cubic-bezier(.2, .8, .25, 1); }
+    .repo-refresh:disabled { opacity: .55; cursor: wait; }
     .repo-foot-main { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; }
     .repo-summary { color: #9caab0; font-size: 11.5px; }
     html[lang="fa"] .repo-summary { font-family: var(--font); }
@@ -886,7 +893,7 @@
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
       *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
-      .orbit, .emblem, .badge-dot, .topbar, .hero::before, .hero::after, .hero-copy > *, .hero-art, .about-panel::before, .repo-status::before, .stat-value, .section-title, .repo-list > li, .feed-list.is-swapping, .feed-list.is-swapping .media-card, .repo-refresh.is-loading svg, .site-card::after, .feed-tab.is-active .feed-tab-count, .repo-sort-btn.is-active, .repo-recent-btn.is-active { animation: none !important; }
+      .orbit, .emblem, .badge-dot, .topbar, .hero::before, .hero::after, .hero-copy > *, .hero-art, .about-panel::before, .repo-status::before, .stat-value, .section-title, .repo-list > li, .feed-list.is-swapping, .feed-list.is-swapping .media-card, .repo-refresh.is-loading svg, .site-card::after, .feed-tab.is-active .feed-tab-count, .repo-sort-btn.is-active, .repo-recent-btn.is-active, .lang-button.is-flipping, .filter-clear { animation: none !important; }
       .js .reveal, .js .reveal:not(.is-in) { opacity: 1 !important; transform: none !important; filter: none !important; transition: none !important; }
       .to-top { transition: none !important; }
       .topbar { transition: none !important; }
@@ -1262,7 +1269,7 @@
         </div>
         <span class="filter-count" id="sitesCount" role="status" aria-live="polite" hidden></span>
       </div>
-      <p class="filter-hint" id="siteSearchHint" data-i18n="searchSitesHint">با `/` این کادر را فعال کن؛ نام، توضیح یا دامنه را بنویس؛ مثلاً «VPN» یا «آیکون». برای پاک کردن Esc را بزن.</p>
+      <p class="filter-hint" id="siteSearchHint" data-i18n="searchSitesHint">با `/` این کادر را فعال کن؛ نام، توضیح یا دامنه را بنویس؛ مثلاً «VPN» یا «آیکون». برای پاک کردن Esc را بزن و با Enter به اولین نتیجه برو.</p>
       <div class="site-grid" id="siteList">
         <a class="site-card reveal" href="https://matrixteam.cv/server-directory/" target="_blank" rel="noopener noreferrer">
           <span class="site-card-head"><span class="site-id" aria-hidden="true">01</span><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="#icon-arrow-up-right"></use></svg></span>
@@ -1333,7 +1340,7 @@
         </div>
         <span class="filter-count" id="reposCount" role="status" aria-live="polite" hidden></span>
       </div>
-      <p class="filter-hint" id="repoSearchHint" data-i18n="searchReposHint">با `/` جست‌وجوی سایت‌ها فعال می‌شود؛ اینجا نام، توضیح، زبان یا ستاره را بنویس؛ مثلاً «Android» یا «۱۶۷۱». برای پاک کردن Esc را بزن.</p>
+      <p class="filter-hint" id="repoSearchHint" data-i18n="searchReposHint">با `/` جست‌وجوی سایت‌ها فعال می‌شود؛ اینجا نام، توضیح، زبان یا ستاره را بنویس؛ مثلاً «Android» یا «۱۶۷۱». برای پاک کردن Esc را بزن و با Enter به اولین نتیجه برو.</p>
       <div class="repo-tools reveal">
         <div class="repo-sort" role="group" aria-label="مرتب‌سازی مخزن‌ها" data-i18n-aria="sortLabel">
           <span class="repo-sort-label" data-i18n="sortBy">مرتب‌سازی:</span>
@@ -1804,8 +1811,8 @@
         searchClear: 'پاک کردن جست‌وجو',
         searchCount: '{shown} از {total} نتیجه',
         searchEmpty: 'چیزی پیدا نشد. عبارت دیگری را امتحان کن.',
-        searchSitesHint: 'با `/` این کادر را فعال کن؛ نام، توضیح یا دامنه را بنویس؛ مثلاً «VPN» یا «آیکون». برای پاک کردن Esc را بزن.',
-        searchReposHint: 'با `/` جست‌وجوی سایت‌ها فعال می‌شود؛ اینجا نام، توضیح، زبان یا ستاره را بنویس؛ مثلاً «Android» یا «۱۶۷۱». برای پاک کردن Esc را بزن.',
+        searchSitesHint: 'با `/` این کادر را فعال کن؛ نام، توضیح یا دامنه را بنویس؛ مثلاً «VPN» یا «آیکون». برای پاک کردن Esc را بزن و با Enter به اولین نتیجه برو.',
+        searchReposHint: 'با `/` جست‌وجوی سایت‌ها فعال می‌شود؛ اینجا نام، توضیح، زبان یا ستاره را بنویس؛ مثلاً «Android» یا «۱۶۷۱». برای پاک کردن Esc را بزن و با Enter به اولین نتیجه برو.',
         feedFilterLabel: 'فیلتر پلتفرم',
         feedFilterAll: 'همه', feedFilterYoutube: 'یوتیوب', feedFilterInstagram: 'اینستاگرام',
         sortLabel: 'مرتب‌سازی مخزن‌ها', sortBy: 'مرتب‌سازی:',
@@ -1921,8 +1928,8 @@
         searchClear: 'Clear search',
         searchCount: '{shown} of {total} results',
         searchEmpty: 'Nothing matches. Try another word.',
-        searchSitesHint: 'Press / to focus this box. Type a name, description or domain, e.g. "VPN" or "icons". Press Esc to clear.',
-        searchReposHint: 'Press / to focus the websites search. Here type a name, description, language or star count, e.g. "Android" or "1671". Press Esc to clear.',
+        searchSitesHint: 'Press / to focus this box. Type a name, description or domain, e.g. "VPN" or "icons". Press Esc to clear, Enter to jump to the first result.',
+        searchReposHint: 'Press / to focus the websites search. Here type a name, description, language or star count, e.g. "Android" or "1671". Press Esc to clear, Enter to jump to the first result.',
         feedFilterLabel: 'Filter by platform',
         feedFilterAll: 'All', feedFilterYoutube: 'YouTube', feedFilterInstagram: 'Instagram',
         sortLabel: 'Sort repositories', sortBy: 'Sort:',
@@ -2524,6 +2531,11 @@
           event.preventDefault();
           input.value = '';
           applyFilters();
+        } else if (event.key === 'Enter' && input.value) {
+          // Enter jumps to the first visible result instead of doing nothing.
+          event.preventDefault();
+          const first = [...list.children].find(item => !item.hidden);
+          if (first) first.scrollIntoView({ block: 'center', behavior: reduceMotionQuery.matches ? 'auto' : 'smooth' });
         }
       });
       if (group.clear) {
@@ -2602,6 +2614,14 @@
         document.startViewTransition(() => renderLanguage());
       } else {
         renderLanguage();
+      }
+      // A small pop on the button makes the switch visible at a glance.
+      const btn = document.getElementById('languageToggle');
+      if (btn) {
+        btn.classList.remove('is-flipping');
+        void btn.offsetWidth;
+        btn.classList.add('is-flipping');
+        setTimeout(() => btn.classList.remove('is-flipping'), 320);
       }
     }
     document.getElementById('languageToggle').addEventListener('click', toggleLanguage);
