@@ -2651,12 +2651,12 @@
     // Keep the two search queries in the URL, like the repo sort, so a link
     // can carry a filtered view. `q` is the websites search, `rq` the repos.
     const searchUrlKeys = { siteSearch: 'q', repoSearch: 'rq' };
-    let searchUrlTimer = 0;
+    // One timer per input, so typing in both boxes in quick succession keeps both queries in the URL.
     function writeSearchUrl(input) {
       const key = searchUrlKeys[input.id];
       if (!key) return;
-      clearTimeout(searchUrlTimer);
-      searchUrlTimer = setTimeout(() => {
+      clearTimeout(input._searchUrlTimer);
+      input._searchUrlTimer = setTimeout(() => {
         try {
           const url = new URL(location.href);
           if (input.value.trim()) url.searchParams.set(key, input.value.trim());
@@ -2716,6 +2716,9 @@
     if (repoFilterGroup) {
       repoFilterGroup.extra = { active: () => repoRecentOnly, test: item => item.dataset.recent === '1' };
       repoFilterGroup.emptyExtraKey = 'repoRecentEmpty';
+      // Apply again now that the 30-day filter exists, so ?recent=1 hides the
+      // old static row immediately instead of waiting for the GitHub fetch.
+      applyFilters();
     }
 
     function renderLanguage() {
