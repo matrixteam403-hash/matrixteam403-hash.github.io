@@ -73,7 +73,9 @@
     // Set direction and the .js hook before first paint to avoid a flash of hidden or mis-directed content.
     try {
       document.documentElement.classList.add('js');
-      var savedLang = localStorage.getItem('matrix-team-language');
+      // A ?lang= in the URL wins over the saved choice, so a shared link opens in that language.
+      var urlLang = new URLSearchParams(location.search).get('lang');
+      var savedLang = (urlLang === 'en' || urlLang === 'fa') ? urlLang : localStorage.getItem('matrix-team-language');
       if (savedLang === 'en' || savedLang === 'fa') {
         document.documentElement.lang = savedLang;
         document.documentElement.dir = savedLang === 'fa' ? 'rtl' : 'ltr';
@@ -2016,7 +2018,8 @@
 
     let currentLang = 'fa';
     try {
-      const saved = localStorage.getItem('matrix-team-language');
+      const fromUrl = new URLSearchParams(location.search).get('lang');
+      const saved = (fromUrl === 'fa' || fromUrl === 'en') ? fromUrl : localStorage.getItem('matrix-team-language');
       if (saved === 'fa' || saved === 'en') currentLang = saved;
     } catch (_) {}
 
@@ -2755,7 +2758,13 @@
     renderLanguage();
     function toggleLanguage() {
       currentLang = currentLang === 'fa' ? 'en' : 'fa';
-      try { localStorage.setItem('matrix-team-language', currentLang); } catch (_) {}
+      try {
+        localStorage.setItem('matrix-team-language', currentLang);
+        const url = new URL(location.href);
+        if (currentLang === 'en') url.searchParams.set('lang', 'en');
+        else url.searchParams.delete('lang');
+        history.replaceState(null, '', url.pathname + url.search + url.hash);
+      } catch (_) {}
       // Cross-fade when the browser supports View Transitions; otherwise switch at once.
       if (typeof document.startViewTransition === 'function' && !reduceMotionQuery.matches) {
         document.startViewTransition(() => renderLanguage());
