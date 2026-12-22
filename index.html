@@ -466,6 +466,18 @@
     .feed-list.is-swapping .media-card:nth-child(5) { animation-delay: 180ms; }
     .feed-list.is-swapping .media-card:nth-child(6) { animation-delay: 225ms; }
     .feed-list + .feed-list { margin-top: 26px; }
+    /* Manual feed refresh, next to the platform tabs. */
+    .feed-refresh-row { display: flex; justify-content: flex-end; margin: -6px 0 14px; }
+    .feed-refresh {
+      display: inline-flex; align-items: center; gap: 8px; min-height: 38px; padding: 0 13px;
+      border: 1px solid var(--line); border-radius: 999px; color: #b6c3c3; background: rgba(255, 255, 255, .025);
+      font: inherit; font-size: 12px; font-weight: 800; cursor: pointer;
+      transition: color .18s ease, border-color .18s ease, background .18s ease, opacity .18s ease;
+    }
+    .feed-refresh svg { width: 14px; height: 14px; flex: none; }
+    .feed-refresh:hover { color: var(--lime); border-color: rgba(185, 255, 65, .4); background: rgba(185, 255, 65, .07); }
+    .feed-refresh:disabled { opacity: .55; cursor: wait; }
+    .feed-refresh.is-loading svg { animation: refresh-spin .8s linear infinite; }
     .feed-heading { display: flex; align-items: center; gap: 10px; margin: 0 2px 13px; color: #d6dee4; font-size: 14px; font-weight: 800; }
     .feed-heading::after { flex: 1; height: 1px; content: ""; background: var(--line); }
     .feed-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
@@ -935,7 +947,7 @@
     @media print {
       html { scroll-behavior: auto; }
       body { background: #fff; color: #111; }
-      body::before, .scroll-progress, .to-top, .quick-nav, .topbar-actions, .hero-art, .skip-link, .copy-button, .hero-actions, .about-actions, .page-guide, .topbar::after, .filter-bar, .filter-empty, .filter-hint, .feed-tabs, .repo-tools, .repo-refresh { display: none !important; }
+      body::before, .scroll-progress, .to-top, .quick-nav, .topbar-actions, .hero-art, .skip-link, .copy-button, .hero-actions, .about-actions, .page-guide, .topbar::after, .filter-bar, .filter-empty, .filter-hint, .feed-tabs, .feed-refresh-row, .repo-tools, .repo-refresh { display: none !important; }
       .repo-list > li { animation: none !important; opacity: 1 !important; transform: none !important; }
       .feed-list.is-swapping, .feed-list.is-swapping .media-card { animation: none !important; opacity: 1 !important; transform: none !important; }
       .page { width: auto; padding: 0; }
@@ -1244,6 +1256,12 @@
         <button class="feed-tab" type="button" data-feed-filter="instagram" aria-pressed="false">
           <span data-i18n="feedFilterInstagram">اینستاگرام</span>
           <span class="feed-tab-count" data-feed-count="instagram"></span>
+        </button>
+      </div>
+      <div class="feed-refresh-row reveal">
+        <button class="feed-refresh" id="feedRefresh" type="button" aria-label="تازه‌سازی فهرست فیدها" data-i18n-aria="feedRefreshLabel">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 6.3M20 5v6h-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span data-i18n="feedRefresh">تازه‌سازی فید</span>
         </button>
       </div>
       <div class="feed-list reveal" id="latestYoutube">
@@ -1818,6 +1836,9 @@
         project3Label: 'رفتن به پروژه‌ی یادداشت‌های روزانه',
         latestTitle: 'تازه‌ترین‌ها', latestCaption: 'آخرین ویدیوهای یوتیوب و ریلزهای اینستاگرام',
         feedUpdatedLabel: 'آخرین به‌روزرسانی فید',
+        feedRefresh: 'تازه‌سازی فید', feedRefreshLabel: 'تازه‌سازی فهرست فیدها از فایل داده',
+        feedRefreshDone: 'فید به‌روز شد', feedRefreshFail: 'دریافت فید ناموفق بود',
+        feedError: 'فایل فید لود نشد؛ کارت‌های جایگزین نشان داده می‌شوند.',
         youtubeHeading: 'آخرین ویدیوها', instagramHeading: 'آخرین ریلزها',
         ytFallbackTitle: 'ویدیوهای تازه را در یوتیوب ببین',
         ytFallbackDesc: 'فهرست ویدیوها به‌صورت خودکار به‌روز می‌شود. تا آن موقع، مستقیم از کانال سر بزن.',
@@ -1935,6 +1956,9 @@
         project3Label: 'Open the daily notes project',
         latestTitle: 'Latest drops', latestCaption: 'The newest YouTube videos and Instagram reels',
         feedUpdatedLabel: 'Feed last updated',
+        feedRefresh: 'Refresh feed', feedRefreshLabel: 'Refresh the feed lists from the data file',
+        feedRefreshDone: 'Feed updated', feedRefreshFail: 'Feed fetch failed',
+        feedError: 'The feed file did not load; fallback cards are shown instead.',
         youtubeHeading: 'Latest videos', instagramHeading: 'Latest reels',
         ytFallbackTitle: 'Watch the newest videos on YouTube',
         ytFallbackDesc: 'The video list refreshes automatically. Until then, head straight to the channel.',
@@ -2469,26 +2493,65 @@
       applyFeedFilter();
       if (feedUpdated) {
         const stamp = feed && feed.updated ? formatDate(feed.updated) : '';
-        feedUpdated.hidden = !stamp;
-        if (stamp) feedUpdated.textContent = `${t.feedUpdatedLabel}: ${stamp}`;
+        if (stamp) {
+          feedUpdated.hidden = false;
+          feedUpdated.textContent = `${t.feedUpdatedLabel}: ${stamp}`;
+        } else if (feedErrorShown) {
+          feedUpdated.hidden = false;
+          feedUpdated.textContent = t.feedError;
+        } else {
+          feedUpdated.hidden = true;
+        }
       }
     }
 
     // Fetch after first paint so the feed never competes with the initial render.
-    function loadFeed() {
-      fetch('data/feeds.json', { cache: 'no-cache' })
+    let feedErrorShown = false;
+    let feedLoading = false;
+    function loadFeed(manual) {
+      if (feedLoading) return;
+      feedLoading = true;
+      const button = document.getElementById('feedRefresh');
+      const label = button ? button.querySelector('span[data-i18n="feedRefresh"]') : null;
+      const baseText = label ? label.textContent : '';
+      if (manual && button) {
+        button.disabled = true;
+        button.classList.add('is-loading');
+        button.setAttribute('aria-busy', 'true');
+      }
+      fetch('data/feeds.json', { cache: manual ? 'no-store' : 'no-cache' })
         .then(response => (response.ok ? response.json() : Promise.reject(new Error(String(response.status)))))
         .then(feed => {
           feedCache = feed && typeof feed === 'object' ? feed : null;
           feedLoaded = true;
+          feedErrorShown = false;
           renderFeed(feedCache);
+          if (manual && label) {
+            label.textContent = translations[currentLang].feedRefreshDone;
+            setTimeout(() => { label.textContent = baseText; }, 2000);
+          }
         })
         .catch(() => {
           feedCache = null;
           feedLoaded = true;
+          feedErrorShown = true;
           renderFeed(null);
+          if (manual && label) {
+            label.textContent = translations[currentLang].feedRefreshFail;
+            setTimeout(() => { label.textContent = baseText; }, 2000);
+          }
+        })
+        .finally(() => {
+          feedLoading = false;
+          if (button) {
+            button.disabled = false;
+            button.classList.remove('is-loading');
+            button.removeAttribute('aria-busy');
+          }
         });
     }
+    const feedRefreshButton = document.getElementById('feedRefresh');
+    if (feedRefreshButton) feedRefreshButton.addEventListener('click', () => loadFeed(true));
 
     // In-page search: filters the website cards and the repository rows as you type.
     // Matching ignores case, ZWNJ, Arabic/Persian letter variants, Persian vs Latin digits and punctuation.
