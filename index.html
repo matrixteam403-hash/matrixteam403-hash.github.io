@@ -2365,12 +2365,22 @@
         tab.setAttribute('aria-pressed', on ? 'true' : 'false');
       });
     }
+    // The picked platform tab also lives in the URL (?feed=youtube), like the sort.
+    function writeFeedUrl() {
+      try {
+        const url = new URL(location.href);
+        if (feedFilter === 'all') url.searchParams.delete('feed');
+        else url.searchParams.set('feed', feedFilter);
+        history.replaceState(null, '', url.pathname + url.search + url.hash);
+      } catch (_) {}
+    }
     feedTabs.forEach(tab => {
       tab.addEventListener('click', () => {
         const next = tab.dataset.feedFilter || 'all';
         if (next === feedFilter) return;
         feedFilter = next;
         applyFeedFilter(true);
+        writeFeedUrl();
       });
       // Arrow keys move between tabs (Right/Left follow the reading direction);
       // Enter or Space still activates, so focus and selection stay separate.
@@ -2389,6 +2399,14 @@
         if (target) { event.preventDefault(); target.focus(); }
       });
     });
+    // Restore the platform tab from the URL on first load.
+    try {
+      const fromUrl = new URLSearchParams(location.search).get('feed');
+      if (fromUrl === 'youtube' || fromUrl === 'instagram') {
+        feedFilter = fromUrl;
+        applyFeedFilter(false);
+      }
+    } catch (_) {}
 
     function buildFallbackCard(cfg, feed, key) {
       const t = translations[currentLang];
