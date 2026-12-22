@@ -2680,10 +2680,14 @@
           applyFilters();
           writeSearchUrl(input);
         } else if (event.key === 'Enter' && input.value) {
-          // Enter jumps to the first visible result instead of doing nothing.
+          // Enter jumps to the first visible result and puts focus on its link.
           event.preventDefault();
           const first = [...list.children].find(item => !item.hidden);
-          if (first) first.scrollIntoView({ block: 'center', behavior: reduceMotionQuery.matches ? 'auto' : 'smooth' });
+          if (first) {
+            first.scrollIntoView({ block: 'center', behavior: reduceMotionQuery.matches ? 'auto' : 'smooth' });
+            const link = first.matches('a') ? first : first.querySelector('a');
+            if (link) setTimeout(() => link.focus({ preventScroll: true }), reduceMotionQuery.matches ? 0 : 350);
+          }
         }
       });
       if (group.clear) {
