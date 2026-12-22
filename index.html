@@ -2600,6 +2600,23 @@
         if (group.clear) group.clear.hidden = !group.input.value;
       });
     }
+    // Keep the two search queries in the URL, like the repo sort, so a link
+    // can carry a filtered view. `q` is the websites search, `rq` the repos.
+    const searchUrlKeys = { siteSearch: 'q', repoSearch: 'rq' };
+    let searchUrlTimer = 0;
+    function writeSearchUrl(input) {
+      const key = searchUrlKeys[input.id];
+      if (!key) return;
+      clearTimeout(searchUrlTimer);
+      searchUrlTimer = setTimeout(() => {
+        try {
+          const url = new URL(location.href);
+          if (input.value.trim()) url.searchParams.set(key, input.value.trim());
+          else url.searchParams.delete(key);
+          history.replaceState(null, '', url.pathname + url.search + url.hash);
+        } catch (_) {}
+      }, 350);
+    }
     function setupFilter(inputId, listId, emptyId, countId, clearId) {
       const input = document.getElementById(inputId);
       const list = document.getElementById(listId);
@@ -2611,13 +2628,19 @@
         clear: document.getElementById(clearId)
       };
       filterGroups.push(group);
-      input.addEventListener('input', applyFilters);
-      input.addEventListener('search', applyFilters);
+      // Restore a query from the URL on first load, then filter right away.
+      try {
+        const fromUrl = new URLSearchParams(location.search).get(searchUrlKeys[inputId] || '');
+        if (fromUrl) input.value = fromUrl;
+      } catch (_) {}
+      input.addEventListener('input', () => { applyFilters(); writeSearchUrl(input); });
+      input.addEventListener('search', () => { applyFilters(); writeSearchUrl(input); });
       input.addEventListener('keydown', event => {
         if (event.key === 'Escape' && input.value) {
           event.preventDefault();
           input.value = '';
           applyFilters();
+          writeSearchUrl(input);
         } else if (event.key === 'Enter' && input.value) {
           // Enter jumps to the first visible result instead of doing nothing.
           event.preventDefault();
@@ -2629,6 +2652,7 @@
         group.clear.addEventListener('click', () => {
           input.value = '';
           applyFilters();
+          writeSearchUrl(input);
           input.focus();
         });
       }
@@ -2636,6 +2660,7 @@
     }
     setupFilter('siteSearch', 'siteList', 'sitesEmpty', 'sitesCount', 'siteSearchClear');
     const repoFilterGroup = setupFilter('repoSearch', 'repoList', 'reposEmpty', 'reposCount', 'repoSearchClear');
+    applyFilters();
     if (repoFilterGroup) {
       repoFilterGroup.extra = { active: () => repoRecentOnly, test: item => item.dataset.recent === '1' };
       repoFilterGroup.emptyExtraKey = 'repoRecentEmpty';
