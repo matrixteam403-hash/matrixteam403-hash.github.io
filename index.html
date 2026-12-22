@@ -2647,7 +2647,7 @@
           group.count.hidden = !active;
           if (active) group.count.textContent = t.searchCount.replace('{shown}', filterNumber(shown)).replace('{total}', filterNumber(items.length));
         }
-        if (group.clear) group.clear.hidden = !group.input.value;
+        if (group.clear) group.clear.hidden = !group.input.value.trim();
       });
     }
     // Keep the two search queries in the URL, like the repo sort, so a link
