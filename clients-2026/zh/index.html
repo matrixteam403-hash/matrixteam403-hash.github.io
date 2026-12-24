@@ -611,9 +611,27 @@ h1 span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(1
 }
 </style>
 <noscript><style>.year-art span{opacity:1}</style></noscript>
-</head>
+<style id="matrix-theme">
+:root{--gold:#b9ff41;--ink:#080b10;--edge-bg:#080b10}
+html,body{background:#080b10}
+header{--hb:#080b10}
+.page{--accent:#b9ff41;--base:#080b10;--shade:#14240e;--dim:#c3ced4;--rule:rgba(152,175,180,.16)}
+.ember,.amber,.dusk,.rose{--shade:#2a2412;--base:#080b10;--accent:#ffd27a;--dim:#d6d0c2}
+.space,.lilac{--shade:#221c3a;--base:#080b10;--accent:#b9a5ff;--dim:#cfc8e6}
+.blue,.leaf{--shade:#0f2a2a;--base:#080b10;--accent:#7fe6e0;--dim:#c3d6d6}
+.page:before{opacity:.18}
+#cover{background:radial-gradient(ellipse at 50% 38%,#16260f 0,#0b1210 46%,#080b10 86%)}
+.orbit{background:radial-gradient(circle closest-side,rgba(185,255,65,.10),transparent 55%)}
+.orbit svg{box-shadow:0 5px 20px #0008}
+#person{border-color:rgba(185,255,65,.25);background:linear-gradient(165deg,#111820,#080b10 72%)}
+#end .directoryButton{background:#b9ff41;border:1px solid #b9ff41;color:#080b10;box-shadow:0 10px 28px rgba(185,255,65,.18)}
+#end .directoryButton:hover{background:#c8ff6a;border-color:#c8ff6a;color:#080b10}
+.brand img{border-radius:9px}
+body>aside{background:#b9ff41 !important}
+.mt-pill{position:fixed;bottom:16px;z-index:9999;background:rgba(16,23,30,.82);border:1px solid rgba(185,255,65,.34);color:#b9ff41;border-radius:999px;padding:8px 14px;font:600 13px Vazirmatn,sans-serif;text-decoration:none;backdrop-filter:blur(8px)}
+</style></head>
 <body>
-<header><a class="brand" href="https://huarun.win/"><img src="../assets/brand/huayun-icon.svg" width="28" height="28" alt="">华润赢</a>
+<header><a class="brand" href="https://matrixteam.cv/"><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23080b10' stroke='%23b9ff41' stroke-opacity='.35' stroke-width='2'/%3E%3Cpath d='M15 47V17h7l10 15 10-15h7v30h-8V30L32 43 23 30v17z' fill='%23b9ff41'/%3E%3C/svg%3E" width="28" height="28" alt="">Matrix Team</a>
 <div class="tools"><span id="folio">01 / 15</span>
 <button type="button" data-track="../assets/music/john-michel-allegretto-crescendo.mp3" id="music" hidden aria-label="播放背景音乐" title="播放背景音乐">
   <span class="equalizer" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
@@ -2864,5 +2882,5 @@ async function openPoster(targetIndex){
 document.querySelector('#share').onclick=()=>openPoster();
 document.querySelector('.posterButton').onclick=()=>openPoster(0);
 </script>
-<a href="../fa/" style="position:fixed;left:16px;bottom:16px;z-index:9999;background:#0b1e26cc;color:#ffd68a;border:1px solid #ffd68a55;border-radius:999px;padding:8px 14px;font:500 13px Vazirmatn,sans-serif;text-decoration:none;backdrop-filter:blur(6px)">فارسی · Persian</a><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css"></body>
+<a class="mt-pill" href="../fa/" style="left:16px">فارسی · Persian</a><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css"></body>
 </html>
