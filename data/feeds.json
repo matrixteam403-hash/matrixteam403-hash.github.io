@@ -1,7 +1,7 @@
 {
   "updated": "2026-12-18T13:06:12.371Z",
   "status": {
-    "youtube": "ok (0)",
+    "youtube": "failed: HTTP 503 from www.youtube.com",
     "instagram": "failed: HTTP 429 from www.instagram.com"
   },
   "youtube": [],
