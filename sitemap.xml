@@ -2,42 +2,57 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://matrixteam.cv/</loc>
+    <lastmod>2026-12-25</lastmod>
     <priority>1.0</priority>
   </url>
   <url>
     <loc>https://matrixteam.cv/vpn-directory/</loc>
+    <lastmod>2026-12-25</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://matrixteam.cv/server-directory/</loc>
+    <lastmod>2026-12-25</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://matrixteam.cv/wallpaper-directory/</loc>
+    <lastmod>2026-12-25</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://matrixteam.cv/ai-api-directory/</loc>
+    <lastmod>2026-12-25</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://matrixteam.cv/temp-mail-directory/</loc>
+    <lastmod>2026-12-25</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://matrixteam.cv/v2ray-sub/</loc>
+    <lastmod>2026-12-25</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://matrixteam.cv/iran-logo-kit/</loc>
+    <lastmod>2026-12-25</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://matrixteam.cv/global-icon-kit/</loc>
+    <lastmod>2026-12-25</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://matrixteam.cv/image-compressor/</loc>
+    <lastmod>2026-12-25</lastmod>
     <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://matrixteam.cv/clients-2026/fa/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <priority>0.6</priority>
   </url>
 </urlset>
