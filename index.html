@@ -900,6 +900,8 @@
     @media (max-width: 560px) {
       .section-head { flex-direction: column; align-items: flex-start; gap: 3px; }
       .section-index { order: -1; }
+      .site-grid { grid-template-columns: minmax(0, 1fr); }
+      .site-card { --site-pad: 14px; min-height: 0; }
       .page-guide { padding: 14px; }
       .guide-list { grid-template-columns: 1fr; }
       .hero-nowrap { white-space: normal; }
@@ -921,16 +923,12 @@
       .feed-grid { grid-template-columns: 1fr; }
       .social-grid { grid-template-columns: 1fr; }
       .social-card { min-height: 0; }
-      .site-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .site-card { --site-pad: 14px; min-height: 168px; }
       .site-card strong { font-size: 13.5px; }
       .about-actions .btn { flex: 1 1 auto; }
     }
     @media (max-width: 390px) {
       .brand-caption { display: none; }
       h1 { font-size: clamp(28px, 8vw, 34px); }
-      .site-grid { grid-template-columns: 1fr; }
-      .site-card { min-height: 0; }
       footer { flex-direction: column; align-items: flex-start; gap: 8px; }
     }
     @media (prefers-reduced-motion: reduce) {
@@ -1323,63 +1321,63 @@
       <p class="filter-hint" id="siteSearchHint" data-i18n="searchSitesHint">با `/` نزدیک‌ترین جست‌وجو فعال می‌شود؛ نام، توضیح یا دامنه را بنویس؛ مثلاً «VPN» یا «آیکون». برای پاک کردن Esc را بزن و با Enter به اولین نتیجه برو.</p>
       <div class="site-grid" id="siteList">
         <a class="site-card reveal" href="https://matrixteam.cv/server-directory/" target="_blank" rel="noopener noreferrer">
-          <img class="site-preview" src="assets/site-previews/server-directory.webp" alt="" width="960" height="541" loading="lazy" decoding="async">
+          <img class="site-preview" src="assets/site-previews/server-directory.webp?v=2" alt="" width="960" height="541" loading="lazy" decoding="async">
           <span class="site-card-head"><span class="site-id" aria-hidden="true">01</span><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="#icon-arrow-up-right"></use></svg></span>
           <strong dir="ltr">ServerBook</strong>
           <span class="site-desc" data-i18n="siteDesc1">فهرست و راهنمای سرورها و سرویس‌های ابری</span>
           <small dir="ltr">server-directory ↗</small>
         </a>
         <a class="site-card reveal" href="https://matrixteam.cv/wallpaper-directory/" target="_blank" rel="noopener noreferrer">
-          <img class="site-preview" src="assets/site-previews/wallpaper-directory.webp" alt="" width="960" height="541" loading="lazy" decoding="async">
+          <img class="site-preview" src="assets/site-previews/wallpaper-directory.webp?v=2" alt="" width="960" height="541" loading="lazy" decoding="async">
           <span class="site-card-head"><span class="site-id" aria-hidden="true">02</span><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="#icon-arrow-up-right"></use></svg></span>
           <strong dir="ltr">Wall Gallery</strong>
           <span class="site-desc" data-i18n="siteDesc2">منابع والپیپر برای پیدا کردن تصاویر پس‌زمینه</span>
           <small dir="ltr">wallpaper-directory ↗</small>
         </a>
         <a class="site-card reveal" href="https://matrixteam.cv/ai-api-directory/" target="_blank" rel="noopener noreferrer">
-          <img class="site-preview" src="assets/site-previews/ai-api-directory.webp" alt="" width="960" height="541" loading="lazy" decoding="async">
+          <img class="site-preview" src="assets/site-previews/ai-api-directory.webp?v=2" alt="" width="960" height="541" loading="lazy" decoding="async">
           <span class="site-card-head"><span class="site-id" aria-hidden="true">03</span><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="#icon-arrow-up-right"></use></svg></span>
           <strong dir="ltr">AI API Directory</strong>
           <span class="site-desc" data-i18n="siteDesc3">راهنمای ارائه‌دهندگان API هوش مصنوعی</span>
           <small dir="ltr">ai-api-directory ↗</small>
         </a>
         <a class="site-card reveal" href="https://matrixteam.cv/temp-mail-directory/" target="_blank" rel="noopener noreferrer">
-          <img class="site-preview" src="assets/site-previews/temp-mail-directory.webp" alt="" width="960" height="541" loading="lazy" decoding="async">
+          <img class="site-preview" src="assets/site-previews/temp-mail-directory.webp?v=2" alt="" width="960" height="541" loading="lazy" decoding="async">
           <span class="site-card-head"><span class="site-id" aria-hidden="true">04</span><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="#icon-arrow-up-right"></use></svg></span>
           <strong dir="ltr">Temp Mail Directory</strong>
           <span class="site-desc" data-i18n="siteDesc4">دایرکتوری سرویس‌های ایمیل موقت</span>
           <small dir="ltr">temp-mail-directory ↗</small>
         </a>
         <a class="site-card reveal" href="https://matrixteam.cv/v2ray-sub/" target="_blank" rel="noopener noreferrer">
-          <img class="site-preview" src="assets/site-previews/v2ray-sub.webp" alt="" width="960" height="541" loading="lazy" decoding="async">
+          <img class="site-preview" src="assets/site-previews/v2ray-sub.webp?v=2" alt="" width="960" height="541" loading="lazy" decoding="async">
           <span class="site-card-head"><span class="site-id" aria-hidden="true">05</span><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="#icon-arrow-up-right"></use></svg></span>
           <strong dir="ltr">Matrix Sub</strong>
           <span class="site-desc" data-i18n="siteDesc5">فهرست اشتراک‌ها همراه با ابزار بررسی</span>
           <small dir="ltr">v2ray-sub ↗</small>
         </a>
         <a class="site-card reveal" href="https://matrixteam.cv/vpn-directory/" target="_blank" rel="noopener noreferrer">
-          <img class="site-preview" src="assets/site-previews/vpn-directory.webp" alt="" width="960" height="541" loading="lazy" decoding="async">
+          <img class="site-preview" src="assets/site-previews/vpn-directory.webp?v=2" alt="" width="960" height="541" loading="lazy" decoding="async">
           <span class="site-card-head"><span class="site-id" aria-hidden="true">06</span><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="#icon-arrow-up-right"></use></svg></span>
           <strong dir="ltr">Matrix VPN</strong>
           <span class="site-desc" data-i18n="siteDesc6">دایرکتوری کلاینت‌های VPN و پروکسی</span>
           <small dir="ltr">vpn-directory ↗</small>
         </a>
         <a class="site-card reveal" href="https://matrixteam.cv/iran-logo-kit/" target="_blank" rel="noopener noreferrer">
-          <img class="site-preview" src="assets/site-previews/iran-logo-kit.webp" alt="" width="960" height="541" loading="lazy" decoding="async">
+          <img class="site-preview" src="assets/site-previews/iran-logo-kit.webp?v=2" alt="" width="960" height="541" loading="lazy" decoding="async">
           <span class="site-card-head"><span class="site-id" aria-hidden="true">07</span><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="#icon-arrow-up-right"></use></svg></span>
           <strong dir="ltr">Iran Logo Kit</strong>
           <span class="site-desc" data-i18n="siteDesc7">گالری لوگوهای برندهای ایرانی برای مشاهده و دانلود</span>
           <small dir="ltr">iran-logo-kit ↗</small>
         </a>
         <a class="site-card reveal" href="https://matrixteam.cv/global-icon-kit/" target="_blank" rel="noopener noreferrer">
-          <img class="site-preview" src="assets/site-previews/global-icon-kit.webp" alt="" width="960" height="541" loading="lazy" decoding="async">
+          <img class="site-preview" src="assets/site-previews/global-icon-kit.webp?v=2" alt="" width="960" height="541" loading="lazy" decoding="async">
           <span class="site-card-head"><span class="site-id" aria-hidden="true">08</span><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="#icon-arrow-up-right"></use></svg></span>
           <strong dir="ltr">Global Icon Kit</strong>
           <span class="site-desc" data-i18n="siteDesc8">گالری آیکون‌های متن‌باز با بیش از ۱٬۶۷۱ آیکون</span>
           <small dir="ltr">global-icon-kit ↗</small>
         </a>
         <a class="site-card reveal" href="https://matrixteam.cv/image-compressor/" target="_blank" rel="noopener noreferrer">
-          <img class="site-preview" src="assets/site-previews/image-compressor.webp" alt="" width="960" height="541" loading="lazy" decoding="async">
+          <img class="site-preview" src="assets/site-previews/image-compressor.webp?v=2" alt="" width="960" height="541" loading="lazy" decoding="async">
           <span class="site-card-head"><span class="site-id" aria-hidden="true">09</span><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="#icon-arrow-up-right"></use></svg></span>
           <strong dir="ltr">Ember</strong>
           <span class="site-desc" data-i18n="siteDesc9">فشرده‌ساز تصویر و ویدیو و پاک‌سازی متادیتا، همه مستقیم در مرورگر</span>
