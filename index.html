@@ -969,6 +969,19 @@
       section { break-inside: avoid; }
       .section-head { break-after: avoid; }
     }
+  
+    /* Design pass 2026-12-29: fewer frames, edge-to-edge mobile.
+       Outer boxes that only framed other boxes are gone; cards keep
+       their surface tone and show the lime ring on hover/focus. */
+    .hero { border: 0; }
+    .page-guide { padding-inline: 0; border: 0; background: none; }
+    .about-panel { border: 0; }
+    .value, .repo, .project, .social-card, .media-card, .contact-bar { border-color: transparent; }
+    .repo, .project { background: rgba(22, 30, 40, .78); }
+    .repo:focus-visible, .project:focus-visible, .social-card:focus-visible, .media-card:focus-visible, .guide-item:focus-visible { border-color: rgba(185, 255, 65, .45); }
+    @media (max-width: 800px) {
+      .hero, .about-panel { margin-inline: -15px; border-radius: 0; box-shadow: none; }
+    }
     @media (forced-colors: active) {
       a:focus-visible, button:focus-visible, input:focus-visible { outline: 3px solid Highlight; outline-offset: 3px; }
       a, button { forced-color-adjust: auto; }
