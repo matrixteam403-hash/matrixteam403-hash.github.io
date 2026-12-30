@@ -982,6 +982,11 @@
     @media (max-width: 800px) {
       .hero, .about-panel { margin-inline: -15px; border-radius: 0; box-shadow: none; }
     }
+    @media (forced-colors: active) {
+      a:focus-visible, button:focus-visible, input:focus-visible { outline: 3px solid Highlight; outline-offset: 3px; }
+      a, button { forced-color-adjust: auto; }
+      a { color: LinkText; }
+    }
   </style>
   <script defer src="https://stats.matrixteam.cv/t.js"></script>
   <meta name="twitter:site" content="@MatrixTeam403">
