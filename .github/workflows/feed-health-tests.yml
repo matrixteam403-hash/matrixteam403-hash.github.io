@@ -1,0 +1,20 @@
+name: Feed health tests
+on:
+  pull_request:
+    paths:
+      - "index.html"
+      - "assets/feed-health.js"
+      - "tests/test_feed_health.js"
+      - ".github/workflows/feed-health-tests.yml"
+permissions:
+  contents: read
+jobs:
+  feed-health:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - name: Check feed freshness states
+        run: node --test tests/test_feed_health.js
+      - name: Check site regression tests
+        run: python3 -B -m unittest discover -s tests -v
