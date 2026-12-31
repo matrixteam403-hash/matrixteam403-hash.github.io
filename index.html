@@ -429,6 +429,7 @@
     /* Latest feed */
     .feed-updated { margin-top: 4px; color: #7f8f8d; font: 11px/1.7 var(--mono); }
     html[lang="fa"] .feed-updated { font-family: var(--font); }
+    .feed-updated.is-warning { color: var(--amber); }
     /* Platform filter for the latest section (shown only when JavaScript can drive it) */
     .feed-tabs { display: none; flex-wrap: wrap; gap: 7px; margin: 0 0 18px; }
     html.js .feed-tabs { display: flex; }
@@ -478,6 +479,7 @@
     }
     .feed-refresh svg { width: 14px; height: 14px; flex: none; }
     .feed-refresh:hover { color: var(--lime); border-color: rgba(185, 255, 65, .4); background: rgba(185, 255, 65, .07); }
+    .feed-refresh.is-warning { color: var(--amber); border-color: rgba(255, 210, 122, .45); background: rgba(255, 210, 122, .08); }
     .feed-refresh:disabled { opacity: .55; cursor: wait; }
     .feed-refresh.is-loading svg { animation: refresh-spin .8s linear infinite; }
     .feed-heading { display: flex; align-items: center; gap: 10px; margin: 0 2px 13px; color: #d6dee4; font-size: 14px; font-weight: 800; }
@@ -1636,6 +1638,7 @@
     </li>
   </template>
 
+  <script src="assets/feed-health.js"></script>
   <script>
     // Reveal-on-scroll is opt-in through the .js class, so content stays visible without JavaScript.
     document.documentElement.classList.add('js');
@@ -1899,7 +1902,14 @@
         latestTitle: 'تازه‌ترین‌ها', latestCaption: 'آخرین ویدیوهای یوتیوب و ریلزهای اینستاگرام',
         feedUpdatedLabel: 'آخرین به‌روزرسانی فید',
         feedRefresh: 'تازه‌سازی فید', feedRefreshLabel: 'تازه‌سازی فهرست فیدها از فایل داده',
-        feedRefreshDone: 'فید به‌روز شد', feedRefreshFail: 'دریافت فید ناموفق بود',
+        feedRefreshDone: 'دادهٔ ذخیره‌شده بارگذاری شد',
+        feedRefreshEmpty: 'در فید ذخیره‌شده موردی نیست',
+        feedRefreshWarning: 'داده قدیمی است یا منبعی خطا دارد',
+        feedRefreshFail: 'دریافت فید ناموفق بود',
+        feedStale: 'آخرین تغییر دادهٔ ذخیره‌شده بیش از ۲۴ ساعت پیش بوده است.',
+        feedUnknownDate: 'تاریخ به‌روزرسانی فید نامعتبر یا نامشخص است.',
+        feedSourceFailed: 'خطای منبع: {sources}', feedSourceUnknown: 'خطای نامشخص',
+        feedEmptyNotice: 'در دادهٔ ذخیره‌شده موردی برای نمایش نیست.',
         feedError: 'فایل فید لود نشد؛ کارت‌های جایگزین نشان داده می‌شوند.',
         youtubeHeading: 'آخرین ویدیوها', instagramHeading: 'آخرین ریلزها',
         ytFallbackTitle: 'ویدیوهای تازه را در یوتیوب ببین',
@@ -2021,7 +2031,14 @@
         latestTitle: 'Latest drops', latestCaption: 'The newest YouTube videos and Instagram reels',
         feedUpdatedLabel: 'Feed last updated',
         feedRefresh: 'Refresh feed', feedRefreshLabel: 'Refresh the feed lists from the data file',
-        feedRefreshDone: 'Feed updated', feedRefreshFail: 'Feed fetch failed',
+        feedRefreshDone: 'Latest saved feed data loaded',
+        feedRefreshEmpty: 'No items in the saved feed',
+        feedRefreshWarning: 'Saved data is old or a source failed',
+        feedRefreshFail: 'Saved feed could not be loaded',
+        feedStale: 'The saved feed content has not changed in over 24 hours.',
+        feedUnknownDate: 'The saved feed has no valid update timestamp.',
+        feedSourceFailed: 'Source error: {sources}', feedSourceUnknown: 'unknown error',
+        feedEmptyNotice: 'No items are available in the saved feed.',
         feedError: 'The feed file did not load; fallback cards are shown instead.',
         youtubeHeading: 'Latest videos', instagramHeading: 'Latest reels',
         ytFallbackTitle: 'Watch the newest videos on YouTube',
@@ -2599,15 +2616,26 @@
       applyFeedFilter();
       if (feedUpdated) {
         const stamp = feed && feed.updated ? formatDate(feed.updated) : '';
-        if (stamp) {
-          feedUpdated.hidden = false;
-          feedUpdated.textContent = `${t.feedUpdatedLabel}: ${stamp}`;
-        } else if (feedErrorShown) {
-          feedUpdated.hidden = false;
-          feedUpdated.textContent = t.feedError;
-        } else {
-          feedUpdated.hidden = true;
+        const health = feed ? window.MatrixFeedHealth.inspectFeed(feed) : null;
+        const notices = [];
+        if (feedErrorShown) {
+          notices.push(t.feedError);
+        } else if (health) {
+          if (!health.hasValidTimestamp) notices.push(t.feedUnknownDate);
+          else if (health.isStale) notices.push(t.feedStale);
+          if (health.sourceIssues.length) {
+            const sources = health.sourceIssues.map(source => {
+              const name = source.key === 'youtube' ? t.feedFilterYoutube : t.feedFilterInstagram;
+              return `${name}: ${source.detail || t.feedSourceUnknown}`;
+            }).join(currentLang === 'fa' ? '، ' : ', ');
+            notices.push(t.feedSourceFailed.replace('{sources}', sources));
+          }
+          if (!health.hasItems) notices.push(t.feedEmptyNotice);
         }
+        const parts = stamp ? [`${t.feedUpdatedLabel}: ${stamp}`, ...notices] : notices;
+        feedUpdated.hidden = parts.length === 0;
+        feedUpdated.classList.toggle('is-warning', Boolean(feedErrorShown || (health && health.outcome === 'warning')));
+        feedUpdated.textContent = parts.join(' — ');
       }
     }
 
@@ -2622,6 +2650,7 @@
       const baseText = label ? label.textContent : '';
       if (manual && button) {
         button.disabled = true;
+        button.classList.remove('is-warning');
         button.classList.add('is-loading');
         button.setAttribute('aria-busy', 'true');
         document.querySelectorAll('.feed-list').forEach(list => list.setAttribute('aria-busy', 'true'));
@@ -2629,13 +2658,19 @@
       fetch('data/feeds.json', { cache: manual ? 'no-store' : 'no-cache' })
         .then(response => (response.ok ? response.json() : Promise.reject(new Error(String(response.status)))))
         .then(feed => {
-          feedCache = feed && typeof feed === 'object' ? feed : null;
+          if (!feed || typeof feed !== 'object' || Array.isArray(feed)) throw new Error('Invalid feed data');
+          const health = window.MatrixFeedHealth.inspectFeed(feed);
+          feedCache = feed;
           feedLoaded = true;
           feedErrorShown = false;
           renderFeed(feedCache);
           if (manual && label) {
-            label.textContent = translations[currentLang].feedRefreshDone;
-            setTimeout(() => { label.textContent = baseText; }, 2000);
+            label.textContent = translations[currentLang][health.refreshMessageKey];
+            if (button) button.classList.toggle('is-warning', health.outcome === 'warning');
+            setTimeout(() => {
+              label.textContent = baseText;
+              if (button) button.classList.remove('is-warning');
+            }, 2500);
           }
         })
         .catch(() => {
@@ -2645,7 +2680,11 @@
           renderFeed(null);
           if (manual && label) {
             label.textContent = translations[currentLang].feedRefreshFail;
-            setTimeout(() => { label.textContent = baseText; }, 2000);
+            if (button) button.classList.add('is-warning');
+            setTimeout(() => {
+              label.textContent = baseText;
+              if (button) button.classList.remove('is-warning');
+            }, 2500);
           }
         })
         .finally(() => {
