@@ -1,0 +1,17 @@
+name: clients-2026/fa accessibility
+on:
+  pull_request:
+    paths:
+      - "clients-2026/fa/index.html"
+      - "tests/test_clients_2026_fa_accessibility.py"
+      - ".github/workflows/clients-2026-fa-accessibility.yml"
+permissions:
+  contents: read
+jobs:
+  accessibility:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - name: Check image-only link names
+        run: python3 -B -m unittest discover -s tests -p 'test_clients_2026_fa_accessibility.py' -v
