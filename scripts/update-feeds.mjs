@@ -251,6 +251,11 @@ for (const [key, load] of [
 ]) {
   try {
     const items = await load();
+    // An empty-but-"ok" response (consent page, truncated feed, channel with
+    // no uploads yet) must not wipe previously stored items.
+    if (items.length === 0 && next[key].length > 0) {
+      throw new Error('returned 0 items; keeping previous items');
+    }
     next[key] = items;
     next.status[key] = `ok (${items.length})`;
     console.log(`${key}: ${items.length} item(s)`);
