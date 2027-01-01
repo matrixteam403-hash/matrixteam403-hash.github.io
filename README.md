@@ -1,5 +1,7 @@
 # Matrix Team — Official Hub / صفحه‌ی رسمی Matrix Team
 
+[![Live site](https://img.shields.io/badge/Live-site-0f766e?style=flat-square&logo=githubpages&logoColor=white)](https://matrixteam.cv/) [![Telegram](https://img.shields.io/badge/Telegram-matrixteam403-26A5E4?style=flat-square&logo=telegram&logoColor=white)](https://t.me/matrixteam403)
+
 A single-page, bilingual (Persian/English) hub for Matrix Team: who we are, our social channels, our online projects, our public GitHub repositories and our newest videos and reels. / صفحه‌ی تک‌صفحه‌ای و دوزبانه‌ی (فارسی/انگلیسی) Matrix Team: معرفی تیم، شبکه‌های اجتماعی، پروژه‌های آنلاین، مخزن‌های عمومی گیت‌هاب و تازه‌ترین ویدیوها و ریلزها.
 
 **Live site / سایت زنده:** https://matrixteam.cv/
