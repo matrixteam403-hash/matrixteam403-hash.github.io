@@ -40,75 +40,38 @@
   4. در مک بار اول باید «System Extension» را در تنظیمات تأیید کنی.
   5. اگر سایت بسته بود: ایمیل به downloads@getlantern.org یا ربات تلگرام @lantern_official_bot.
 
-### Cloudflare WARP (1.1.1.1)
-اپ رایگان کلادفلر که اتصال اینترنت دستگاه را رمزنگاری می‌کند و از شبکه کلادفلر رد می‌کند.
-- رایگان؟ رایگان + نسخه پولی · حساب: نمی‌خواهد · کارت: نمی‌خواهد
-- پلتفرم‌ها: اندروید، آیفون، ویندوز، مک، لینوکس
-- سایت رسمی: https://one.one.one.one/
-- دانلود اندروید: https://play.google.com/store/apps/details?id=com.cloudflare.onedotonedotonedotone
-- دانلود آیفون: https://apps.apple.com/us/app/1-1-1-1-faster-internet/id1423538627
-- دانلود ویندوز: https://1111-releases.cloudflareclient.com/win/latest
-- دانلود مک: https://1111-releases.cloudflareclient.com/mac/latest
-- دانلود لینوکس: https://pkg.cloudflareclient.com/
-- حداقل سیستم: اندروید ۵٫۰، iOS ۱۵ (طبق مستندات)، ویندوز ۱۰ LTSC/۱۱ با ‎.NET 4.7.2، macOS ۱۵٫۱ به بالا
-- محدودیت: هدف اصلی‌اش حریم خصوصی است نه دور زدن فیلتر، و طبق خود کلادفلر IP هم‌موقعیتِ تقریبی شما می‌دهد؛ پس سایت‌هایی که ایران را تحریم کرده‌اند ممکن است باز هم باز نشوند و تماس‌های تصویری (WebRTC) از WARP رد نمی‌شوند.
-- آموزش نصب:
-  1. اپ «1.1.1.1: Faster Internet» را از Google Play یا App Store (یا نصبی ویندوز/مک از سایت) نصب کن.
-  2. اپ را باز کن و شرایط استفاده را قبول کن.
-  3. کلید WARP را بزن تا «Connected» شود.
-  4. وقتی خواست، پروفایل VPN را نصب/تأیید کن.
-  5. اگر وصل نشد، احتمالاً در شبکه‌ات مسدود است؛ روش دیگری امتحان کن.
-
-### HotaruNet
-فیلترشکن متن‌باز و بدون نیاز به کانفیگ؛ فقط دکمه اتصال را می‌زنید و خودش بهترین سرور را پیدا می‌کند.
-- رایگان؟ رایگان · حساب: نمی‌خواهد · کارت: نمی‌خواهد
-- پلتفرم‌ها: اندروید، ویندوز، لینوکس
-- سایت رسمی: https://oneforallhub.github.io/HotaruNet/
-- دانلود اندروید: https://github.com/OneForAllHub/HotaruNet/releases/latest
-- دانلود ویندوز: https://github.com/OneForAllHub/HotaruNet/releases/latest
-- دانلود لینوکس: https://github.com/OneForAllHub/HotaruNet/releases/latest
-- حداقل سیستم: اندروید ۷٫۰ تا ۱۵، ویندوز ۱۰/۱۱ ‏۶۴ بیتی
-- محدودیت: پروژه‌ای تازه و کوچک (ساخت نوامبر ۲۰۲۶) است، سرورهایش از یک فید رایگان مشترک می‌آیند و فایل ویندوزش امضای تجاری ندارد، پس ممکن است ویندوز هشدار SmartScreen بدهد.
-- آموزش نصب:
-  1. از صفحه Releases گیت‌هاب: اندروید ← فایل HotaruNet_…_universal.apk (یا arm64-v8a)؛ ویندوز ← فایل ZIP.
-  2. ویندوز: کل ZIP را اول Extract کن، بعد HotaruNet.exe را اجرا کن (اگر SmartScreen هشدار داد: More info ← Run anyway).
-  3. زبان را فارسی یا انگلیسی انتخاب کن.
-  4. دکمه CONNECT را بزن؛ خودش بهترین سرور را پیدا می‌کند و کانفیگ لازم ندارد.
-
-### Bridge
-فیلترشکن رایگان و متن‌باز ساخته‌شده برای فیلترینگ ایران؛ WARP رایگان را بدون کانفیگ وصل می‌کند و کلاینت V2Ray هم هست.
-- رایگان؟ رایگان · حساب: اختیاری · کارت: نمی‌خواهد
-- پلتفرم‌ها: اندروید، ویندوز، لینوکس
-- سایت رسمی: https://github.com/m4hdisa/Bridge-app
-- دانلود اندروید: https://github.com/m4hdisa/Bridge-Android/releases/latest
-- دانلود ویندوز: https://github.com/m4hdisa/Bridge-app/releases/latest
-- دانلود لینوکس: https://github.com/m4hdisa/Bridge-app/releases/latest
-- حداقل سیستم: اندروید ۷ به بالا، ویندوز ۱۰/۱۱ x64
-- محدودیت: پروژه‌ی شخصی یک توسعه‌دهنده و تازه است؛ خروجی WARP از ایران معمولاً IP ایران می‌دهد و «کانفیگ‌های عمومی رایگان»ش به گفته خود سازنده از سرورهای ناشناس است و برای کارهای حساس مناسب نیست.
-- آموزش نصب:
-  1. از صفحه Releases: ویندوز ← Bridge.Setup.x.y.z.exe؛ اندروید ← APK با arm64-v8a.
-  2. نصب کن و باز کن.
-  3. در صفحه Servers کارت «Free WARP» را پیدا کن و Use را بزن.
-  4. در Dashboard دکمه Connect را بزن؛ اتصال اول ممکن است تا یک دقیقه طول بکشد.
-  5. برای کانفیگ خودت: Add servers ← Links from clipboard (لینک را قبلاً کپی کن).
-
-### Windscribe
-وی‌پی‌ان شناخته‌شده با پلن رایگان دائمی؛ ۱۰ کشور و حالت ضدسانسور (Stealth/WStunnel).
+### Proton VPN (Free)
+وی‌پی‌ان سوئیسی با پلن رایگان همیشگی، بدون تبلیغ و بدون کارت بانکی.
 - رایگان؟ رایگان + نسخه پولی · حساب: می‌خواهد · کارت: نمی‌خواهد
 - پلتفرم‌ها: اندروید، آیفون، ویندوز، مک، لینوکس
-- سایت رسمی: https://windscribe.com/
-- دانلود اندروید: https://play.google.com/store/apps/details?id=com.windscribe.vpn
-- دانلود آیفون: https://apps.apple.com/us/app/id1129435228
-- دانلود ویندوز: https://windscribe.com/download
-- دانلود مک: https://windscribe.com/download
-- دانلود لینوکس: https://windscribe.com/download
-- حداقل سیستم: ویندوز ۱۰ به بالا، iOS ۱۵ به بالا
-- محدودیت: پلن رایگان سقف ماهانه دارد: ۱۰ گیگ با ثبت ایمیل و ۲ گیگ بدون ایمیل، فقط در ۱۰ کشور؛ و برای استفاده باید حساب (نام کاربری و رمز) بسازید.
+- سایت رسمی: https://protonvpn.com/free-vpn
+- دانلود اندروید: https://play.google.com/store/apps/details?id=ch.protonvpn.android
+- دانلود آیفون: https://apps.apple.com/app/id1437005085
+- دانلود ویندوز: https://protonvpn.com/free-vpn/windows
+- دانلود مک: https://protonvpn.com/free-vpn/macos
+- دانلود لینوکس: https://protonvpn.com/free-vpn/linux
+- محدودیت: فقط یک دستگاه هم‌زمان و سرورهای ۱۰ کشور، و برای ساخت حساب یک ایمیل (غیر از Proton Mail) لازم است.
 - آموزش نصب:
-  1. از windscribe.com/download (یا Google Play / App Store) نصب کن؛ در ویندوز اگر اجازه نصب درایور شبکه خواست، تأیید کن.
-  2. اپ را باز کن و یک حساب رایگان بساز (نام کاربری و رمز؛ ایمیل اختیاری ولی سهمیه را ۱۰ گیگ می‌کند).
-  3. دکمه بزرگ اتصال را بزن تا بهترین مکان رایگان انتخاب شود.
-  4. اگر وصل نشد، در تنظیمات Protocol را روی Stealth یا WStunnel بگذار.
+  1. به protonvpn.com/free-vpn بروید و «Get Proton VPN Free» را بزنید.
+  2. یک ایمیل (غیر Proton Mail) وارد کنید و رمز بسازید.
+  3. برنامه را برای دستگاهتان از صفحه دانلود نصب کنید.
+  4. با همان حساب وارد شوید و «Quick Connect» را بزنید؛ اگر وصل نشد پروتکل Stealth را در تنظیمات انتخاب کنید.
+
+### Tor Browser
+مرورگر رایگان تور که ترافیک را از سه سرور عبور می‌دهد و با پل‌ها (Bridge) از فیلتر رد می‌شود.
+- رایگان؟ رایگان · حساب: نمی‌خواهد · کارت: نمی‌خواهد
+- پلتفرم‌ها: اندروید، ویندوز، مک، لینوکس
+- سایت رسمی: https://www.torproject.org/download/
+- دانلود اندروید: https://download.torproject.org/tor-browser-for-android/
+- دانلود ویندوز: https://download.torproject.org/tor-browser-for-desktop/
+- دانلود مک: https://download.torproject.org/tor-browser-for-desktop/
+- دانلود لینوکس: https://download.torproject.org/tor-browser-for-desktop/
+- محدودیت: فقط ترافیک خود مرورگر را رد می‌کند (نه بقیه برنامه‌ها)، کُند است و در ایران معمولاً بدون پل وصل نمی‌شود؛ نسخه iOS ندارد.
+- آموزش نصب:
+  1. تور را از سایت رسمی یا ربات تلگرام ‎@gettor_bot‎ بگیرید (یا ایمیل به gettor@torproject.org با موضوع android / windows / macos / linux).
+  2. برنامه را باز کنید و «Connect» را بزنید؛ ممکن است روی بعضی اینترنت‌ها مستقیم وصل شود.
+  3. اگر وصل نشد، در Connection Assist کشور «Iran» را انتخاب کنید تا خودش پل یا Snowflake را امتحان کند.
+  4. اگر باز هم نشد، از ‎@GetBridgesBot‎ پل webtunnel یا obfs4 بگیرید و در Settings > Connection > «Enter bridge addresses you already know» وارد کنید.
 
 ### Orbot
 اپ رسمی Tor برای موبایل که ترافیک برنامه‌ها را از شبکه تور رد می‌کند و پل‌های Tor (مثل Snowflake) دارد.
@@ -125,57 +88,6 @@
   3. دکمه بزرگ را بزن و اجازه VPN بده.
   4. صبر کن تا «100%» و دکمه سبز شود؛ با سایت check.torproject.org وصل بودن را چک کن.
   5. اگر پل‌ها بسته بودند، پل تازه از ربات تلگرام @GetBridgesBot بگیر.
-
-### Snowflake (Tor)
-روش اتصال Tor که ترافیک را شبیه تماس تصویری نشان می‌دهد؛ داخل Tor Browser و Orbot هست و اپ جدا ندارد.
-- رایگان؟ رایگان · حساب: نمی‌خواهد · کارت: نمی‌خواهد
-- پلتفرم‌ها: اندروید، آیفون، ویندوز، مک، لینوکس
-- سایت رسمی: https://snowflake.torproject.org/
-- دانلود اندروید: https://download.torproject.org/tor-browser-for-android/
-- دانلود آیفون: https://apps.apple.com/us/app/orbot/id1609461599
-- دانلود ویندوز: https://download.torproject.org/tor-browser-for-desktop/
-- دانلود مک: https://download.torproject.org/tor-browser-for-desktop/
-- دانلود لینوکس: https://download.torproject.org/tor-browser-for-desktop/
-- محدودیت: برنامه مستقلی نیست؛ باید Tor Browser یا Orbot را نصب کنید و در تنظیماتش Snowflake را انتخاب کنید، و افزونه مرورگر Snowflake برای کمک به دیگران است نه دور زدن فیلتر خودتان.
-- آموزش نصب:
-  1. Tor Browser را از سایت رسمی (یا اگر بسته بود از ربات تلگرام @gettor_bot) بگیر و نصب کن.
-  2. دسکتاپ: منوی ≡ ← Settings ← Connection ← «Select a Built-In Bridge» ← Snowflake.
-  3. اندروید: «Configure connection» ← Config Bridge ← «Use a Bridge» را روشن کن ← Snowflake.
-  4. Connect را بزن و صبر کن. در آیفون باید از Orbot استفاده کنی و آنجا Snowflake را انتخاب کنی.
-
-### Outline
-با Outline Manager سرور شخصی خودت را راه می‌اندازی و با اپ Outline Client با «کلید دسترسی» به آن وصل می‌شوی.
-- رایگان؟ رایگان · حساب: اختیاری · کارت: نمی‌خواهد
-- پلتفرم‌ها: اندروید، آیفون، ویندوز، مک، لینوکس
-- نیاز به سرور/کانفیگ از منبع مورد اعتماد
-- سایت رسمی: https://getoutline.org/
-- دانلود اندروید: https://play.google.com/store/apps/details?id=org.outline.android.client
-- دانلود آیفون: https://apps.apple.com/us/app/outline-app/id1356178125
-- دانلود ویندوز: https://s3.amazonaws.com/outline-releases/client/windows/stable/Outline-Client.exe
-- دانلود مک: https://apps.apple.com/us/app/outline-app/id1356178125
-- دانلود لینوکس: https://s3.amazonaws.com/outline-releases/client/linux/stable/Outline-Client.AppImage
-- حداقل سیستم: اندروید ۱۰، iOS ۱۶٫۶، macOS ۱۳٫۵، ویندوز ۱۰، اوبونتو ۲۰٫۰۴
-- محدودیت: خودش سرور یا VPN آماده نمی‌دهد؛ یا باید سرور خودت را بسازی (هزینه دارد) یا کلید دسترسی را از کسی که به او اعتماد داری بگیری.
-- آموزش نصب:
-  1. اپ Outline Client را از Google Play یا App Store (یا نصبی ویندوز/لینوکس) نصب کن.
-  2. «کلید دسترسی» (ss://… یا ssconf://…) را از کسی که سرور دارد و به او اعتماد داری بگیر و کپی کن.
-  3. اپ را باز کن؛ معمولاً کلید کپی‌شده را خودش تشخیص می‌دهد، وگرنه دکمه + را بزن و کلید را Paste کن.
-  4. روی سرور اضافه‌شده Connect را بزن و اجازه VPN بده.
-
-### v2rayNG
-کلاینت اندرویدی متن‌باز برای وصل شدن به کانفیگ‌های V2Ray/Xray مثل VLESS، VMess، Trojan و Shadowsocks.
-- رایگان؟ رایگان · حساب: نمی‌خواهد · کارت: نمی‌خواهد
-- پلتفرم‌ها: اندروید
-- نیاز به سرور/کانفیگ از منبع مورد اعتماد
-- سایت رسمی: https://github.com/2dust/v2rayNG
-- دانلود اندروید: https://github.com/2dust/v2rayNG/releases
-- حداقل سیستم: اندروید ۷٫۰ به بالا (API 24+)
-- محدودیت: فقط برای اندروید است و سرور ندارد؛ باید کانفیگ یا لینک ساب را از کسی که به او اعتماد داری بگیری.
-- آموزش نصب:
-  1. از صفحه Releases گیت‌هاب فایل APK مناسب گوشی را بگیر (اکثر گوشی‌ها: arm64-v8a؛ اگر مطمئن نیستی: universal) و نصب کن.
-  2. لینک کانفیگ (vless:// و…) یا لینک ساب را کپی کن.
-  3. در اپ دکمه + بالا ← «Import config from Clipboard» (یا «Scan QRcode» برای QR). برای ساب: منو ← Subscription group setting ← + ← آدرس را بگذار، بعد «Update subscription».
-  4. سرور را انتخاب کن و دکمه V پایین صفحه را بزن؛ اجازه VPN بده.
 
 ### Hiddify
 اپ رایگان و متن‌باز چندسکویی که تقریباً هر کانفیگ و لینک ساب (VLESS، Reality، Hysteria2، WireGuard و…) را باز می‌کند و پروفایل رایگان WARP و Psiphon هم دارد.
@@ -196,6 +108,21 @@
   4. بدون لینک؟ + ← کلید «Free» را روشن کن و پروفایل رایگان (مثل WARP & Psiphon) را بردار.
   5. دکمه بزرگ «Tap to connect» را بزن و اجازه VPN بده.
 
+### v2rayNG
+کلاینت اندرویدی متن‌باز برای وصل شدن به کانفیگ‌های V2Ray/Xray مثل VLESS، VMess، Trojan و Shadowsocks.
+- رایگان؟ رایگان · حساب: نمی‌خواهد · کارت: نمی‌خواهد
+- پلتفرم‌ها: اندروید
+- نیاز به سرور/کانفیگ از منبع مورد اعتماد
+- سایت رسمی: https://github.com/2dust/v2rayNG
+- دانلود اندروید: https://github.com/2dust/v2rayNG/releases
+- حداقل سیستم: اندروید ۷٫۰ به بالا (API 24+)
+- محدودیت: فقط برای اندروید است و سرور ندارد؛ باید کانفیگ یا لینک ساب را از کسی که به او اعتماد داری بگیری.
+- آموزش نصب:
+  1. از صفحه Releases گیت‌هاب فایل APK مناسب گوشی را بگیر (اکثر گوشی‌ها: arm64-v8a؛ اگر مطمئن نیستی: universal) و نصب کن.
+  2. لینک کانفیگ (vless:// و…) یا لینک ساب را کپی کن.
+  3. در اپ دکمه + بالا ← «Import config from Clipboard» (یا «Scan QRcode» برای QR). برای ساب: منو ← Subscription group setting ← + ← آدرس را بگذار، بعد «Update subscription».
+  4. سرور را انتخاب کن و دکمه V پایین صفحه را بزن؛ اجازه VPN بده.
+
 ### Streisand
 کلاینت پروکسی رایگان برای آیفون و آیپد که کانفیگ‌های VLESS(Reality)، VMess، Trojan، Shadowsocks، Hysteria2 و WireGuard را پشتیبانی می‌کند.
 - رایگان؟ رایگان · حساب: نمی‌خواهد · کارت: نمی‌خواهد
@@ -212,142 +139,6 @@
   3. در اپ دکمه + را بزن و گزینه وارد کردن از Clipboard (یا اسکن QR) را انتخاب کن.
   4. سرور را انتخاب کن و کلید اتصال را روشن کن؛ اجازه افزودن VPN را بده.
 
-### AmneziaVPN
-اپ متن‌باز و رایگان که هم سرویس رایگان Amnezia Free برای سایت‌های مسدود دارد و هم با آن می‌شود روی سرور خودت VPN ساخت.
-- رایگان؟ رایگان + نسخه پولی · حساب: نمی‌خواهد · کارت: نمی‌خواهد
-- پلتفرم‌ها: اندروید، آیفون، ویندوز، مک، لینوکس
-- سایت رسمی: https://amnezia.org/
-- دانلود اندروید: https://play.google.com/store/apps/details?id=org.amnezia.vpn
-- دانلود آیفون: https://apps.apple.com/us/app/amneziavpn/id1600529900
-- دانلود ویندوز: https://github.com/amnezia-vpn/amnezia-client/releases
-- دانلود مک: https://github.com/amnezia-vpn/amnezia-client/releases
-- دانلود لینوکس: https://github.com/amnezia-vpn/amnezia-client/releases
-- حداقل سیستم: iOS ۱۶ به بالا (App Store)
-- محدودیت: نسخه‌ی رایگان (Amnezia Free) فقط سایت‌ها و اپ‌های مشخصی را باز می‌کند (یوتیوب را نه)، سرعتش تا ۸ مگابیت محدود است و انتخاب کشور ندارد.
-- آموزش نصب:
-  1. AmneziaVPN را از Google Play / App Store یا از صفحه Releases گیت‌هاب نصب کن.
-  2. برای رایگان: دکمه «VPN by Amnezia» را بزن و «Amnezia Free» را انتخاب کن (فقط سایت‌های مسدود از VPN رد می‌شوند).
-  3. اگر کلید/فایل اتصال از کسی گرفتی: «I have connection details» را بزن و کلید را Paste کن یا فایل را باز کن.
-  4. دکمه اتصال را بزن و اجازه VPN بده.
-
-### Tor Browser
-مرورگر رایگان تور که ترافیک را از سه سرور عبور می‌دهد و با پل‌ها (Bridge) از فیلتر رد می‌شود.
-- رایگان؟ رایگان · حساب: نمی‌خواهد · کارت: نمی‌خواهد
-- پلتفرم‌ها: اندروید، ویندوز، مک، لینوکس
-- سایت رسمی: https://www.torproject.org/download/
-- دانلود اندروید: https://download.torproject.org/tor-browser-for-android/
-- دانلود ویندوز: https://download.torproject.org/tor-browser-for-desktop/
-- دانلود مک: https://download.torproject.org/tor-browser-for-desktop/
-- دانلود لینوکس: https://download.torproject.org/tor-browser-for-desktop/
-- محدودیت: فقط ترافیک خود مرورگر را رد می‌کند (نه بقیه برنامه‌ها)، کُند است و در ایران معمولاً بدون پل وصل نمی‌شود؛ نسخه iOS ندارد.
-- آموزش نصب:
-  1. تور را از سایت رسمی یا ربات تلگرام ‎@gettor_bot‎ بگیرید (یا ایمیل به gettor@torproject.org با موضوع android / windows / macos / linux).
-  2. برنامه را باز کنید و «Connect» را بزنید؛ ممکن است روی بعضی اینترنت‌ها مستقیم وصل شود.
-  3. اگر وصل نشد، در Connection Assist کشور «Iran» را انتخاب کنید تا خودش پل یا Snowflake را امتحان کند.
-  4. اگر باز هم نشد، از ‎@GetBridgesBot‎ پل webtunnel یا obfs4 بگیرید و در Settings > Connection > «Enter bridge addresses you already know» وارد کنید.
-
-### Proton VPN (Free)
-وی‌پی‌ان سوئیسی با پلن رایگان همیشگی، بدون تبلیغ و بدون کارت بانکی.
-- رایگان؟ رایگان + نسخه پولی · حساب: می‌خواهد · کارت: نمی‌خواهد
-- پلتفرم‌ها: اندروید، آیفون، ویندوز، مک، لینوکس
-- سایت رسمی: https://protonvpn.com/free-vpn
-- دانلود اندروید: https://play.google.com/store/apps/details?id=ch.protonvpn.android
-- دانلود آیفون: https://apps.apple.com/app/id1437005085
-- دانلود ویندوز: https://protonvpn.com/free-vpn/windows
-- دانلود مک: https://protonvpn.com/free-vpn/macos
-- دانلود لینوکس: https://protonvpn.com/free-vpn/linux
-- محدودیت: فقط یک دستگاه هم‌زمان و سرورهای ۱۰ کشور، و برای ساخت حساب یک ایمیل (غیر از Proton Mail) لازم است.
-- آموزش نصب:
-  1. به protonvpn.com/free-vpn بروید و «Get Proton VPN Free» را بزنید.
-  2. یک ایمیل (غیر Proton Mail) وارد کنید و رمز بسازید.
-  3. برنامه را برای دستگاهتان از صفحه دانلود نصب کنید.
-  4. با همان حساب وارد شوید و «Quick Connect» را بزنید؛ اگر وصل نشد پروتکل Stealth را در تنظیمات انتخاب کنید.
-
-### Oblivion
-کلاینت غیررسمی WARP کلادفلر برای اندروید با یک دکمه؛ سرور خودش را دارد.
-- رایگان؟ رایگان · حساب: نمی‌خواهد · کارت: نمی‌خواهد
-- پلتفرم‌ها: اندروید
-- سایت رسمی: https://github.com/bepass-org/oblivion
-- دانلود اندروید: https://github.com/bepass-org/oblivion/releases/latest
-- حداقل سیستم: Android 7.0 (minSdk 24 در سورس)
-- محدودیت: کلاینت «غیررسمی» WARP است و فقط فایل APK اندروید منتشر شده؛ کارکردش به باز بودن WARP روی اینترنت شما بستگی دارد.
-- آموزش نصب:
-  1. فایل oblivion-v8-signed.apk را از صفحه Releases گیت‌هاب دانلود کنید.
-  2. APK را نصب کنید (اجازه نصب از منابع ناشناس را بدهید).
-  3. برنامه را باز کنید و دکمه اتصال (سوئیچ) را بزنید.
-  4. اگر وصل نشد، در تنظیمات حالت Gool یا عبور دست‌دهی از Psiphon را امتحان کنید.
-
-### Karing
-برنامه پروکسی رایگان برای همه سیستم‌عامل‌ها که لینک اشتراک Clash / V2ray / sing-box را می‌خواند.
-- رایگان؟ رایگان · حساب: نمی‌خواهد · کارت: نمی‌خواهد
-- پلتفرم‌ها: اندروید، آیفون، ویندوز، مک، لینوکس
-- نیاز به سرور/کانفیگ از منبع مورد اعتماد
-- سایت رسمی: https://karing.app
-- دانلود اندروید: https://github.com/KaringX/karing/releases/latest
-- دانلود آیفون: https://apps.apple.com/us/app/karing/id6472431552
-- دانلود ویندوز: https://github.com/KaringX/karing/releases/latest
-- دانلود مک: https://github.com/KaringX/karing/releases/latest
-- دانلود لینوکس: https://github.com/KaringX/karing/releases/latest
-- حداقل سیستم: Android 8، iOS 15، macOS 12، Windows 10 (64-bit)، Linux 64-bit
-- محدودیت: بدون کانفیگ یا لینک اشتراک هیچ کاری نمی‌کند و بعضی کاربران تنظیماتش را پیچیده می‌دانند.
-- آموزش نصب:
-  1. برنامه را از App Store یا صفحه Releases گیت‌هاب نصب کنید.
-  2. دکمه تنظیمات بالا-چپ > «Add Configuration» را بزنید.
-  3. «Add Configuration Link» را انتخاب و لینک اشتراک یا کانفیگ را بچسبانید، بعد دکمه افزودن بالا-راست را بزنید.
-  4. به صفحه اصلی برگردید و دکمه اتصال را بزنید؛ برای سرور سریع‌تر «Delay Detection» یا «Auto Select» را استفاده کنید.
-
-### Clash Verge Rev
-کلاینت دسکتاپ رایگان و متن‌باز با هسته Mihomo برای ویندوز، مک و لینوکس؛ با لینک اشتراک کار می‌کند.
-- رایگان؟ رایگان · حساب: نمی‌خواهد · کارت: نمی‌خواهد
-- پلتفرم‌ها: ویندوز، مک، لینوکس
-- نیاز به سرور/کانفیگ از منبع مورد اعتماد
-- سایت رسمی: https://www.clashverge.dev
-- دانلود ویندوز: https://github.com/clash-verge-rev/clash-verge-rev/releases/latest
-- دانلود مک: https://github.com/clash-verge-rev/clash-verge-rev/releases/latest
-- دانلود لینوکس: https://github.com/clash-verge-rev/clash-verge-rev/releases/latest
-- حداقل سیستم: macOS 11+؛ Windows x64/x86؛ Linux x64/arm64
-- محدودیت: فقط دسکتاپ است و بدون لینک اشتراک Clash کار نمی‌کند؛ مستندات رسمی بیشتر چینی است.
-- آموزش نصب:
-  1. نسخه مناسب سیستم را از صفحه Releases گیت‌هاب نصب کنید (مثلاً Clash.Verge_x64-setup.exe برای ویندوز).
-  2. در بخش Profiles لینک اشتراک را وارد و Import کنید.
-  3. در بخش Proxies یک نود و حالت (Rule/Global) انتخاب کنید.
-  4. System Proxy را روشن کنید؛ برای برنامه‌هایی که پروکسی سیستم را نمی‌پذیرند، Tun Mode را فعال کنید.
-
-### sing-box (SFA / SFI / SFM)
-کلاینت‌های رسمی sing-box برای اندروید، آیفون، مک، ویندوز و لینوکس؛ کانفیگ sing-box را اجرا می‌کنند.
-- رایگان؟ رایگان · حساب: نمی‌خواهد · کارت: نمی‌خواهد
-- پلتفرم‌ها: اندروید، آیفون، ویندوز، مک، لینوکس
-- نیاز به سرور/کانفیگ از منبع مورد اعتماد
-- سایت رسمی: https://sing-box.sagernet.org/en/docs/clients/
-- دانلود اندروید: https://play.google.com/store/apps/details?id=io.nekohasekai.sfa
-- دانلود آیفون: https://apps.apple.com/app/sing-box-mt/id6785326793
-- دانلود ویندوز: https://github.com/SagerNet/sing-box/releases/latest
-- دانلود مک: https://github.com/SagerNet/sing-box/releases/latest
-- دانلود لینوکس: https://github.com/SagerNet/sing-box/releases/latest
-- حداقل سیستم: Android 5.0+، iOS 15.0+، macOS 13.0+، Windows 10 نسخه 2004+
-- محدودیت: فقط فایل کانفیگ sing-box (JSON یا پروفایل راه‌دور) را اجرا می‌کند و برای مبتدی‌ها ساده نیست.
-- آموزش نصب:
-  1. کلاینت را نصب کنید: SFA از گوگل‌پلی/گیت‌هاب، SFI از App Store، SFM یا نسخه ویندوز/لینوکس از GitHub Releases.
-  2. در بخش Profiles یک پروفایل جدید بسازید.
-  3. نوع Remote را انتخاب و لینک کانفیگ sing-box را بچسبانید (یا فایل کانفیگ را Import کنید).
-  4. در Dashboard پروفایل را انتخاب و دکمه Start را بزنید.
-
-### V2Box
-کلاینت V2ray رایگان برای آیفون و مک که کانفیگ VLESS / VMess / Trojan / Hysteria2 را اجرا می‌کند.
-- رایگان؟ رایگان · حساب: نمی‌خواهد · کارت: نمی‌خواهد
-- پلتفرم‌ها: آیفون، مک
-- نیاز به سرور/کانفیگ از منبع مورد اعتماد
-- سایت رسمی: https://apps.apple.com/us/app/v2box-v2ray-client/id6446814690
-- دانلود آیفون: https://apps.apple.com/us/app/v2box-v2ray-client/id6446814690
-- دانلود مک: https://apps.apple.com/us/app/v2box-v2ray-client/id6446814690
-- حداقل سیستم: iOS 15.0، macOS 12.0
-- محدودیت: تبلیغ (گاهی ویدیویی) دارد و بدون کانفیگ یا لینک اشتراک قابل استفاده نیست.
-- آموزش نصب:
-  1. V2Box را از App Store نصب کنید.
-  2. لینک کانفیگ یا اشتراک را کپی کنید.
-  3. در بخش Configs با دکمه + لینک را از کلیپ‌بورد اضافه یا QR را اسکن کنید.
-  4. یک سرور را انتخاب کنید و اتصال را روشن کنید (اجازه افزودن VPN را بدهید).
-
 ### MahsaNG
 نسخه‌ای از v2rayNG برای اندروید که کانفیگ‌های رایگانِ اهدایی را خودش در اختیار کاربر می‌گذارد.
 - رایگان؟ رایگان · حساب: نمی‌خواهد · کارت: نمی‌خواهد
@@ -361,23 +152,6 @@
   2. برنامه را باز کنید و اجازه VPN را بدهید.
   3. فهرست کانفیگ‌های رایگان را به‌روز کنید (Update) و تست بگیرید.
   4. یک کانفیگ سالم انتخاب کنید و دکمه اتصال را بزنید.
-
-### Throne (جانشین NekoRay)
-کلاینت دسکتاپ رایگان با هسته sing-box برای ویندوز، مک و لینوکس؛ جانشین فعال NekoRay.
-- رایگان؟ رایگان · حساب: نمی‌خواهد · کارت: نمی‌خواهد
-- پلتفرم‌ها: ویندوز، مک، لینوکس
-- نیاز به سرور/کانفیگ از منبع مورد اعتماد
-- سایت رسمی: https://throneproj.github.io
-- دانلود ویندوز: https://github.com/throneproj/Throne/releases/latest
-- دانلود مک: https://github.com/throneproj/Throne/releases/latest
-- دانلود لینوکس: https://github.com/throneproj/Throne/releases/latest
-- حداقل سیستم: Windows 7 SP1+؛ macOS 11+؛ Linux با glibc 2.28+
-- محدودیت: بدون کانفیگ کار نمی‌کند و در مک امضای اپل ندارد، پس باید قرنطینه را دستی برداشت.
-- آموزش نصب:
-  1. از صفحه Releases، در ویندوز فایل Throne-…-windows-universal-installer.exe را نصب کنید (مک: ZIP را باز و Throne.app را به Applications ببرید).
-  2. در مک یک‌بار دستور xattr -d com.apple.quarantine /Applications/Throne.app را اجرا کنید.
-  3. لینک اشتراک یا کانفیگ را در Throne اضافه کنید.
-  4. پروفایل را انتخاب کنید و System Proxy یا Tun Mode را روشن کنید.
 
 ## چت بلوتوثی و آفلاین
 
@@ -617,7 +391,7 @@
 - لینک رسمی دیگر (tutorial): https://f-droid.org/en/tutorials/swap/
 - لینک رسمی دیگر (verify_apk): https://f-droid.org/docs/Verifying_Downloaded_APK
 
-## نقشه و دانش آفلاین
+## نقشه، دانش و سلامت آفلاین
 
 ### Kiwix (ویکی‌پدیای فارسی آفلاین)
 کل ویکی‌پدیای فارسی و منابع دیگر را یک بار دانلود کنید و بدون اینترنت بخوانید.
@@ -702,4 +476,478 @@
   3. مکان‌های مهم را در Favorites ذخیره کنید.
   4. هنگام قطعی: GPS را روشن کنید و ناوبری آفلاین را استفاده کنید.
 - لینک رسمی دیگر (android_huawei): https://appgallery.huawei.com/#/app/C101486545
+
+### Kolibri
+مدرسهٔ آفلاین: درس، ویدیو و تمرین را یک‌بار دانلود کنید و بدون اینترنت یاد بگیرید.
+- رایگان؟ رایگان · حساب: نمی‌خواهد · کارت: نمی‌خواهد
+- پلتفرم‌ها: اندروید، ویندوز، مک، لینوکس
+- سایت رسمی: https://learningequality.org/kolibri/
+- دانلود اندروید: https://play.google.com/store/apps/details?id=org.learningequality.Kolibri
+- دانلود ویندوز: https://learningequality.org/r/kolibri-windows-setup-latest
+- دانلود مک: https://learningequality.org/r/kolibri-mac-latest
+- دانلود لینوکس: https://learningequality.org/r/kolibri-deb-latest
+- بدون اینترنت: هم خود برنامه و هم «کانال‌های» آموزشی را باید قبل از قطعی وارد (Import) کنید؛ ویدیوها حجم زیادی دارند.
+- فارسی: رابط فارسی دارد. محتوای آموزشی فارسی در کتابخانهٔ عمومی کم است و بیشتر انگلیسی/چندزبانه است.
+- حداقل سیستم: اندروید 8.0، ویندوز Vista / 7 / 8.1 / 10 / 11
+- محدودیت: حجم محتوا زیاد است (مثلاً کانال‌های Khan Academy ده‌ها گیگابایت). محتوای فارسی محدود است. iOS ندارد. در Kolibri یک کاربر محلی ساخته می‌شود ولی حساب اینترنتی لازم نیست.
+- آموزش نصب:
+  1. قبل از قطعی: Kolibri را روی کامپیوتر یا گوشی نصب کنید و زبان را فارسی بگذارید.
+  2. در بخش Device > Channels کانال‌های مورد نیاز را Import کنید (فقط بخش‌هایی که لازم دارید تا حجم کم شود).
+  3. برای بچه‌ها کاربر یادگیرنده بسازید.
+  4. در قطعی: کامپیوتری که Kolibri دارد می‌تواند روی شبکهٔ محلی به گوشی‌های دیگر درس بدهد.
+- لینک رسمی دیگر (android_github_apk): https://github.com/learningequality/kolibri/releases/latest
+- لینک رسمی دیگر (raspberry_pi_image): https://learningequality.org/r/kolibri-pi-latest
+- لینک رسمی دیگر (python_pex): https://learningequality.org/r/kolibri-pex-latest
+
+### First Aid – IFRC (کمک‌های اولیه صلیب سرخ/هلال احمر)
+آموزش قدم‌به‌قدم کمک‌های اولیه از فدراسیون صلیب سرخ و هلال احمر؛ محتوا از قبل داخل برنامه است و بدون اینترنت کار می‌کند.
+- رایگان؟ رایگان · حساب: نمی‌خواهد · کارت: نمی‌خواهد
+- پلتفرم‌ها: اندروید، آیفون
+- سایت رسمی: https://www.globalfirstaidcentre.org/
+- دانلود اندروید: https://play.google.com/store/apps/details?id=com.cube.gdpc.fa
+- دانلود آیفون: https://apps.apple.com/us/app/first-aid-ifrc/id1312876691
+- بدون اینترنت: فقط برای نصب. یک بار قبل از قطعی باز کنید و کشور/زبان (فارسی) را انتخاب کنید تا مطمئن شوید محتوا بارگذاری شده است.
+- فارسی: زبان فارسی در فهرست زبان‌های رسمی برنامه در App Store هست.
+- حداقل سیستم: iOS 26.0
+- محدودیت: نسخهٔ فعلی iOS به iOS 26 یا جدیدتر نیاز دارد (آیفون‌های قدیمی شاید نصب نشوند). تماس اضطراری از داخل برنامه به شبکهٔ تلفن نیاز دارد. جایگزین آموزش حضوری نیست.
+- آموزش نصب:
+  1. قبل از قطعی: برنامه را از Play یا App Store نصب کنید.
+  2. یک بار باز کنید و کشور و زبان فارسی را انتخاب کنید.
+  3. بخش‌های مهم (خونریزی، سوختگی، احیای قلبی، خفگی) را یک بار بخوانید و آزمونک‌ها را بزنید.
+  4. حالت پرواز را روشن کنید و ببینید محتوا بدون اینترنت باز می‌شود.
+
+### Kiwix – محتوای فارسی بیشتر (غیر از ویکی‌پدیا)
+بسته‌های آفلاین فارسی برای برنامهٔ Kiwix: پزشکی، کتاب، شعر، لغت‌نامه، سفر و شبیه‌سازی علوم.
+- رایگان؟ رایگان · حساب: نمی‌خواهد · کارت: نمی‌خواهد
+- پلتفرم‌ها: اندروید، آیفون، ویندوز، مک، لینوکس
+- سایت رسمی: https://library.kiwix.org/
+- دانلود اندروید: https://play.google.com/store/apps/details?id=org.kiwix.kiwixmobile
+- دانلود آیفون: https://apps.apple.com/us/app/kiwix/id997079563
+- دانلود ویندوز: https://download.kiwix.org/release/kiwix-desktop/kiwix-desktop_windows_x64.zip
+- دانلود مک: https://download.kiwix.org/release/kiwix-macos/kiwix-macos.dmg
+- دانلود لینوکس: https://flathub.org/apps/org.kiwix.desktop
+- بدون اینترنت: فایل‌های ZIM را قبل از قطعی دانلود کنید (بیشترشان کمتر از ۴۰۰ مگابایت‌اند). پیشنهاد: پزشکی + ویکی‌واژه + ویکی‌نبشته ≈ ۳۴۰ مگ (نسخه‌های بی‌عکس).
+- فارسی: همهٔ محتوا فارسی است.
+- محدودیت: فایل‌ها عکس‌های واقعی یا همهٔ مقالات را ندارند (نسخهٔ nopic بی‌عکس است). محتوای ویکی‌پدیای پزشکی جایگزین پزشک نیست. فایل‌ها به‌روز نمی‌شوند مگر دوباره دانلود کنید.
+- آموزش نصب:
+  1. قبل از قطعی: برنامهٔ Kiwix را نصب کنید.
+  2. از فهرست زیر فایل‌های لازم را دانلود کنید (اول پزشکی).
+  3. در Kiwix گزینهٔ باز کردن فایل را بزنید و ZIM را انتخاب کنید.
+  4. فایل‌ها را روی فلش هم نگه دارید تا به دیگران بدهید.
+- لینک رسمی دیگر (ویکی‌پدیای پزشکی (با عکس) (357 مگ)): https://download.kiwix.org/zim/wikipedia/wikipedia_fa_medicine_maxi_2026-10.zim
+- لینک رسمی دیگر (ویکی‌پدیای پزشکی (بی‌عکس) (143 مگ)): https://download.kiwix.org/zim/wikipedia/wikipedia_fa_medicine_nopic_2026-10.zim
+- لینک رسمی دیگر (ویکی‌کتاب (با عکس) (61 مگ)): https://download.kiwix.org/zim/wikibooks/wikibooks_fa_all_maxi_2026-10.zim
+- لینک رسمی دیگر (ویکی‌کتاب (بی‌عکس) (20 مگ)): https://download.kiwix.org/zim/wikibooks/wikibooks_fa_all_nopic_2026-10.zim
+- لینک رسمی دیگر (ویکی‌نبشته – متن کتاب‌ها و اشعار کلاسیک (با عکس) (181 مگ)): https://download.kiwix.org/zim/wikisource/wikisource_fa_all_maxi_2026-10.zim
+- لینک رسمی دیگر (ویکی‌نبشته (بی‌عکس) (111 مگ)): https://download.kiwix.org/zim/wikisource/wikisource_fa_all_nopic_2026-10.zim
+- لینک رسمی دیگر (ویکی‌گفتاورد (با عکس) (72 مگ)): https://download.kiwix.org/zim/wikiquote/wikiquote_fa_all_maxi_2026-10.zim
+- لینک رسمی دیگر (ویکی‌گفتاورد (بی‌عکس) (28 مگ)): https://download.kiwix.org/zim/wikiquote/wikiquote_fa_all_nopic_2026-10.zim
+- لینک رسمی دیگر (ویکی‌واژه – فرهنگ لغت (بی‌عکس) (87 مگ)): https://download.kiwix.org/zim/wiktionary/wiktionary_fa_all_nopic_2026-10.zim
+- لینک رسمی دیگر (ویکی‌سفر (با عکس) (42 مگ)): https://download.kiwix.org/zim/wikivoyage/wikivoyage_fa_all_maxi_2026-12.zim
+- لینک رسمی دیگر (ویکی‌سفر (بی‌عکس) (15 مگ)): https://download.kiwix.org/zim/wikivoyage/wikivoyage_fa_all_nopic_2026-12.zim
+- لینک رسمی دیگر (شبیه‌سازی‌های علوم و ریاضی PhET به فارسی (109 مگ)): https://download.kiwix.org/zim/phet/phet_fa_all_2026-11.zim
+- لینک رسمی دیگر (کتاب‌های فارسی پروژه گوتنبرگ (12 مگ)): https://download.kiwix.org/zim/books/gutenberg_fa_all_2026-11a.zim
+- لینک رسمی دیگر (۵۰٬۰۰۰ مقالهٔ برتر ویکی‌پدیا (خلاصه) (225 مگ)): https://download.kiwix.org/zim/wikipedia/wikipedia_fa_top_mini_2026-07a.zim
+- لینک رسمی دیگر (۵۰٬۰۰۰ مقالهٔ برتر ویکی‌پدیا (بی‌عکس) (823 مگ)): https://download.kiwix.org/zim/wikipedia/wikipedia_fa_top_nopic_2026-07a.zim
+
+## ترجمه و هوش مصنوعی آفلاین
+
+### Google Translate (offline language packs)
+مترجم گوگل؛ اگر بسته زبان را از قبل دانلود کنید، بدون اینترنت هم متن را ترجمه می‌کند.
+- رایگان؟ رایگان · حساب: نمی‌خواهد · کارت: نمی‌خواهد
+- پلتفرم‌ها: اندروید، آیفون
+- سایت رسمی: https://translate.google.com/intl/en/about/languages/
+- دانلود اندروید: https://play.google.com/store/apps/details?id=com.google.android.apps.translate
+- دانلود آیفون: https://apps.apple.com/app/id414706506
+- بدون اینترنت: قبل از قطعی: خود اپ و بسته زبان انگلیسی و (اگر در فهرست دانلود بود) فارسی را دانلود کنید. گوگل می‌گوید فایل‌های زبان کوچک‌اند، ولی حجم دقیق را اعلام نکرده.
+- فارسی: ترجمه آنلاین فارسی قطعاً هست. اینکه بسته آفلاین فارسی هم هست در صفحه رسمی تأیید نشد؛ داخل اپ ببینید کنار «Persian» دکمه دانلود هست یا نه. گوگل می‌گوید اگر دکمه دانلود نبود، آن زبان آفلاین نمی‌شود.
+- محدودیت: آفلاین فقط ترجمه متنی (و دوربین برای برخی زبان‌ها) کار می‌کند؛ ترجمه گفتگو و صدا معمولاً اینترنت می‌خواهد. کیفیت آفلاین از آنلاین پایین‌تر است.
+- آموزش نصب:
+  1. اپ Google Translate را نصب کنید.
+  2. با وای‌فای، اپ را باز کنید و زبان را انتخاب کنید.
+  3. کنار English و Persian روی دکمه Download بزنید.
+  4. در حالت هواپیما تست کنید که ترجمه کار می‌کند.
+
+### Microsoft Translator (offline language packs)
+مترجم مایکروسافت؛ با بسته زبان آفلاین، متن را بدون اینترنت ترجمه می‌کند.
+- رایگان؟ رایگان · حساب: نمی‌خواهد · کارت: نمی‌خواهد
+- پلتفرم‌ها: اندروید، آیفون
+- سایت رسمی: https://www.microsoft.com/en-us/translator/apps/
+- دانلود اندروید: https://play.google.com/store/apps/details?id=com.microsoft.translator
+- دانلود آیفون: https://itunes.apple.com/app/microsoft-translator/id1018949559
+- بدون اینترنت: قبل از قطعی: اپ و بسته‌های زبان (Offline Languages) را دانلود کنید. مایکروسافت می‌گوید حجم فایل‌ها ممکن است زیاد باشد؛ با وای‌فای بگیرید.
+- فارسی: ترجمه آنلاین فارسی هست. بسته آفلاین فارسی در جدول فعلی مایکروسافت تأیید نشد (ستون آفلاین حذف شده)؛ فقط در یک پست قدیمی ۲۰۱۶ فارسی جزو زبان‌های آفلاین بود. داخل اپ در Offline Languages چک کنید.
+- محدودیت: آفلاین فقط ترجمه متن؛ گفتار فارسی در جدول مایکروسافت پشتیبانی نمی‌شود. قابلیت گفتگوی چنددستگاهی حذف شده.
+- آموزش نصب:
+  1. اپ Microsoft Translator را نصب کنید.
+  2. منوی سه‌نقطه ← Offline Languages.
+  3. انگلیسی و (اگر بود) فارسی را دانلود کنید.
+  4. در حالت هواپیما تست کنید.
+
+### PocketPal AI
+یک هوش مصنوعی چت که کامل روی گوشی اجرا می‌شود؛ بعد از دانلود مدل، بدون اینترنت جواب می‌دهد.
+- رایگان؟ رایگان · حساب: نمی‌خواهد · کارت: نمی‌خواهد
+- پلتفرم‌ها: اندروید، آیفون
+- سایت رسمی: https://pocketpal.dev/
+- دانلود اندروید: https://play.google.com/store/apps/details?id=com.pocketpalai
+- دانلود آیفون: https://apps.apple.com/us/app/pocketpal-ai/id6502579498
+- بدون اینترنت: قبل از قطعی: اپ (APK گیت‌هاب حدود ۳۰۵ مگابایت) + حداقل یک مدل از داخل اپ (Menu ← Models). حجم هر مدل فرق دارد و داخل اپ نوشته می‌شود.
+- فارسی: خود اپ کار می‌کند؛ کیفیت فارسی به مدلی که انتخاب می‌کنید بستگی دارد. مدل‌های کوچک گوشی معمولاً فارسی ضعیف دارند. منبع رسمی درباره فارسی چیزی نگفته.
+- محدودیت: به رم و پردازنده گوشی وابسته است؛ گوشی‌های ضعیف کند هستند. مدل‌های کوچک ممکن است اشتباه کنند.
+- آموزش نصب:
+  1. PocketPal را نصب کنید (یا APK را از گیت‌هاب بگیرید).
+  2. Menu ← Models، یک مدل کوچک متناسب با گوشی دانلود کنید.
+  3. Load بزنید و یک سؤال تست بپرسید.
+  4. حالت هواپیما را روشن کنید و دوباره تست کنید.
+
+### Google AI Edge Gallery
+اپ رسمی گوگل برای اجرای مدل‌های هوش مصنوعی (مثل Gemma) روی گوشی، بدون اینترنت.
+- رایگان؟ رایگان · حساب: نمی‌خواهد · کارت: نمی‌خواهد
+- پلتفرم‌ها: اندروید، آیفون، مک
+- سایت رسمی: https://github.com/google-ai-edge/gallery
+- دانلود اندروید: https://play.google.com/store/apps/details?id=com.google.ai.edge.gallery
+- دانلود آیفون: https://apps.apple.com/us/app/google-ai-edge-gallery/id6749645337
+- دانلود مک: https://dl.google.com/google-ai-edge-gallery/macos/dmg/GoogleAIEdgeGallery-0.1.0.dmg
+- بدون اینترنت: قبل از قطعی: اپ (APK عمومی حدود ۱۰۲ مگابایت) + مدل‌های دلخواه از داخل اپ. دانلود مدل‌ها از Hugging Face است و حجم هر مدل در اپ نوشته می‌شود.
+- فارسی: اپ روی هر گوشی سازگاری کار می‌کند؛ کیفیت فارسی به مدل بستگی دارد. منبع رسمی درباره فارسی چیزی نگفته.
+- حداقل سیستم: Android 12+, iOS 17+
+- محدودیت: نسخه آزمایشی (Beta) است. بعضی مدل‌ها نیاز به گوشی قوی دارند. برخی قابلیت‌ها (مثل Wikipedia در Agent Skills) اینترنت می‌خواهند.
+- آموزش نصب:
+  1. اندروید ۱۲+ یا iOS ۱۷+ داشته باشید.
+  2. اپ را از استور یا APK گیت‌هاب نصب کنید.
+  3. از داخل اپ یک مدل (مثلاً Gemma کوچک) دانلود کنید.
+  4. AI Chat را باز کنید و در حالت هواپیما تست کنید.
+
+### Ollama
+برنامه‌ای برای اجرای مدل‌های هوش مصنوعی روی کامپیوتر خودتان، بدون اینترنت.
+- رایگان؟ رایگان · حساب: نمی‌خواهد · کارت: نمی‌خواهد
+- پلتفرم‌ها: ویندوز، مک، لینوکس
+- سایت رسمی: https://ollama.com/
+- دانلود ویندوز: https://github.com/ollama/ollama/releases/download/v0.40.26/OllamaSetup.exe
+- دانلود مک: https://ollama.com/download/Ollama.dmg
+- دانلود لینوکس: https://ollama.com/install.sh
+- بدون اینترنت: قبل از قطعی: نصب‌کننده (ویندوز حدود ۲.۱ گیگ، مک حدود ۲۴۰ مگ) + مدل با دستور ollama pull (مثلاً gemma3:1b حدود ۸۰۶ مگابایت؛ مدل‌های بزرگ‌تر چند گیگ تا صدها گیگ).
+- فارسی: خود برنامه زبان خاصی ندارد؛ کیفیت فارسی به مدل بستگی دارد. مدل‌های خیلی کوچک فارسی ضعیفی دارند.
+- حداقل سیستم: Windows 10 22H2+; macOS 14 Sonoma+
+- محدودیت: بیشتر خط‌فرمانی است؛ بدون کارت گرافیک قوی، مدل‌های بزرگ کندند. حداقل ۴ گیگ فضا برای نصب + فضای مدل‌ها.
+- آموزش نصب:
+  1. Ollama را نصب کنید.
+  2. در ترمینال بزنید: ollama pull gemma3:1b (یا مدل دیگر).
+  3. تست: ollama run gemma3:1b
+  4. اینترنت را قطع کنید و دوباره تست کنید.
+
+### LM Studio
+برنامه گرافیکی ساده برای دانلود و چت با مدل‌های هوش مصنوعی روی کامپیوتر، کاملاً آفلاین.
+- رایگان؟ رایگان · حساب: نمی‌خواهد · کارت: نمی‌خواهد
+- پلتفرم‌ها: ویندوز، مک، لینوکس
+- سایت رسمی: https://lmstudio.ai/
+- دانلود ویندوز: https://lmstudio.ai/download/latest/win32/x64
+- دانلود مک: https://lmstudio.ai/download
+- دانلود لینوکس: https://lmstudio.ai/download
+- بدون اینترنت: قبل از قطعی: برنامه + حداقل یک مدل از داخل خود برنامه. LM Studio می‌گوید کاملاً آفلاین کار می‌کند، فقط فایل مدل را از قبل بگیرید.
+- فارسی: کیفیت فارسی به مدل بستگی دارد؛ رابط فارسی تأیید نشد.
+- حداقل سیستم: macOS 14+ (Apple Silicon); Windows x64 with AVX2 or ARM; Ubuntu 20.04+
+- محدودیت: مک فقط تراشه اپل (M1 به بعد)؛ ویندوز x64 باید AVX2 داشته باشد؛ حداقل ۱۶ گیگ رم پیشنهاد شده.
+- آموزش نصب:
+  1. LM Studio را از سایت رسمی نصب کنید.
+  2. از بخش دانلود داخل برنامه یک مدل کوچک بگیرید.
+  3. مدل را Load کنید و چت کنید.
+  4. اینترنت را قطع کنید و تست کنید.
+
+### Jan
+جایگزین متن‌باز ChatGPT که مدل‌ها را روی کامپیوتر خودتان و بدون اینترنت اجرا می‌کند.
+- رایگان؟ رایگان · حساب: نمی‌خواهد · کارت: نمی‌خواهد
+- پلتفرم‌ها: ویندوز، مک، لینوکس
+- سایت رسمی: https://www.jan.ai/
+- دانلود ویندوز: https://github.com/janhq/jan/releases/download/v0.8.8/Jan_0.8.8_x64-setup.exe
+- دانلود مک: https://github.com/janhq/jan/releases/download/v0.8.8/Jan_0.8.8_universal.dmg
+- دانلود لینوکس: https://github.com/janhq/jan/releases/download/v0.8.8/Jan_0.8.8_amd64.AppImage
+- بدون اینترنت: قبل از قطعی: نصب‌کننده (ویندوز x64 حدود ۵۷۲ مگ، مک حدود ۱۱۶ مگ، لینوکس AppImage حدود ۷۱۳ مگ) + یک مدل محلی از داخل برنامه.
+- فارسی: کیفیت فارسی به مدل بستگی دارد. نسخه ۰.۸.۸ مشکل اجرای مدل روی ویندوز با نام کاربری غیرانگلیسی را رفع کرده.
+- محدودیت: مدل‌های محلی روی مک‌های اینتل اجرا نمی‌شوند. مدل‌های آنلاین (ChatGPT و…) در قطعی کار نمی‌کنند.
+- آموزش نصب:
+  1. Jan را از گیت‌هاب رسمی نصب کنید.
+  2. از داخل برنامه یک مدل محلی (open model) دانلود کنید.
+  3. یک چت جدید باز کنید و تست کنید.
+  4. اینترنت را قطع کنید و دوباره تست کنید.
+
+### OCR – Character Recognizer (Tesseract)
+متن داخل عکس را بدون اینترنت به متن قابل کپی تبدیل می‌کند؛ فارسی هم دارد.
+- رایگان؟ رایگان · حساب: نمی‌خواهد · کارت: نمی‌خواهد
+- پلتفرم‌ها: اندروید
+- سایت رسمی: https://github.com/SubhamTyagi/android-ocr
+- دانلود اندروید: https://f-droid.org/packages/io.github.subhamtyagi.ocr/
+- بدون اینترنت: قبل از قطعی: اپ (universal APK حدود ۳۵ مگ، arm64 حدود ۱۱ مگ) + داده زبان فارسی (fas، حدود ۳.۳ مگ) و انگلیسی از داخل اپ.
+- فارسی: بله؛ موتور Tesseract داده فارسی (fas) دارد. دقت روی متن چاپی تمیز خوب است، روی دست‌خط ضعیف.
+- حداقل سیستم: Android 6.0+ (SDK 21-22 dropped in v6)
+- محدودیت: فقط اندروید (از نسخه ۶ به بعد اندروید ۵ پشتیبانی نمی‌شود). دست‌خط را خوب نمی‌خواند.
+- آموزش نصب:
+  1. اپ را از F-Droid یا APK گیت‌هاب نصب کنید.
+  2. در بخش Download Language، Persian و English را دانلود کنید.
+  3. یک عکس از متن فارسی بدهید و تست کنید.
+  4. در حالت هواپیما تست کنید.
+
+### Aard 2 (offline Wikipedia/dictionary reader)
+خواننده آفلاین دیکشنری و ویکی‌پدیا؛ می‌شود کل ویکی‌پدیای فارسی را روی گوشی داشت.
+- رایگان؟ رایگان · حساب: نمی‌خواهد · کارت: نمی‌خواهد
+- پلتفرم‌ها: اندروید
+- سایت رسمی: https://github.com/itkach/aard2-android
+- دانلود اندروید: https://github.com/itkach/aard2-android/releases/download/0.62/aard2-android-0.62.apk
+- بدون اینترنت: قبل از قطعی: اپ (حدود ۹ مگ) + فایل دیکشنری .slob. ویکی‌پدیای فارسی (fawiki-20261201.slob) حدود ۱.۸ گیگ است و از آینه دانشگاه RWTH آخن دانلود می‌شود.
+- فارسی: ویکی‌پدیای فارسی آفلاین دارد. ولی در فهرست رسمی، دیکشنری فارسی‌به‌انگلیسی (یا ویکی‌واژه فارسی) نیست.
+- محدودیت: فایل‌های دیکشنری را جامعه کاربران می‌سازد، نه خود سازنده اپ. دیکشنری فارسی-انگلیسی رسمی ندارد.
+- آموزش نصب:
+  1. APK را از گیت‌هاب نصب کنید.
+  2. فایل fawiki-*.slob را از ftp.halifax.rwth-aachen.de/aarddict/fawiki/ دانلود کنید.
+  3. در اپ، بخش Dictionaries، فایل را اضافه کنید.
+  4. در حالت هواپیما یک مقاله جستجو کنید.
+
+## ابزارهای روزمره آفلاین
+
+### VLC media player
+پخش تقریباً هر فیلم و آهنگی بدون نیاز به کدک یا اینترنت.
+- رایگان؟ رایگان · حساب: نمی‌خواهد · کارت: نمی‌خواهد
+- پلتفرم‌ها: اندروید، آیفون، ویندوز، مک، لینوکس
+- سایت رسمی: https://www.videolan.org/vlc/
+- دانلود اندروید: https://play.google.com/store/apps/details?id=org.videolan.vlc
+- دانلود آیفون: https://apps.apple.com/app/id650377962
+- دانلود ویندوز: https://get.videolan.org/vlc/3.0.24/win64/vlc-3.0.24-win64.exe
+- دانلود مک: https://get.videolan.org/vlc/3.0.24/macosx/vlc-3.0.24-universal.dmg
+- دانلود لینوکس: https://www.videolan.org/vlc/download-ubuntu.html
+- بدون اینترنت: فقط برای دانلود خود برنامه؛ پخش فایل‌های روی دستگاه اینترنت نمی‌خواهد. فیلم/آهنگ‌ها را از قبل روی گوشی یا فلش بریزید.
+- فارسی: رابط فارسی دارد (ترجمهٔ رسمی فارسی در دسکتاپ و اندروید) و زیرنویس فارسی (srt) را پخش می‌کند.
+- محدودیت: برای پخش زنده از اینترنت (استریم) طبیعتاً اینترنت لازم است؛ فقط فایل‌های محلی آفلاین کار می‌کنند.
+- آموزش نصب:
+  1. قبل از قطعی: VLC را روی گوشی و کامپیوتر نصب کنید (فایل نصبی را هم روی فلش نگه دارید).
+  2. فیلم، کارتون بچه‌ها، آهنگ و پادکست را از قبل دانلود کنید و در یک پوشه بگذارید.
+  3. VLC را باز کنید، پوشه را انتخاب کنید و فایل را بزنید.
+  4. برای زیرنویس، فایل srt را هم‌نام فیلم کنار آن بگذارید تا خودکار نشان داده شود.
+- لینک رسمی دیگر (android_fdroid): https://f-droid.org/packages/org.videolan.vlc/
+- لینک رسمی دیگر (all_platforms): https://www.videolan.org/vlc/
+
+### KeePassDX
+گاوصندوق رمزها روی خود گوشی؛ بدون اینترنت و بدون حساب کاربری.
+- رایگان؟ رایگان · حساب: نمی‌خواهد · کارت: نمی‌خواهد
+- پلتفرم‌ها: اندروید
+- سایت رسمی: https://www.keepassdx.com/
+- دانلود اندروید: https://play.google.com/store/apps/details?id=com.kunzisoft.keepass.free
+- بدون اینترنت: فقط برای نصب. فایل پایگاه رمز (kdbx) روی خود گوشی است؛ یک نسخه پشتیبان روی فلش/کامپیوتر بگیرید.
+- فارسی: رابط فارسی دارد (ترجمهٔ فارسی در خود برنامه موجود است).
+- محدودیت: اگر رمز اصلی را فراموش کنید هیچ راه بازیابی ندارد. همگام‌سازی خودکار بین دستگاه‌ها ندارد؛ فایل را دستی کپی کنید (مثلاً با Syncthing یا LocalSend).
+- آموزش نصب:
+  1. قبل از قطعی: KeePassDX را نصب کنید و یک پایگاه جدید با رمز اصلی قوی بسازید.
+  2. رمزهای مهم (بانک، ایمیل، کدهای بازیابی) را در آن وارد کنید.
+  3. فایل kdbx را روی فلش یا کامپیوتر هم کپی کنید (روی کامپیوتر با KeePassXC باز می‌شود).
+  4. رمز اصلی را جایی امن روی کاغذ بنویسید؛ بدون آن فایل باز نمی‌شود.
+- لینک رسمی دیگر (android_fdroid_libre): https://f-droid.org/packages/com.kunzisoft.keepass.libre/
+- لینک رسمی دیگر (github_apk): https://github.com/Kunzisoft/KeePassDX/releases/latest
+
+### KeePassXC
+گاوصندوق رمزها برای کامپیوتر؛ همان فایل KeePassDX گوشی را باز می‌کند، بدون ابر.
+- رایگان؟ رایگان · حساب: نمی‌خواهد · کارت: نمی‌خواهد
+- پلتفرم‌ها: ویندوز، مک، لینوکس
+- سایت رسمی: https://keepassxc.org/
+- دانلود ویندوز: https://github.com/keepassxreboot/keepassxc/releases/download/2.8.0/KeePassXC-2.8.0-x64.msi
+- دانلود مک: https://github.com/keepassxreboot/keepassxc/releases/download/2.8.0/KeePassXC-2.8.0-1-arm64.dmg
+- دانلود لینوکس: https://github.com/keepassxreboot/keepassxc/releases/download/2.8.0/KeePassXC-2.8.0-1-x86_64.AppImage
+- بدون اینترنت: فقط برای نصب. در ویندوز بستهٔ MSVC Redistributable هم لازم است؛ آن را هم از قبل دانلود کنید.
+- فارسی: رابط فارسی ندارد (انگلیسی)، ولی نوشتن رمز و یادداشت فارسی مشکلی ندارد.
+- حداقل سیستم: ویندوز 10، مک 12 (macOS 11 and below via MacPorts)
+- محدودیت: ویندوز ۷/۸ فقط تا نسخهٔ قدیمی 2.7.12 پشتیبانی می‌شود. فراموش کردن رمز اصلی = از دست رفتن همه‌چیز.
+- آموزش نصب:
+  1. قبل از قطعی: KeePassXC و در ویندوز بستهٔ MSVC Redistributable را دانلود و نصب کنید (نسخهٔ Portable ZIP را هم روی فلش بگذارید).
+  2. یک پایگاه جدید بسازید یا فایل kdbx گوشی (KeePassDX) را باز کنید.
+  3. رمزها را وارد کنید و ذخیره کنید.
+  4. از فایل kdbx روی فلش پشتیبان بگیرید.
+- لینک رسمی دیگر (all): https://keepassxc.org/download/
+- لینک رسمی دیگر (windows_portable_zip): https://github.com/keepassxreboot/keepassxc/releases/download/2.8.0/KeePassXC-2.8.0-x64.zip
+- لینک رسمی دیگر (macos_intel): https://github.com/keepassxreboot/keepassxc/releases/download/2.8.0/KeePassXC-2.8.0-1-x86_64.dmg
+- لینک رسمی دیگر (msvc_redist): https://aka.ms/vc14/vc_redist.x64.exe
+
+### Aegis Authenticator
+ساخت کدهای ورود دومرحله‌ای (۶ رقمی) روی گوشی، کاملاً بدون اینترنت.
+- رایگان؟ رایگان · حساب: نمی‌خواهد · کارت: نمی‌خواهد
+- پلتفرم‌ها: اندروید
+- سایت رسمی: https://getaegis.app/
+- دانلود اندروید: https://play.google.com/store/apps/details?id=com.beemdevelopment.aegis
+- بدون اینترنت: فقط برای نصب. کدها بدون اینترنت ساخته می‌شوند، ولی برای اضافه‌کردن یک حساب جدید باید QR آن سایت را از قبل اسکن کنید.
+- فارسی: رابط فارسی دارد.
+- حداقل سیستم: اندروید 6.0 (minSdk 23)
+- محدودیت: فقط اندروید. اگر گوشی گم شود و پشتیبان نداشته باشید، ورود به حساب‌ها سخت می‌شود؛ حتماً خروجی رمزدار بگیرید. ساعت گوشی باید درست باشد.
+- آموزش نصب:
+  1. قبل از قطعی: Aegis را نصب کنید و با یک رمز، گاوصندوق را قفل کنید.
+  2. ورود دومرحله‌ای حساب‌های مهم را فعال و QR را با Aegis اسکن کنید (یا از Google Authenticator منتقل کنید).
+  3. از تنظیمات، پشتیبان خودکار رمزدار را روشن کنید و فایل را روی کامپیوتر/فلش هم نگه دارید.
+  4. کدهای بازیابی (Backup codes) هر سایت را هم جدا یادداشت کنید.
+- لینک رسمی دیگر (android_fdroid): https://f-droid.org/packages/com.beemdevelopment.aegis/
+- لینک رسمی دیگر (github_apk): https://github.com/beemdevelopment/Aegis/releases/latest
+
+### 2FAS Auth
+کدهای ورود دومرحله‌ای روی گوشی؛ بدون حساب کاربری و بدون اینترنت.
+- رایگان؟ رایگان · حساب: نمی‌خواهد · کارت: نمی‌خواهد
+- پلتفرم‌ها: اندروید، آیفون
+- سایت رسمی: https://2fas.com/auth/
+- دانلود اندروید: https://play.google.com/store/apps/details?id=com.twofasapp
+- دانلود آیفون: https://apps.apple.com/us/app/2fa-authenticator-2fas/id1217793794
+- بدون اینترنت: فقط برای نصب. کدها آفلاین ساخته می‌شوند؛ پشتیبان iCloud/Google Drive اینترنت می‌خواهد، پس فایل خروجی 2FAS را دستی نگه دارید.
+- فارسی: ۱۹ زبان دارد؛ فارسی بودن رابط بررسی نشد.
+- محدودیت: افزونهٔ مرورگر آن اینترنت می‌خواهد. اگر بدون پشتیبان گوشی از دست برود، کدها از بین می‌روند.
+- آموزش نصب:
+  1. قبل از قطعی: 2FAS را نصب کنید (حساب کاربری لازم نیست).
+  2. QR ورود دومرحله‌ای حساب‌های مهم را اسکن کنید.
+  3. یک فایل پشتیبان (2FAS export) بگیرید و روی کامپیوتر/فلش نگه دارید.
+  4. کدهای بازیابی هر سایت را جدا یادداشت کنید.
+- لینک رسمی دیگر (official_download_page): https://2fas.com/download/
+- لینک رسمی دیگر (android_github_apk): https://github.com/twofas/2fas-android/releases/latest
+
+### Ente Auth
+کدهای ورود دومرحله‌ای روی گوشی و کامپیوتر؛ حالت آفلاین بدون حساب دارد.
+- رایگان؟ رایگان · حساب: نمی‌خواهد · کارت: نمی‌خواهد
+- پلتفرم‌ها: اندروید، آیفون، ویندوز، مک، لینوکس
+- سایت رسمی: https://ente.io/auth/
+- دانلود اندروید: https://play.google.com/store/apps/details?id=io.ente.auth
+- دانلود آیفون: https://apps.apple.com/us/app/ente-auth/id6444121398
+- دانلود ویندوز: https://ente.com/download/auth/exe
+- دانلود مک: https://ente.com/download/auth/dmg
+- دانلود لینوکس: https://github.com/ente/ente/releases?q=prerelease%3Afalse+tag%3Aauth-v4
+- بدون اینترنت: فقط برای نصب. در اولین اجرا «Use without backups / Offline mode» را انتخاب کنید تا حساب نخواهد.
+- فارسی: فارسی بودن رابط بررسی نشد؛ انگلیسی در نظر بگیرید.
+- محدودیت: در حالت آفلاین همگام‌سازی بین دستگاه‌ها و پشتیبان ابری ندارد؛ باید دستی خروجی بگیرید. نسخهٔ وب آن اینترنت می‌خواهد.
+- آموزش نصب:
+  1. قبل از قطعی: Ente Auth را نصب کنید و حالت آفلاین (بدون حساب) را بزنید.
+  2. QR ورود دومرحله‌ای حساب‌ها را اسکن کنید.
+  3. از تنظیمات خروجی (Export) بگیرید و روی فلش/کامپیوتر نگه دارید.
+  4. نسخهٔ کامپیوتری را هم نصب کنید و خروجی را در آن وارد کنید تا دو نسخه داشته باشید.
+- لینک رسمی دیگر (android_fdroid): https://f-droid.org/packages/io.ente.auth/
+- لینک رسمی دیگر (github_all_desktop): https://github.com/ente-io/ente/releases?q=prerelease%3Afalse+tag%3Aauth-v4
+
+### Syncthing (+ Syncthing-Fork برای اندروید)
+هم‌گام کردن پوشه‌ها بین گوشی و کامپیوترهای خودتان از راه همان وای‌فای خانه، بدون اینترنت و بدون سرور.
+- رایگان؟ رایگان · حساب: نمی‌خواهد · کارت: نمی‌خواهد
+- پلتفرم‌ها: اندروید، ویندوز، مک، لینوکس
+- سایت رسمی: https://syncthing.net/
+- دانلود اندروید: https://f-droid.org/packages/com.github.catfriend1.syncthingfork/
+- دانلود ویندوز: https://github.com/Bill-Stewart/SyncthingWindowsSetup/
+- دانلود مک: https://github.com/syncthing/syncthing-macos/releases/latest
+- دانلود لینوکس: https://syncthing.net/downloads/
+- بدون اینترنت: فقط برای نصب. دستگاه‌ها را از قبل با هم جفت کنید (Device ID). در قطعی، کشف محلی روی همان شبکه کار می‌کند.
+- فارسی: اپ اندروید Syncthing-Fork ترجمهٔ فارسی ندارد (انگلیسی). نام و محتوای فایل فارسی مشکلی ندارد.
+- محدودیت: دستگاه‌ها باید روی یک شبکهٔ محلی باشند و مودم اجازهٔ broadcast/multicast بدهد؛ «شبکهٔ مهمان» یا AP Isolation مانع می‌شود. اپ اندروید در Google Play نیست (F-Droid یا APK). برای iOS اپ رسمی معرفی نشده.
+- آموزش نصب:
+  1. قبل از قطعی: روی کامپیوتر Syncthing و روی گوشی Syncthing-Fork را نصب کنید.
+  2. در هر دو، Device ID دیگری را اضافه کنید (با اسکن QR) و یک پوشه (مثلاً عکس‌ها یا اسناد) را به اشتراک بگذارید.
+  3. یک بار تست کنید که فایل جابه‌جا می‌شود.
+  4. هنگام قطعی: هر دو دستگاه را به یک وای‌فای/هات‌اسپات وصل کنید تا خودکار هم‌گام شوند.
+  5. اگر دستگاه پیدا نشد: در تنظیمات دستگاه، آدرس IP را دستی وارد کنید (tcp://IP:22000).
+- لینک رسمی دیگر (android_github_apk): https://github.com/researchxxl/syncthing-android/releases/latest
+- لینک رسمی دیگر (windows_base_zip): https://release.syncthingcdn.net/v2.2.0/syncthing-windows-amd64-v2.2.0.zip
+- لینک رسمی دیگر (all): https://syncthing.net/downloads/
+
+### Fossify File Manager
+مدیریت فایل ساده و بی‌تبلیغ برای اندروید؛ بدون دسترسی به اینترنت.
+- رایگان؟ رایگان · حساب: نمی‌خواهد · کارت: نمی‌خواهد
+- پلتفرم‌ها: اندروید
+- سایت رسمی: https://www.fossify.org/apps/file-manager/
+- دانلود اندروید: https://play.google.com/store/apps/details?id=org.fossify.filemanager
+- بدون اینترنت: فقط برای نصب.
+- فارسی: رابط فارسی دارد.
+- محدودیت: فقط اندروید؛ برای فرستادن فایل به دستگاه دیگر کاری نمی‌کند (برای آن LocalSend).
+- آموزش نصب:
+  1. قبل از قطعی: از Play یا F-Droid نصب کنید.
+  2. اجازهٔ دسترسی به فایل‌ها را بدهید.
+  3. پوشه‌های مهم (دانلود، اسناد) را به علاقه‌مندی‌ها اضافه کنید.
+  4. برای فشرده/باز کردن zip از منوی فایل استفاده کنید.
+- لینک رسمی دیگر (android_fdroid): https://f-droid.org/packages/org.fossify.filemanager/
+- لینک رسمی دیگر (github_apk): https://github.com/FossifyOrg/File-Manager/releases/latest
+
+### Fossify Notes
+یادداشت و فهرست کار ساده روی گوشی؛ اصلاً اجازهٔ اینترنت ندارد.
+- رایگان؟ رایگان · حساب: نمی‌خواهد · کارت: نمی‌خواهد
+- پلتفرم‌ها: اندروید
+- سایت رسمی: https://www.fossify.org/apps/notes/
+- دانلود اندروید: https://play.google.com/store/apps/details?id=org.fossify.notes
+- بدون اینترنت: فقط برای نصب.
+- فارسی: رابط فارسی دارد و نوشتن فارسی مشکلی ندارد.
+- محدودیت: همگام‌سازی بین دستگاه‌ها ندارد؛ یادداشت‌ها فقط روی همان گوشی‌اند.
+- آموزش نصب:
+  1. قبل از قطعی: از Play یا F-Droid نصب کنید.
+  2. شماره‌های ضروری، آدرس‌ها و کارهای مهم را یادداشت کنید.
+  3. ویجت آن را روی صفحهٔ اصلی بگذارید.
+  4. گاهی از یادداشت‌ها خروجی (Export) بگیرید.
+- لینک رسمی دیگر (android_fdroid): https://f-droid.org/packages/org.fossify.notes/
+- لینک رسمی دیگر (github_apk): https://github.com/FossifyOrg/Notes/releases/latest
+
+### Binary Eye
+اسکن QR و بارکد با دوربین گوشی، بدون اینترنت و بدون تبلیغ؛ ساختن QR هم دارد.
+- رایگان؟ رایگان · حساب: نمی‌خواهد · کارت: نمی‌خواهد
+- پلتفرم‌ها: اندروید
+- سایت رسمی: https://github.com/markusfisch/BinaryEye
+- دانلود اندروید: https://play.google.com/store/apps/details?id=de.markusfisch.android.binaryeye
+- بدون اینترنت: فقط برای نصب؛ اسکن روی خود گوشی انجام می‌شود (باز کردن لینک داخل QR البته اینترنت می‌خواهد).
+- فارسی: رابط فارسی دارد.
+- حداقل سیستم: اندروید 5.0 (minSdk 21)
+- محدودیت: فقط اندروید. محتوای QR (مثلاً لینک سایت) ممکن است بدون اینترنت باز نشود؛ ولی متن، وای‌فای و کانفیگ را نشان می‌دهد.
+- آموزش نصب:
+  1. قبل از قطعی: نصب کنید و اجازهٔ دوربین بدهید.
+  2. QR را اسکن کنید؛ متن آن را کپی یا ذخیره کنید.
+  3. برای دادن رمز وای‌فای یا متن به دیگران، از بخش ساخت بارکد (Compose) QR بسازید.
+- لینک رسمی دیگر (android_fdroid): https://f-droid.org/packages/de.markusfisch.android.binaryeye/
+- لینک رسمی دیگر (github_apk): https://github.com/markusfisch/BinaryEye/releases/latest
+
+### Obsidian
+دفترچهٔ یادداشت حرفه‌ای؛ همه‌چیز فایل متنی روی خود دستگاه است و اینترنت نمی‌خواهد.
+- رایگان؟ رایگان + نسخه پولی · حساب: نمی‌خواهد · کارت: نمی‌خواهد
+- پلتفرم‌ها: اندروید، آیفون، ویندوز، مک، لینوکس
+- سایت رسمی: https://obsidian.md/
+- دانلود اندروید: https://play.google.com/store/apps/details?id=md.obsidian
+- دانلود آیفون: https://apps.apple.com/us/app/obsidian-connected-notes/id1557175442
+- دانلود ویندوز: https://github.com/obsidianmd/obsidian-releases/releases/download/v1.16.2/Obsidian-1.16.2.exe
+- دانلود مک: https://github.com/obsidianmd/obsidian-releases/releases/download/v1.16.2/Obsidian-1.16.2.dmg
+- دانلود لینوکس: https://github.com/obsidianmd/obsidian-releases/releases/download/v1.16.2/Obsidian-1.16.2.AppImage
+- بدون اینترنت: فقط برای نصب (و اگر افزونه می‌خواهید، افزونه‌ها را از قبل نصب کنید).
+- فارسی: ترجمهٔ فارسی رابط در مخزن رسمی ترجمه‌ها هست؛ نوشتن فارسی هم کار می‌کند (کامل بودن ترجمه و راست‌به‌چپ بررسی نشد).
+- محدودیت: متن‌باز نیست. همگام‌سازی بین دستگاه‌ها بدون سرویس پولی Sync باید دستی یا با Syncthing باشد.
+- آموزش نصب:
+  1. قبل از قطعی: Obsidian را نصب کنید (ثبت‌نام لازم نیست).
+  2. یک «Vault» (پوشهٔ یادداشت) روی دستگاه بسازید.
+  3. اگر افزونه می‌خواهید همین حالا نصب کنید.
+  4. برای داشتن نسخه روی گوشی و کامپیوتر، پوشهٔ Vault را با Syncthing هم‌گام کنید.
+- لینک رسمی دیگر (android_apk): https://github.com/obsidianmd/obsidian-releases/releases/download/v1.16.2/Obsidian-1.16.2.apk
+- لینک رسمی دیگر (all): https://obsidian.md/download
+
+### KOReader
+کتاب‌خوان آفلاین برای PDF، EPUB و… با دیکشنری و یادداشت؛ روی اندروید و کتاب‌خوان‌های الکترونیکی.
+- رایگان؟ رایگان · حساب: نمی‌خواهد · کارت: نمی‌خواهد
+- پلتفرم‌ها: اندروید، لینوکس
+- سایت رسمی: https://koreader.rocks/
+- دانلود اندروید: https://f-droid.org/packages/org.koreader.launcher.fdroid/
+- دانلود لینوکس: https://github.com/koreader/koreader/releases/latest
+- بدون اینترنت: فقط برای نصب. کتاب‌ها (PDF/EPUB) و در صورت نیاز فایل دیکشنری را از قبل دانلود کنید.
+- فارسی: ترجمهٔ فارسی رابط موجود است؛ نمایش درست کتاب‌های راست‌به‌چپ فارسی بررسی نشد.
+- محدودیت: در Google Play نیست (F-Droid یا APK). برای ویندوز/مک/iOS نسخهٔ رسمی ندارد. ظاهرش برای گوشی کمی پیچیده است.
+- آموزش نصب:
+  1. قبل از قطعی: از F-Droid یا فایل APK گیت‌هاب نصب کنید.
+  2. کتاب‌های PDF/EPUB را در یک پوشه روی گوشی بریزید.
+  3. در KOReader آن پوشه را باز و کتاب را انتخاب کنید.
+  4. زبان رابط را از منوی تنظیمات روی فارسی بگذارید.
+- لینک رسمی دیگر (android_github_apk_arm64): https://github.com/koreader/koreader/releases/latest
+- لینک رسمی دیگر (kindle_kobo_pocketbook): https://github.com/koreader/koreader/releases/latest
+
+### Material Files
+مدیریت فایل متن‌باز اندروید با باز کردن zip و دسترسی به پوشهٔ اشتراکی کامپیوتر در شبکهٔ خانه.
+- رایگان؟ رایگان · حساب: نمی‌خواهد · کارت: نمی‌خواهد
+- پلتفرم‌ها: اندروید
+- سایت رسمی: https://github.com/zhanghai/MaterialFiles
+- دانلود اندروید: https://play.google.com/store/apps/details?id=me.zhanghai.android.files
+- بدون اینترنت: فقط برای نصب. دسترسی به کامپیوتر (SMB/FTP) روی شبکهٔ محلی بدون اینترنت هم کار می‌کند.
+- فارسی: رابط فارسی دارد.
+- حداقل سیستم: اندروید 5.0
+- محدودیت: فقط اندروید.
+- آموزش نصب:
+  1. قبل از قطعی: از Play، F-Droid یا APK نصب کنید.
+  2. اجازهٔ دسترسی به فایل‌ها را بدهید.
+  3. برای دیدن پوشهٔ اشتراکی کامپیوتر خانه: افزودن سرور SMB و وارد کردن IP کامپیوتر.
+  4. فایل‌های zip را با لمس باز کنید.
+- لینک رسمی دیگر (android_fdroid): https://f-droid.org/packages/me.zhanghai.android.files/
+- لینک رسمی دیگر (github_apk): https://github.com/zhanghai/MaterialFiles/releases/latest/download/app-release-universal.apk
 

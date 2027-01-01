@@ -5,8 +5,8 @@ var NOTES = window.FIP_NOTES || {};
 var $ = function(s){return document.querySelector(s);};
 var $$ = function(s){return [].slice.call(document.querySelectorAll(s));};
 var PL = {android:'اندروید',ios:'آیفون',windows:'ویندوز',macos:'مک',linux:'لینوکس',web:'وب'};
-var CAT = {vpn:'ضدفیلتر',offline:'چت آفلاین و بلوتوثی',share:'اشتراک فایل بدون اینترنت',knowledge:'نقشه و دانش آفلاین'};
-var CAT_ORDER = ['vpn','offline','share','knowledge'];
+var CAT = {vpn:'ضدفیلتر (مهم‌ترین‌ها)',offline:'چت آفلاین و بلوتوثی',share:'اشتراک فایل بدون اینترنت',knowledge:'نقشه، دانش و سلامت آفلاین',ai:'ترجمه و هوش مصنوعی آفلاین',tools:'ابزارهای روزمره آفلاین'};
+var CAT_ORDER = ['vpn','offline','share','knowledge','ai','tools'];
 var COLORS = ['#0f9b72','#2f6fd6','#c2771a','#8a4fd1','#d14f6e','#178a9c','#6b8a1f','#b4501f'];
 var ICON = {
   android:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18a1 1 0 0 0 1 1h1v3h2v-3h4v3h2v-3h1a1 1 0 0 0 1-1V9H6zM3.5 9A1.5 1.5 0 0 0 2 10.5v6a1.5 1.5 0 0 0 3 0v-6A1.5 1.5 0 0 0 3.5 9zm17 0a1.5 1.5 0 0 0-1.5 1.5v6a1.5 1.5 0 0 0 3 0v-6A1.5 1.5 0 0 0 20.5 9zM15.5 3.2l1.2-1.6-.6-.4-1.3 1.7A6 6 0 0 0 12 2.4a6 6 0 0 0-2.8.5L7.9 1.2l-.6.4 1.2 1.6A5 5 0 0 0 6 7.5V8h12v-.5a5 5 0 0 0-2.5-4.3z"/></svg>',
@@ -28,7 +28,7 @@ function color(id){var h=0;for(var i=0;i<id.length;i++)h=(h*31+id.charCodeAt(i))
 function initials(n){return n.replace(/[^A-Za-z0-9 ]/g,'').trim().slice(0,2).toUpperCase()||'?';}
 function yn(v){v=String(v).toLowerCase();return v==='yes'?'می‌خواهد':v==='optional'?'اختیاری':'نمی‌خواهد';}
 function norm(s){return String(s).toLowerCase().replace(/ي/g,'ی').replace(/ك/g,'ک').replace(/[\u200c\u064b-\u065f]/g,'');}
-var SYN={'وی پی ان':'vpn','فیلترشکن':'ضدفیلتر','بلوتوث':'بلوتوث','وای فای':'وای‌فای','ایفون':'آیفون','iphone':'آیفون','android':'اندروید','windows':'ویندوز','mac':'مک','رایگان':'رایگان','نقشه':'نقشه','ویکی':'ویکی'};
+var SYN={'هوش مصنوعی':'هوش','ترجمه':'ترجم','مترجم':'ترجم','پسورد':'رمز','رمز':'رمز','وی پی ان':'vpn','فیلترشکن':'ضدفیلتر','بلوتوث':'بلوتوث','وای فای':'وای‌فای','ایفون':'آیفون','iphone':'آیفون','android':'اندروید','windows':'ویندوز','mac':'مک','رایگان':'رایگان','نقشه':'نقشه','ویکی':'ویکی'};
 
 function hay(t){
   return norm([t.name,t.id,t.desc,t.limit,t.free_fa,t.free_note_fa||'',CAT[t.cat],t.offline||'',t.platforms.map(function(p){return PL[p]+' '+p;}).join(' '),t.needs_config?'کانفیگ سرور':'بدون کانفیگ',(t.setup_fa||[]).join(' '),(t.cat==='vpn'?'vpn فیلترشکن':'')].join(' '));
@@ -109,7 +109,8 @@ function detail(id){
   var t=byId(id);if(!t)return;
   var rows=[['دسته',CAT[t.cat]],['رایگان؟',t.free_fa+(t.free_note_fa?' — '+t.free_note_fa:'')],['حساب کاربری',yn(t.account)],['کارت بانکی',yn(t.card)],['پلتفرم‌ها',t.platforms.map(function(p){return PL[p];}).join('، ')]];
   if(t.offline)rows.push(['بدون اینترنت با',t.offline]);
-  if(t.needs_internet_fa)rows.push(['بدون اینترنت',t.needs_internet_fa]);
+  if(t.needs_internet_fa)rows.push(['بدون اینترنت / آماده‌سازی',t.needs_internet_fa]);
+  if(t.persian_fa)rows.push(['فارسی',t.persian_fa]);
   if(t.min_os)rows.push(['حداقل سیستم',t.min_os]);
   if(t.latest_version)rows.push(['آخرین نسخه (هنگام بررسی)',t.latest_version]);
   if(t.needs_config)rows.push(['نکته','سرور یا کانفیگ آماده نمی‌دهد؛ باید از منبع مورد اعتماد بگیری']);
@@ -143,10 +144,10 @@ function setTheme(){
 /* wizard */
 var wz={dev:'',sit:''};
 var PICK={
-  filter:['psiphon','lantern','hiddify','mahsang','hotarunet','orbot','tor','protonvpn','oblivion','windscribe','amnezia','warp','bridge'],
-  cfg:['hiddify','v2rayng','streisand','v2box','karing','sing-box','outline','amnezia','clash-verge-rev','throne'],
-  cut:['briar','bitchat','berty','qaul','jami','localsend','quick-share','kiwix','organic-maps','meshenger','bridgefy'],
-  prep:['briar','bitchat','localsend','kiwix','organic-maps','psiphon','hiddify','orbot','qaul','jami']
+  filter:['psiphon','lantern','protonvpn','mahsang','hiddify','orbot','tor'],
+  cfg:['hiddify','v2rayng','streisand'],
+  cut:['briar','bitchat','berty','qaul','jami','localsend','quick-share','first-aid-ifrc','kiwix','organic-maps','meshenger','bridgefy'],
+  prep:['briar','bitchat','localsend','kiwix','organic-maps','first-aid-ifrc','pocketpal-ai','google-translate-offline','psiphon','hiddify','vlc','ollama']
 };
 var WZTXT={
   filter:'اینترنت هست پس فیلترشکن کار می‌کند. از بالای لیست شروع کن و دست‌کم دو تا نصب کن.',
@@ -161,7 +162,7 @@ function wzRender(){
   if(!wz.dev||!wz.sit){out.innerHTML='<p class="tiny">هر دو را انتخاب کن.</p>';return;}
   var ids=PICK[wz.sit],list=[];
   ids.forEach(function(id){var t=byId(id);if(t&&t.platforms.indexOf(wz.dev)>=0&&t.downloads[wz.dev])list.push(t);});
-  list=list.slice(0,5);
+  list=list.slice(0,6);
   var head='<p class="wz-msg">'+esc(WZTXT[wz.sit])+'</p>';
   if(!list.length){out.innerHTML=head+'<p class="empty">برای این دستگاه گزینهٔ مناسبی در این دسته پیدا نشد.</p>';return;}
   out.innerHTML=head+'<ol class="wz-list">'+list.map(function(t){
@@ -188,7 +189,7 @@ var FAQ=[
  ['این صفحه بدون اینترنت باز می‌شود؟','بله. بعد از اولین باز شدن، مرورگر یک نسخه نگه می‌دارد. نسخهٔ آفلاین کامل هم داخل فایل زیپ هست.']
 ];
 function faqInit(){
-  if(NOTES.conduit)FAQ.push(['خارج از ایرانم؛ چطور کمک کنم؟','اپ '+NOTES.conduit.name+' از سازندگان Psiphon بخشی از اینترنت تو را با کاربران سایفون در کشورهای سانسورشده شریک می‌کند ('+NOTES.conduit.site+'). افزونهٔ Snowflake پروژهٔ Tor هم همین کار را برای کاربران Tor می‌کند.']);
+  if(NOTES.conduit)FAQ.push(['خارج از ایرانم؛ چطور کمک کنم؟','اپ '+NOTES.conduit.name+' از سازندگان Psiphon بخشی از اینترنت تو را با کاربران سایفون در کشورهای سانسورشده شریک می‌کند ('+NOTES.conduit.site+'). پروژهٔ Tor هم با Snowflake همین کار را برای کاربران Tor می‌کند.']);
   if(NOTES.bridges){var b=NOTES.bridges,el=$('#bridgesBox');if(el){el.innerHTML='<h3>'+esc(b.title_fa)+'</h3><ol>'+b.steps_fa.map(function(x){return '<li>'+esc(x)+'</li>';}).join('')+'</ol><p class="tiny">منبع: '+b.sources.map(function(u){return '<a href="'+esc(u)+'" target="_blank" rel="noopener noreferrer">'+esc(u.replace('https://',''))+'</a>';}).join('، ')+'</p>';el.hidden=false;}}
   $('#faqList').innerHTML=FAQ.map(function(f){return '<details class="qa"><summary>'+esc(f[0])+'</summary><p>'+esc(f[1])+'</p></details>';}).join('');
 }
@@ -201,7 +202,7 @@ function init(){
   var counts={};TOOLS.forEach(function(t){counts[t.cat]=(counts[t.cat]||0)+1;});
   $('#stats').innerHTML=cats.map(function(c){return '<span class="stat"><b>'+fa(counts[c])+'</b>'+CAT[c]+'</span>';}).join('')+'<span class="stat"><b>'+fa(TOOLS.filter(function(t){return t.free==='yes';}).length)+'</b>کاملاً رایگان طبق سایت رسمی</span>';
   $('#leadCount').textContent=fa(TOOLS.length);
-  CAPTION='📦 پک اینترنت آزاد\n\n'+fa(TOOLS.length)+' ابزار ضدفیلتر، چت بلوتوثی، اشتراک فایل و نقشهٔ آفلاین؛ فقط با لینک رسمی + راهنمای ساده برای روز فیلتر سخت و قطعی کامل.\n\n⚠️ موقع قطعی کامل هیچ فیلترشکنی کار نمی‌کند. همین امروز دانلود و تست کن و برای خانواده هم نصب کن.\n\n🔗 https://matrixteam.cv/free-internet-pack/\n📢 @matrixteam403';
+  CAPTION='📦 پک اینترنت آزاد\n\n'+fa(TOOLS.length)+' ابزار: ضدفیلترهای اصلی + ابزارهای بدون اینترنت (چت بلوتوثی، اشتراک فایل، نقشه و ویکی‌پدیا، ترجمه و هوش مصنوعی آفلاین، کمک‌های اولیه)؛ فقط با لینک رسمی + راهنمای ساده برای روز فیلتر سخت و قطعی کامل.\n\n⚠️ موقع قطعی کامل هیچ فیلترشکنی کار نمی‌کند. همین امروز دانلود و تست کن و برای خانواده هم نصب کن.\n\n🔗 https://matrixteam.cv/free-internet-pack/\n📢 @matrixteam403';
   var qt;$('#q').addEventListener('input',function(e){clearTimeout(qt);var v=e.target.value.trim();qt=setTimeout(function(){state.q=v;render();},90);});
   $('#catChips').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;state.cat=b.getAttribute('data-cat');syncUI();render();});
   $('#platChips').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;state.plat=b.getAttribute('data-plat');syncUI();render();});

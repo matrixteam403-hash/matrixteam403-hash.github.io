@@ -1,13 +1,12 @@
 📦 پک اینترنت آزاد
 
-۳۹ ابزار ضدفیلتر، چت بلوتوثی، اشتراک فایل و نقشهٔ آفلاین، فقط با لینک رسمی + راهنمای ساده برای روز فیلتر سخت و قطعی کامل.
+۵۱ ابزار: ضدفیلترهای اصلی + ابزارهای بدون اینترنت، فقط با لینک رسمی + راهنمای ساده برای روز فیلتر سخت و قطعی کامل.
 
 ⚠️ موقع قطعی کامل هیچ فیلترشکنی کار نمی‌کند. همین امروز دانلود و تست کن و برای خانواده هم نصب کن.
 
-🔹 ضدفیلتر: Psiphon، Lantern، WARP، HotaruNet، Bridge، Windscribe، Orbot + Snowflake، Outline، v2rayNG، Hiddify، Streisand، AmneziaVPN
-🔹 بیشتر: Tor Browser، Proton VPN، MahsaNG، Oblivion، sing-box، Karing، V2Box
+🔹 ضدفیلتر: Psiphon، Lantern، Proton VPN، MahsaNG، Tor Browser، Orbot، Hiddify، v2rayNG، Streisand
 🔹 چت بدون اینترنت: Briar، bitchat، Bridgefy، Berty، qaul، Jami، Manyverse، Meshtastic، Meshenger
-🔹 بدون اینترنت: LocalSend، Quick Share، Kiwix (ویکی‌پدیای فارسی)، Organic Maps، OsmAnd
+🔹 بدون اینترنت: LocalSend، Quick Share، Kiwix (ویکی‌پدیای فارسی و پزشکی)، Organic Maps، کمک‌های اولیه صلیب سرخ، PocketPal AI، Ollama، مترجم آفلاین، VLC، KeePassDX، Aegis
 
 🔗 https://matrixteam.cv/free-internet-pack/
 📢 @matrixteam403

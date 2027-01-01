@@ -25,50 +25,26 @@
 - Exact size of the free daily data allowance is not stated on the official pages fetched
 - needs_card: 'no' inferred from 'no sign-up required' on the free plan
 
-## Cloudflare WARP (1.1.1.1)
+## Proton VPN (Free)
 **تأییدشده:**
-- Free app; WARP+ paid larger network; download links for App Store, Google Play, macOS, Windows, Linux — https://one.one.one.one/
-- WARP gives a Cloudflare IP that 'represents your approximate location'; WebRTC (camera/mic) traffic bypasses WARP; Windows client needs .NET Framework 4.7.2+ — https://developers.cloudflare.com/warp-client/known-issues-and-faq/
+- Free plan: 1 device, no ads, no logs, 'Unlimited and free forever', Stealth protocol included — https://protonvpn.com/free-vpn
+- Free plan: 'No credit card required', 1 device, medium VPN speed, servers in 10 countries (randomly selected); no time/speed/data limits — https://protonvpn.com/free-vpn/free-vs-paid
+- Signup needs a non-Proton recovery email; free countries: NL, JP, RO, PL, NO, CH, SG, MX, CA, US — https://protonvpn.com/support/how-to-create-free-vpn-account
+- Google Play / App Store links taken from official page — https://protonvpn.com/free-vpn
 
 **تأیید نشده / نامطمئن:**
-- needs_account: official pages fetched do not mention any sign-up; 'no' is not explicitly stated
-- needs_card: not mentioned for the free app; 'no' inferred from 'free app'
-- Whether WARP connects reliably from Iran is not stated by Cloudflare
+- Minimum OS versions not fetched.
+- Whether Proton signup/site is reachable from inside Iran not checked.
 
-## HotaruNet
+## Tor Browser
 **تأییدشده:**
-- Free, open-source GPL-3.0, zero-config, no account registration; Android 7.0–15 APKs, Windows 10/11 x64 portable ZIP, Linux .deb and .tar.gz (v2.3.52) — https://github.com/OneForAllHub/HotaruNet
-- Official website linked from repo About: https://oneforallhub.github.io/HotaruNet/
-- Windows .exe may trigger SmartScreen 'Unknown publisher' warning — https://github.com/OneForAllHub/HotaruNet
-- Releases page — https://github.com/OneForAllHub/HotaruNet/releases
+- Download page: Desktop (Windows/macOS/Linux) + Android; stable 16.0.4 — https://download.torproject.org/tor-browser-for-desktop/
+- Android on Google Play + APKs; no iOS version, Onion Browser suggested — https://download.torproject.org/tor-browser-for-android/
+- Iran guidance: GetTor bot/email, Connection Assist pick 'Iran', WebTunnel then obfs4 then Snowflake then dnstt/Orbot; bridges.torproject.org blocked in Iran — https://support.torproject.org/tor-browser/circumvention/connecting-from-censored-regions/
+- Entering bridges on desktop/Android — https://support.torproject.org/tor-browser/circumvention/using-bridges/
 
 **تأیید نشده / نامطمئن:**
-- Website text «رایگان و بدون تبلیغ» seen in search excerpt of https://oneforallhub.github.io/HotaruNet; website itself not fetched directly
-- No iOS or macOS build found on official sources
-- Who operates the servers in its node feed is not stated
-
-## Bridge
-**تأییدشده:**
-- Free, open-source (GPL-3.0), made for Iran; Windows 10/11 x64 and Android 7+; Free WARP no account; Firefox VPN needs free Mozilla account with monthly allowance; from Iran WARP usually exits in Iran; public configs from unknown operators — https://github.com/m4hdisa/Bridge-app
-- Release 1.0.0 (2026-12-25): Windows Bridge.Setup.1.0.0.exe, Linux 0.2 AppImage/.deb, Android 0.7 — https://github.com/m4hdisa/Bridge-app/releases/tag/v1.0.0
-- Official Telegram channel t.me/Bridge_solution linked from the repo
-
-**تأیید نشده / نامطمئن:**
-- IDENTITY: I could not confirm with full confidence that this is THE 'Bridge' app the user means. The best official source found is the developer's own GitHub (m4hdisa/Bridge-app + m4hdisa/Bridge-Android), which describes itself as anti-censorship 'made for Iran'. It is new (created ~Oct 2026, ~131 stars). No separate official website or app-store listing found.
-- A copy exists at github.com/atarevals/Bridge-app (a fork/mirror) — not official; do not link it
-- Bridge-Android README not fetched directly; Android 7+ taken from the Bridge-app README
-
-## Windscribe
-**تأییدشده:**
-- 10 GB/mo with email, 2 GB without; 10 free countries; no credit card; a free account (username+password) is required, email optional; Pro $9/mo or $69/yr unlimited — https://windscribe.com/features/free-vpn
-- Download page with Windows/macOS/Linux/Android/iOS tabs; Windows 10+ — https://windscribe.com/download
-- Google Play listing com.windscribe.vpn (via windscribe.com/install/mobile/android) — https://play.google.com/store/apps/details?id=com.windscribe.vpn
-- App Store listing id1129435228, iOS 15+, 'Starter: 10 GB a month on servers in 10 countries' (via windscribe.com/install/mobile/ios)
-- Desktop apps open source — https://github.com/Windscribe/Desktop-App
-
-**تأیید نشده / نامطمئن:**
-- Direct macOS and Linux file URLs not extracted (download page uses tabs); the official download page URL is given instead
-- Whether Windscribe connects from Iran is not stated; the free-vpn page only says it can 'bypass censorship'
+- Minimum OS versions not stated on the download pages.
 
 ## Orbot
 **تأییدشده:**
@@ -79,32 +55,13 @@
 - needs_account / needs_card: no sign-up or payment is mentioned anywhere; 'no' inferred
 - Speed limitation is general Tor behaviour (3-hop routing stated on torproject.org desktop page), not an Orbot-specific official statement
 
-## Snowflake (Tor)
+## Hiddify
 **تأییدشده:**
-- Snowflake embedded in Tor Browser (Desktop & Android) and Orbot (Android & iOS); browser addon is for volunteers, not for circumventing; disguises traffic as video/voice call via WebRTC — https://snowflake.torproject.org/
-- Tor Browser desktop: Windows (i686/x86_64), macOS Universal, Linux x86_64/aarch64, version 16.0.4 — https://download.torproject.org/tor-browser-for-desktop/
-- Tor Browser for Android and Tor VPN Beta (Android) download pages — https://www.torproject.org/download/
-- Orbot free, App Store link — https://orbot.app/en/download
-
-**تأیید نشده / نامطمئن:**
-- Tor Browser for Android download page (https://download.torproject.org/tor-browser-for-android/) was linked from the official site but not fetched
-- iOS access is only via Orbot (per snowflake.torproject.org); Tor Browser has no iOS build listed
-- needs_account / needs_card: nothing about sign-up or payment is mentioned; 'no' inferred
-
-## Outline
-**تأییدشده:**
-- Two products: Manager (desktop: Windows, Linux, macOS) sets up server; Client (Android, Windows, ChromeOS, iOS, macOS, Linux) connects with access key — https://getoutline.org/get-started/
-- 'Many cloud providers offer plans for $5USD a month or less'; can use own Linux infrastructure — https://getoutline.org/get-started/
-- Manager macOS download link Outline-Manager.dmg on s3 outline-releases — https://getoutline.org/get-started/
-- Client iOS App Store link id1356178125 — https://getoutline.org/get-started/
-- 'Outline is not a VPN'; access keys only from Outline Manager; 'open source and free to use' — https://getoutline.org/faq/
-- Ownership moved to Outline Foundation (non-profit) in 2026; launched 2018 by Jigsaw — https://getoutline.org/faq/
-- Google Play listing org.outline.android.client, developer 'Outline Foundation' — https://play.google.com/store/apps/details?id=org.outline.android.client
-- Same App Store app lists Mac compatibility 'Requires macOS 13.5 or later' — https://apps.apple.com/us/app/outline-app/id1356178125
-
-**تأیید نشده / نامطمئن:**
-- Client Windows/Linux and Manager Windows/Linux URLs: same official s3 outline-releases bucket and return HTTP 200, but the get-started page renders those buttons via JavaScript so the exact link text was not seen in the fetched page
-- Whether cloud providers require a card (not stated by Outline)
+- 'free, open-source and ad-free proxy and VPN client for Android, iOS, Windows, macOS and Linux', built on sing-box — https://github.com/hiddify/hiddify-app
+- Built-in free WARP and Psiphon profiles; ready rules for Iran — https://github.com/hiddify/hiddify-app
+- Store links: Google Play app.hiddify.com, App Store id6596777532, Microsoft Store 9ndgwm32bnxk; direct release files — https://github.com/hiddify/hiddify-app and https://hiddify.com/app/How-to-install-Hiddify-app/
+- Requirements: Android 7.0+, iOS 15.5+, Windows 10 1809+/11 64-bit, macOS 13+, 64-bit Linux; no Windows 7/8 — https://hiddify.com/app/How-to-install-Hiddify-app/
+- App Store not available in every country — https://hiddify.com/app/How-to-install-Hiddify-app/
 
 ## v2rayNG
 **تأییدشده:**
@@ -118,14 +75,6 @@
 - Google Play availability (not linked from the official README, so left out)
 - Official site v2rayng.2dust.link mirrors APKs but shows an older version (2.2.6) and a third-party 'Promotion' link, so not used as the download URL
 
-## Hiddify
-**تأییدشده:**
-- 'free, open-source and ad-free proxy and VPN client for Android, iOS, Windows, macOS and Linux', built on sing-box — https://github.com/hiddify/hiddify-app
-- Built-in free WARP and Psiphon profiles; ready rules for Iran — https://github.com/hiddify/hiddify-app
-- Store links: Google Play app.hiddify.com, App Store id6596777532, Microsoft Store 9ndgwm32bnxk; direct release files — https://github.com/hiddify/hiddify-app and https://hiddify.com/app/How-to-install-Hiddify-app/
-- Requirements: Android 7.0+, iOS 15.5+, Windows 10 1809+/11 64-bit, macOS 13+, 64-bit Linux; no Windows 7/8 — https://hiddify.com/app/How-to-install-Hiddify-app/
-- App Store not available in every country — https://hiddify.com/app/How-to-install-Hiddify-app/
-
 ## Streisand
 **تأییدشده:**
 - Price 'Free'; developer ARCADIA ODYSSEY INC. — https://apps.apple.com/us/app/streisand/id6450534064
@@ -138,90 +87,6 @@
 - Availability in the Iranian App Store region (not stated on listing)
 - Developer website streisand.pages.dev not checked; streisandapp.com seen in search but not confirmed as official, so the App Store listing is used as official_site
 
-## AmneziaVPN
-**تأییدشده:**
-- Amnezia Free: $0/month, access to Instagram, Facebook, X etc. 'but no YouTube', 'Speed limited up to 8 Mbps', 'No location selection' — https://amnezia.org/en
-- 'Is AmneziaVPN a free app? Yes, the app itself is completely free'; Premium paid; Self-hosted needs a VPS — https://amnezia.org/en
-- Amnezia Premium 'from $3.50/month' — https://amnezia.org/en
-- Amnezia Free: 'Completely free', 'No registration required', 'Ad-free'; only specific websites go through VPN — https://amnezia.org/en/free
-- Download page lists Windows, macOS, iOS, Android, Linux, GitHub; links Google Play org.amnezia.vpn and App Store id1600529900 — https://amnezia.org/en/downloads
-- GitHub releases latest 5.1.1.10 include windows_x64.exe, macos_x64.pkg, linux_x64.run, Android APKs — https://github.com/amnezia-vpn/amnezia-client/releases/tag/5.1.1.10
-- Security audits by 7ASecurity in 2022, 2024, 2025 (as stated by Amnezia) — https://amnezia.org/en
-
-**تأیید نشده / نامطمئن:**
-- Whether Amnezia Free currently covers Iran specifically (site says 'specific websites in your region' and asks users to write if their region is missing)
-- Direct per-OS installer URLs on amnezia.org (buttons are script-rendered); GitHub releases page used instead
-- macOS GitHub build is labeled x64; Apple Silicon support not confirmed
-
-## Tor Browser
-**تأییدشده:**
-- Download page: Desktop (Windows/macOS/Linux) + Android; stable 16.0.4 — https://download.torproject.org/tor-browser-for-desktop/
-- Android on Google Play + APKs; no iOS version, Onion Browser suggested — https://download.torproject.org/tor-browser-for-android/
-- Iran guidance: GetTor bot/email, Connection Assist pick 'Iran', WebTunnel then obfs4 then Snowflake then dnstt/Orbot; bridges.torproject.org blocked in Iran — https://support.torproject.org/tor-browser/circumvention/connecting-from-censored-regions/
-- Entering bridges on desktop/Android — https://support.torproject.org/tor-browser/circumvention/using-bridges/
-
-**تأیید نشده / نامطمئن:**
-- Minimum OS versions not stated on the download pages.
-
-## Proton VPN (Free)
-**تأییدشده:**
-- Free plan: 1 device, no ads, no logs, 'Unlimited and free forever', Stealth protocol included — https://protonvpn.com/free-vpn
-- Free plan: 'No credit card required', 1 device, medium VPN speed, servers in 10 countries (randomly selected); no time/speed/data limits — https://protonvpn.com/free-vpn/free-vs-paid
-- Signup needs a non-Proton recovery email; free countries: NL, JP, RO, PL, NO, CH, SG, MX, CA, US — https://protonvpn.com/support/how-to-create-free-vpn-account
-- Google Play / App Store links taken from official page — https://protonvpn.com/free-vpn
-
-**تأیید نشده / نامطمئن:**
-- Minimum OS versions not fetched.
-- Whether Proton signup/site is reachable from inside Iran not checked.
-
-## Oblivion
-**تأییدشده:**
-- Latest release v8, 2026-09-08, asset oblivion-v8-signed.apk only — https://github.com/bepass-org/oblivion/releases/tag/v8
-- README: 'Unofficial Warp Client', download from Releases, launch and hit the switch; Android runs as VPN, no root; Persian & English; Gool, Psiphon/Tor options — https://github.com/bepass-org/oblivion
-- minSdk = 24 — https://github.com/bepass-org/oblivion/blob/main/android/app/build.gradle.kts
-
-**تأیید نشده / نامطمئن:**
-- README mentions Windows/Linux builds, but the latest release has only the Android APK, so desktop is not listed.
-
-## Karing
-**تأییدشده:**
-- Free on all platforms; quickstart steps; system requirements iOS>=15, macOS>=12, Android>=8, Windows>=10 — https://karing.app/en/quickstart
-- Latest release v1.2.29.3212 (2026-12-24) with Android APK, Windows exe/zip, macOS dmg/pkg, Linux AppImage/deb/rpm — https://github.com/KaringX/karing/releases/tag/v1.2.29.3212
-- App Store: Free, iOS 15+, macOS 12+, tvOS 17+ — https://apps.apple.com/us/app/karing/id6472431552
-
-**تأیید نشده / نامطمئن:**
-- App Store listing says 'Contains Advertising' while the 1.2.14 changelog says 'Removed Google ads' — current ad status unclear.
-- GitHub README and docs contain promotions/referral links for paid providers; not included here.
-
-## Clash Verge Rev
-**تأییدشده:**
-- Latest release v2.6.0 (2026-12-15) with Windows setup exe, macOS dmg, Linux deb/rpm — https://github.com/clash-verge-rev/clash-verge-rev/releases/tag/v2.6.0
-- Supports Windows (x64/x86), Linux (x64/arm64), macOS 11+; GUI built on Tauri, Mihomo core — https://github.com/clash-verge-rev/clash-verge-rev
-- Quickstart: import subscription, pick node & mode, enable system proxy or Tun — https://www.clashverge.dev/guide/quickstart.html
-
-**تأیید نشده / نامطمئن:**
-- Minimum Windows version not stated.
-- Official README/docs carry paid-provider promotions with referral links; not included.
-
-## sing-box (SFA / SFI / SFM)
-**تأییدشده:**
-- Official graphical clients: Android, iOS/macOS/tvOS, Windows, Linux — https://sing-box.sagernet.org/en/docs/clients/
-- SFA: Android 5.0+, Play Store / GitHub Releases / F-Droid — https://sing-box.sagernet.org/en/docs/clients/android/
-- SFI/SFM: iOS 15+/macOS 13+, App Store link; needs Apple account outside mainland China; macOS standalone via GitHub/Homebrew — https://sing-box.sagernet.org/en/docs/clients/apple/
-- Desktop: Windows 10 2004+ and Linux, GitHub Releases — https://sing-box.sagernet.org/en/docs/clients/desktop/
-- Latest release v1.14.13 (2026-12-31) includes SFA apk, SFM pkg, SFW exe, SFL deb/rpm — https://github.com/SagerNet/sing-box/releases/tag/v1.14.13
-
-**تأیید نشده / نامطمئن:**
-- Exact in-app button names (Profiles/Dashboard) taken from general app layout, not from a fetched step-by-step official guide.
-
-## V2Box
-**تأییدشده:**
-- Free, iPhone/iPad/Mac, requires iOS 15.0+ / macOS 12.0+, 'Contains Advertising', 'no need to log in and register', supports custom servers (vless/vmess/trojan/hysteria2/SSH/WireGuard…), Persian UI, latest 10.2.1 (2026-11-30), seller techlaim — https://apps.apple.com/us/app/v2box-v2ray-client/id6446814690
-
-**تأیید نشده / نامطمئن:**
-- No official website/docs with setup steps fetched; setup steps are generic for the app's import flow, not from official docs.
-- Developer website hexasoftware.dev not fetched.
-
 ## MahsaNG
 **تأییدشده:**
 - README: v2rayNG client 'aimed to provide free vpn for everyone'; donated configs redistributed; parts of source closed — https://github.com/GFW-knocker/MahsaNG
@@ -232,16 +97,6 @@
 **تأیید نشده / نامطمئن:**
 - Exact button names in setup steps not taken from an official guide.
 - Whether ads are shown in the app not confirmed (README mentions an ads service for providers).
-
-## Throne (جانشین NekoRay)
-**تأییدشده:**
-- Latest release 1.5.1 (2027-01-01) with Windows installer/zip, macOS zip, Linux deb/rpm/zip — https://github.com/throneproj/Throne/releases/tag/1.5.1
-- Qt desktop client powered by sing-box; system proxy or Tun; macOS unsigned needs xattr quarantine removal — https://github.com/throneproj/Throne
-- Install requirements: Windows 7 SP1+, macOS 11+, glibc 2.28+ — https://throneproj.github.io/get_started/installation/
-
-**تأیید نشده / نامطمئن:**
-- Docs mention an Android install page; not verified, so Android not listed.
-- In-app menu names for adding a subscription not fetched from the quick-start page.
 
 ## Briar
 **تأییدشده:**
@@ -431,4 +286,250 @@
 
 **تأیید نشده / نامطمئن:**
 - Minimum OS not checked. Prices shown were during a Christmas sale ending Jan 1 23:59 UTC.
+
+## Kolibri
+**تأییدشده:**
+- Version 0.19.5 released July 14, 2026; supported languages include Farsi; Windows (Vista–11), Debian/Ubuntu, Raspberry Pi, macOS, Python — https://learningequality.org/download/
+- Android app: Android 8.0+, app ~200MB, download from Google Play; Learn-only devices can get resources from other Kolibris on the local network — https://kolibri.readthedocs.io/en/latest/install/android.html
+- MIT license; Android app data stays on device unless you sync — https://learningequality.org/download/
+- Release v0.19.5 includes universal APK, exe, dmg, deb — https://github.com/learningequality/kolibri/releases/latest
+- Public Studio channel list has no Persian-language channel; a few multilingual channels list 'fa' among included languages (e.g. Global Digital Library, Blockly Games, African Storybook) — https://studio.learningequality.org/api/public/v1/channels
+
+**تأیید نشده / نامطمئن:**
+- Amount/quality of Persian material inside the multilingual channels.
+
+## First Aid – IFRC (کمک‌های اولیه صلیب سرخ/هلال احمر)
+**تأییدشده:**
+- Official IFRC app; 'Preloaded content means you have access to all information at any time, even without a cellular or WiFi connection'; Free; updated Sep 8, 2026 — https://play.google.com/store/apps/details?id=com.cube.gdpc.fa
+- App Store: version 4.2.5 (2026-10-20), languages include Persian, requires iOS 26.0 or later, free — https://apps.apple.com/us/app/first-aid-ifrc/id1312876691
+- Developer website is the IFRC Global First Aid Reference Centre — https://play.google.com/store/apps/details?id=com.cube.gdpc.fa
+
+**تأیید نشده / نامطمئن:**
+- Whether an account is ever required (none mentioned in official listings; set false).
+- Iran-specific localized content by the Iranian Red Crescent reported by third parties, not confirmed on an official IFRC/IRCS page.
+- Whether content for a chosen country/language downloads on first selection or is fully bundled.
+
+## Kiwix – محتوای فارسی بیشتر (غیر از ویکی‌پدیا)
+**تأییدشده:**
+- library.kiwix.org catalog: 309 entries with language 'fas' (280 TED) — https://library.kiwix.org/catalog/v2/entries?lang=fas&count=400
+- Persian ZIM names/sizes/dates as listed in zim_list (medicine 2026-10, wikibooks/wikisource/wikiquote/wiktionary 2026-10, wikivoyage 2026-12, phet 2026-11, gutenberg 2026-11, top 2026-07) — https://library.kiwix.org/catalog/v2/entries?lang=fas&count=400
+- Kiwix Android release 4.1.0 on 2026-12-25 — https://github.com/kiwix/kiwix-android/releases/latest
+- Direct download.kiwix.org URLs checked with HTTP HEAD (200) on 2027-01-01 — https://download.kiwix.org/zim/
+
+**تأیید نشده / نامطمئن:**
+- Sizes rounded from catalog 'length' (bytes/1e6).
+
+## Google Translate (offline language packs)
+**تأییدشده:**
+- Languages can be downloaded and translated without internet; if no Download button appears the language can't be downloaded — https://support.google.com/translate/answer/6142473?hl=en
+- Play listing: Offline translation in 59 languages; Persian is among 108 supported (online) languages — https://play.google.com/store/apps/details?id=com.google.android.apps.translate&hl=en
+- Official about page: 'No internet? No problem. Download a language' + store links — https://translate.google.com/intl/en/about/languages/
+
+**تأیید نشده / نامطمئن:**
+- Whether Persian is one of the 59 offline languages (Google's pages fetched don't list the 59); must check the Download button in-app
+- Exact language-pack sizes
+
+## Microsoft Translator (offline language packs)
+**تأییدشده:**
+- Android: menu ⋮ → Offline Languages → download; text translation works offline — https://www.microsoft.com/en-us/translator/help/android
+- Persian: Text=Yes, Speech=no, TTS=Yes (no offline column on current table) — https://www.microsoft.com/en-us/translator/languages/
+- Play listing: translate text/speech/images in 100+ languages for free; updated Jun 29, 2026 — https://play.google.com/store/apps/details?id=com.microsoft.translator&hl=en
+- Official store links (Play, iTunes id1018949559) — https://www.microsoft.com/en-us/translator/apps/
+
+**تأیید نشده / نامطمئن:**
+- Persian offline pack currently available (only an April 2016 Microsoft blog lists Persian as offline: https://www.microsoft.com/en-us/translator/blog/2016/04/07/microsoft-translator-now-offers-the-most-comprehensive-translation-solution-for-the-ios-ecosystem/)
+- Offline on iOS for Persian
+- Pack sizes
+
+## PocketPal AI
+**تأییدشده:**
+- Runs entirely on phone; no account, no cloud, no internet required after downloading a model; free & open source (MIT); optional PocketPal Plus — https://raw.githubusercontent.com/a-ghorbani/pocketpal-ai/main/README.md
+- Latest release v1.25.1 published 2026-12-02, APK 304,898,776 bytes — https://api.github.com/repos/a-ghorbani/pocketpal-ai/releases/latest
+- App Store / Google Play links — https://raw.githubusercontent.com/a-ghorbani/pocketpal-ai/main/README.md
+
+**تأیید نشده / نامطمئن:**
+- Quality of Persian answers (model-dependent)
+- Minimum Android/iOS version
+
+## Google AI Edge Gallery
+**تأییدشده:**
+- Fully offline on-device inference; Android 12+ / iOS 17+; Play, App Store, macOS DMG; APK for users without Google Play — https://raw.githubusercontent.com/google-ai-edge/gallery/main/README.md
+- Latest release 1.0.25 published 2026-12-17; ai_edge_gallery_app.apk 101,804,156 bytes — https://api.github.com/repos/google-ai-edge/gallery/releases/latest
+- License Apache 2.0; experimental Beta — https://raw.githubusercontent.com/google-ai-edge/gallery/main/README.md
+
+**تأیید نشده / نامطمئن:**
+- Persian answer quality
+- Whether Hugging Face model downloads need a login for every model (README only says HF integration)
+
+## Ollama
+**تأییدشده:**
+- Windows 10 22H2 or newer; ≥4GB for binaries; models tens to hundreds of GB — https://docs.ollama.com/windows
+- macOS Sonoma (v14) or newer — https://docs.ollama.com/macos
+- Latest release v0.40.26 published 2026-12-24; OllamaSetup.exe 2,109,369,192 bytes; Ollama.dmg 243,099,469 bytes — https://api.github.com/repos/ollama/ollama/releases/latest
+- Local vs cloud models; cloud models need usage credits or paid plan; Linux install via curl install.sh — https://ollama.com/download
+- gemma3:1b = 806MB — https://ollama.com/library/gemma3/tags
+
+## LM Studio
+**تأییدشده:**
+- Supports macOS (Apple Silicon, 14.0+), Windows x64/ARM (AVX2), Linux x64/ARM64 AppImage Ubuntu 20.04+; 16GB RAM recommended; can operate entirely offline after getting model files — https://lmstudio.ai/docs/app/system-requirements
+- Windows version 0.4.32; 'Available under the terms of use' — https://lmstudio.ai/download
+
+**تأیید نشده / نامطمئن:**
+- Direct macOS/Linux file URLs (download page served Windows link only); use https://lmstudio.ai/download
+- Explicit 'free' wording
+- Whether Bionic (new agent app) needs an account for local use
+
+## Jan
+**تأییدشده:**
+- Jan v0.8.8 published 2026-10-28; assets Jan_0.8.8_x64-setup.exe 571,697,752 B, universal.dmg 115,908,917 B, amd64.AppImage 712,755,704 B; local models don't run on Intel Macs; fix for non-English Windows usernames — https://api.github.com/repos/janhq/jan/releases/latest
+- 'Free & Open source'; run open models locally or connect to cloud models — https://www.jan.ai/
+
+**تأیید نشده / نامطمئن:**
+- Minimum OS versions
+
+## OCR – Character Recognizer (Tesseract)
+**تأییدشده:**
+- Offline on-device OCR, 120+ languages, Tesseract 5 — https://raw.githubusercontent.com/SubhamTyagi/android-ocr/master/README.md
+- Release v6.1 published 2026-08-06; universal APK 34,953,844 B; SDK 21/22 support ended — https://api.github.com/repos/SubhamTyagi/android-ocr/releases/latest
+- Tesseract language code fas = Persian — https://tesseract-ocr.github.io/tessdoc/Data-Files-in-different-versions.html
+- fas.traineddata (best) = 3,325,955 bytes — https://api.github.com/repos/tesseract-ocr/tessdata_best/contents/fas.traineddata
+
+**تأیید نشده / نامطمئن:**
+- Exact min Android version (inferred 6.0 from SDK 21/22 drop)
+- Persian accuracy in this app
+
+## Aard 2 (offline Wikipedia/dictionary reader)
+**تأییدشده:**
+- Release 0.62 published 2026-12-17; APK 8,878,239 bytes; fixed startup crash on Android 7 — https://api.github.com/repos/itkach/aard2-android/releases/latest
+- Dictionary list pages (official wiki); RWTH Aachen FTP as a source — https://github.com/itkach/slob/wiki/Dictionaries
+- Persian Wikipedia slob listed (fawiki) — https://github.com/itkach/slob/wiki/Wikipedia
+- fawiki-20261201.slob = 1.8G, dated 2026-12-21 — http://ftp.halifax.rwth-aachen.de/aarddict/fawiki/fawiki20261201-slob/
+- No Persian entry in official Wiktionary list — https://github.com/itkach/slob/wiki/Wiktionary-and-Wikibooks
+
+**تأیید نشده / نامطمئن:**
+- Min Android version
+
+## VLC media player
+**تأییدشده:**
+- Free and open source, plays most multimedia files, no spyware/ads/tracking; v3.0.24 — https://www.videolan.org/vlc/
+- Official downloads incl. Android (Play), iOS, Windows, macOS, Linux — https://www.videolan.org/vlc/
+- iOS App Store link id650377962 from official page — https://www.videolan.org/vlc/download-ios.html
+- Persian translation file exists in official VLC source — https://github.com/videolan/vlc/blob/master/po/fa.po
+- Android app has values-fa (Persian) resources — https://github.com/videolan/vlc-android
+- On F-Droid as org.videolan.vlc — https://f-droid.org/packages/org.videolan.vlc/
+
+**تأیید نشده / نامطمئن:**
+- Download URL pinned to 3.0.24; newer versions will replace it — use the main page link if it breaks.
+
+## KeePassDX
+**تأییدشده:**
+- Local password manager for Android, KeePass .kdbx format, open source GPL3, no ads, main features free — https://github.com/Kunzisoft/KeePassDX
+- Download sources: Google Play (free), F-Droid (libre, recommended), GitHub releases — https://github.com/Kunzisoft/KeePassDX
+- Latest release 4.6.3 on 2026-12-24 — https://github.com/Kunzisoft/KeePassDX/releases/latest
+- Persian resources (values-fa) in app — https://github.com/Kunzisoft/KeePassDX/tree/master/app/src/main/res
+
+**تأیید نشده / نامطمئن:**
+- Translation completeness of Persian UI not checked.
+
+## KeePassXC
+**تأییدشده:**
+- 'No clouds. No 3rd parties.' Version 2.8.0; Windows 10/11 (requires MSVC Redistributable), macOS 12+, Linux AppImage/Flatpak — https://keepassxc.org/download/
+- Legacy installer for Windows 7/8 no longer supported after 2.7.12 — https://keepassxc.org/download/
+- Release 2.8.0 published 2026-10-21 — https://github.com/keepassxreboot/keepassxc/releases/latest
+- No Persian (fa) file in official translations folder — https://github.com/keepassxreboot/keepassxc/tree/develop/share/translations
+
+## Aegis Authenticator
+**تأییدشده:**
+- Free, secure, open source 2FA app for Android; Play Store and F-Droid — https://getaegis.app/
+- Encrypted vault (AES-256-GCM), HOTP/TOTP, import from Google Authenticator/Authy/2FAS etc., encrypted export & automatic backups — https://github.com/beemdevelopment/Aegis
+- Latest release v3.4.3 on 2026-09-06 — https://github.com/beemdevelopment/Aegis/releases/latest
+- Persian resources values-fa-rIR — https://github.com/beemdevelopment/Aegis/tree/master/app/src/main/res
+- minSdkVersion 23 — https://github.com/beemdevelopment/Aegis/blob/master/app/build.gradle
+
+**تأیید نشده / نامطمئن:**
+- 'Works completely offline' appears on the official site only as a quoted user review; offline operation follows from TOTP design and local vault.
+
+## 2FAS Auth
+**تأییدشده:**
+- 'It's 100% free and works offline'; '100% anonymous and doesn't require an account'; supports 19 languages; sync via export files, iCloud or Google Drive — https://2fas.com/auth/
+- Play (com.twofasapp) and App Store (id1217793794) links from official page — https://2fas.com/auth/
+- Android release 6.1.0 on 2026-10-19; iOS release on 2026-12-13 — https://github.com/twofas/2fas-android/releases/latest , https://github.com/twofas/2fas-ios/releases/latest
+
+**تأیید نشده / نامطمئن:**
+- Whether Persian is among the 19 languages.
+- Min OS versions not stated on official page.
+
+## Ente Auth
+**تأییدشده:**
+- 'Offline mode — Use without an account' / 'Use without backups'; available on App Store, Play, F-Droid, Web, macOS, Linux, Windows; AGPL-3.0 — https://ente.io/auth/
+- Auth release auth-v4.4.27 on 2026-11-19 with exe/AppImage/deb/rpm/apk/dmg — https://github.com/ente/ente/releases
+- ente.com/download/auth/exe redirects to GitHub asset ente-auth-v4.4.27-installer.exe (GET checked 2027-01-01) — https://ente.com/download/auth/exe
+
+**تأیید نشده / نامطمئن:**
+- Persian UI not checked.
+- Min OS not stated.
+
+## Syncthing (+ Syncthing-Fork برای اندروید)
+**تأییدشده:**
+- Official downloads: v2.2.0 base binaries; Windows Setup, SyncTrayzor, syncthing-macos integrations — https://syncthing.net/downloads/
+- Official syncthing-android is discontinued ('last release ... December 2024 ... repo will be archived'); repo archived — https://github.com/syncthing/syncthing-android
+- Syncthing community contributions page lists Android: Syncthing-Fork (github.com/researchxxl/syncthing-android) and BasicSync — https://docs.syncthing.net/users/contrib.html
+- Syncthing-Fork release v2.2.0.2 on 2026-12-15; on F-Droid as com.github.catfriend1.syncthingfork — https://github.com/researchxxl/syncthing-android
+- Local discovery uses LAN broadcast; router must allow broad-/multicasts; sync port 22000 — https://docs.syncthing.net/users/firewall.html , https://docs.syncthing.net/specs/localdisco-v4.html
+- Syncthing-Fork has no values-fa resources — https://github.com/researchxxl/syncthing-android/tree/main/app/src/main/res
+
+**تأیید نشده / نامطمئن:**
+- Syncthing docs list Syncthing-Fork as a community contribution, not an 'official' app; no wording of an official endorsement beyond that listing.
+- iOS: docs list Synctrain (App Store) as community app; not included here.
+
+## Fossify File Manager
+**تأییدشده:**
+- Fossify: no ads, no tracking, open source; File Manager 'Browse folders, manage archives, organize storage'; Google Play and F-Droid — https://www.fossify.org/
+- 'No internet access required – your files stay private'; compression, root/SD/USB — https://github.com/FossifyOrg/File-Manager
+- Release 1.6.5 on 2026-11-21 — https://github.com/FossifyOrg/File-Manager/releases/latest
+- Persian resources values-fa — https://github.com/FossifyOrg/File-Manager/tree/main/app/src/main/res
+
+## Fossify Notes
+**تأییدشده:**
+- 'operates offline without internet permission', ad-free, auto-save, widget — https://github.com/FossifyOrg/Notes
+- Release 1.7.0 on 2026-01-30 (within 18 months) — https://github.com/FossifyOrg/Notes/releases
+- Play org.fossify.notes and F-Droid links from official site — https://www.fossify.org/apps/notes/
+- Persian resources values-fa — https://github.com/FossifyOrg/Notes/tree/main/app/src/main/res
+
+## Binary Eye
+**تأییدشده:**
+- Free, no ads, open source barcode scanner; can also generate barcodes; uses ZXing-C++ — https://github.com/markusfisch/BinaryEye
+- Release 2.0.0 on 2026-12-30 — https://github.com/markusfisch/BinaryEye/releases/latest
+- minSdk 21 — https://github.com/markusfisch/BinaryEye/blob/master/app/build.gradle
+- Persian resources values-fa — https://github.com/markusfisch/BinaryEye/tree/master/app/src/main/res
+
+**تأیید نشده / نامطمئن:**
+- Play/F-Droid package pages exist (HTTP 200) for de.markusfisch.android.binaryeye; listing text not read.
+
+## Obsidian
+**تأییدشده:**
+- 'Free without limits. No sign-up required.'; Sync $4/mo and Publish $8/mo optional; commercial license not required — https://obsidian.md/pricing
+- 'data is stored locally on your device'; no telemetry — https://obsidian.md/pricing
+- Downloads v1.16.2 for iOS, Android (Play + APK), Windows, Mac, Linux — https://obsidian.md/download
+- Persian translation file fa.txt in official translations repo — https://github.com/obsidianmd/obsidian-translations/tree/master/translations
+
+**تأیید نشده / نامطمئن:**
+- Versioned download URLs will change; use https://obsidian.md/download if they break.
+
+## KOReader
+**تأییدشده:**
+- Document viewer; EPUB, PDF, DjVu, CBZ, FB2, TXT, HTML, RTF, CHM, DOC, MOBI; Kindle, Kobo, PocketBook, Android, desktop Linux — https://koreader.rocks/
+- Release v2026.07.1 on 2026-08-01 with Android APKs (arm/arm64/x86), Linux AppImage/deb, e-reader zips — https://github.com/koreader/koreader/releases/latest
+- F-Droid package org.koreader.launcher.fdroid — https://f-droid.org/packages/org.koreader.launcher.fdroid/
+- Persian 'fa' folder in official translations repo — https://github.com/koreader/koreader-translations
+
+**تأیید نشده / نامطمئن:**
+- RTL/Persian book rendering quality.
+
+## Material Files
+**تأییدشده:**
+- Open source Material Design file manager for Android 5.0+; archive support; FTP/SFTP/SMB/WebDAV — https://github.com/zhanghai/MaterialFiles
+- Play, F-Droid and GitHub APK links — https://github.com/zhanghai/MaterialFiles
+- Release v1.7.5 on 2026-09-20 — https://github.com/zhanghai/MaterialFiles/releases/latest
+- Persian resources values-fa — https://github.com/zhanghai/MaterialFiles/tree/master/app/src/main/res
 
