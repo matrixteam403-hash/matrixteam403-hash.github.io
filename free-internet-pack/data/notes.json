@@ -1,0 +1,30 @@
+{
+ "bridges": {
+  "id": "tor-bridges",
+  "title_fa": "گرفتن پل (Bridge) تور — روش‌های رسمی",
+  "steps_fa": [
+   "اول داخل Tor Browser دکمه Connect را بزنید؛ اگر وصل نشد در Connection Assist کشور «Iran» را انتخاب کنید تا خودش پل یا Snowflake را امتحان کند.",
+   "ربات تلگرام ‎@GetBridgesBot‎: «Start» یا ‎/start‎ بزنید، بعد ‎/webtunnel‎ (اول این را امتحان کنید) یا ‎/obfs4‎ را بفرستید و آدرس‌ها را کپی کنید.",
+   "ایمیل: از یک آدرس Gmail یا Riseup به bridges@torproject.org ایمیل بزنید و پل‌ها را کپی کنید.",
+   "اگر تلگرام باز نمی‌شود: به frontdesk@torproject.org با موضوع «private bridge ir» ایمیل بزنید تا تیم پشتیبانی (فارسی‌زبان) پل بفرستد.",
+   "سایت bridges.torproject.org هم روش رسمی است، اما خود تور می‌گوید این سایت در ایران مسدود است.",
+   "واردکردن پل — دسکتاپ: ☰ > Settings > Connection > «Enter bridge addresses you already know»، هر پل در یک خط. اندروید: Settings > Connection > Config Bridge > Use a Bridge > «Provide a Bridge I know».",
+   "ترتیب پیشنهادی تور برای ایران: اتصال مستقیم ← Connection Assist ← WebTunnel ← obfs4 ← Snowflake ← dnstt با Orbot."
+  ],
+  "sources": [
+   "https://support.torproject.org/tor-browser/circumvention/getting-bridges/",
+   "https://support.torproject.org/tor-browser/circumvention/connecting-from-censored-regions/",
+   "https://support.torproject.org/tor-browser/circumvention/using-bridges/",
+   "https://t.me/GetBridgesBot"
+  ],
+  "verified": [
+   "Four official methods: Moat (in browser), bridges website, Telegram @GetBridgesBot (/obfs4, /webtunnel), email bridges@torproject.org from Gmail or Riseup — https://support.torproject.org/tor-browser/circumvention/getting-bridges/",
+   "Iran: bridges.torproject.org is blocked in Iran; email frontdesk@torproject.org with 'private bridge ir'; Farsi-speaking support; WebTunnel not in built-in menu, must be requested — https://support.torproject.org/tor-browser/circumvention/connecting-from-censored-regions/"
+  ]
+ },
+ "conduit": {
+  "name": "Conduit (Psiphon)",
+  "site": "https://conduit.psiphon.ca",
+  "desc": "برنامه Psiphon برای کسانی که اینترنت آزاد دارند تا بخشی از اینترنتشان را با کاربران سایفون در کشورهای سانسورشده شریک شوند."
+ }
+}

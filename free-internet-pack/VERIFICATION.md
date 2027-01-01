@@ -1,6 +1,6 @@
 # گزارش بررسی (Verification)
 
-تاریخ بررسی: ۱۰ دی ۱۴۰۵ (۲۰۲۶-۱۲-۳۱). هر مورد از صفحهٔ رسمی باز و خوانده شد.
+تاریخ بررسی: ۱۰ و ۱۱ دی ۱۴۰۵ (۲۰۲۶-۱۲-۳۱ و ۲۰۲۷-۰۱-۰۱). هر مورد از صفحهٔ رسمی باز و خوانده شد.
 
 ## Psiphon
 **تأییدشده:**
@@ -153,6 +153,96 @@
 - Direct per-OS installer URLs on amnezia.org (buttons are script-rendered); GitHub releases page used instead
 - macOS GitHub build is labeled x64; Apple Silicon support not confirmed
 
+## Tor Browser
+**تأییدشده:**
+- Download page: Desktop (Windows/macOS/Linux) + Android; stable 16.0.4 — https://download.torproject.org/tor-browser-for-desktop/
+- Android on Google Play + APKs; no iOS version, Onion Browser suggested — https://download.torproject.org/tor-browser-for-android/
+- Iran guidance: GetTor bot/email, Connection Assist pick 'Iran', WebTunnel then obfs4 then Snowflake then dnstt/Orbot; bridges.torproject.org blocked in Iran — https://support.torproject.org/tor-browser/circumvention/connecting-from-censored-regions/
+- Entering bridges on desktop/Android — https://support.torproject.org/tor-browser/circumvention/using-bridges/
+
+**تأیید نشده / نامطمئن:**
+- Minimum OS versions not stated on the download pages.
+
+## Proton VPN (Free)
+**تأییدشده:**
+- Free plan: 1 device, no ads, no logs, 'Unlimited and free forever', Stealth protocol included — https://protonvpn.com/free-vpn
+- Free plan: 'No credit card required', 1 device, medium VPN speed, servers in 10 countries (randomly selected); no time/speed/data limits — https://protonvpn.com/free-vpn/free-vs-paid
+- Signup needs a non-Proton recovery email; free countries: NL, JP, RO, PL, NO, CH, SG, MX, CA, US — https://protonvpn.com/support/how-to-create-free-vpn-account
+- Google Play / App Store links taken from official page — https://protonvpn.com/free-vpn
+
+**تأیید نشده / نامطمئن:**
+- Minimum OS versions not fetched.
+- Whether Proton signup/site is reachable from inside Iran not checked.
+
+## Oblivion
+**تأییدشده:**
+- Latest release v8, 2026-09-08, asset oblivion-v8-signed.apk only — https://github.com/bepass-org/oblivion/releases/tag/v8
+- README: 'Unofficial Warp Client', download from Releases, launch and hit the switch; Android runs as VPN, no root; Persian & English; Gool, Psiphon/Tor options — https://github.com/bepass-org/oblivion
+- minSdk = 24 — https://github.com/bepass-org/oblivion/blob/main/android/app/build.gradle.kts
+
+**تأیید نشده / نامطمئن:**
+- README mentions Windows/Linux builds, but the latest release has only the Android APK, so desktop is not listed.
+
+## Karing
+**تأییدشده:**
+- Free on all platforms; quickstart steps; system requirements iOS>=15, macOS>=12, Android>=8, Windows>=10 — https://karing.app/en/quickstart
+- Latest release v1.2.29.3212 (2026-12-24) with Android APK, Windows exe/zip, macOS dmg/pkg, Linux AppImage/deb/rpm — https://github.com/KaringX/karing/releases/tag/v1.2.29.3212
+- App Store: Free, iOS 15+, macOS 12+, tvOS 17+ — https://apps.apple.com/us/app/karing/id6472431552
+
+**تأیید نشده / نامطمئن:**
+- App Store listing says 'Contains Advertising' while the 1.2.14 changelog says 'Removed Google ads' — current ad status unclear.
+- GitHub README and docs contain promotions/referral links for paid providers; not included here.
+
+## Clash Verge Rev
+**تأییدشده:**
+- Latest release v2.6.0 (2026-12-15) with Windows setup exe, macOS dmg, Linux deb/rpm — https://github.com/clash-verge-rev/clash-verge-rev/releases/tag/v2.6.0
+- Supports Windows (x64/x86), Linux (x64/arm64), macOS 11+; GUI built on Tauri, Mihomo core — https://github.com/clash-verge-rev/clash-verge-rev
+- Quickstart: import subscription, pick node & mode, enable system proxy or Tun — https://www.clashverge.dev/guide/quickstart.html
+
+**تأیید نشده / نامطمئن:**
+- Minimum Windows version not stated.
+- Official README/docs carry paid-provider promotions with referral links; not included.
+
+## sing-box (SFA / SFI / SFM)
+**تأییدشده:**
+- Official graphical clients: Android, iOS/macOS/tvOS, Windows, Linux — https://sing-box.sagernet.org/en/docs/clients/
+- SFA: Android 5.0+, Play Store / GitHub Releases / F-Droid — https://sing-box.sagernet.org/en/docs/clients/android/
+- SFI/SFM: iOS 15+/macOS 13+, App Store link; needs Apple account outside mainland China; macOS standalone via GitHub/Homebrew — https://sing-box.sagernet.org/en/docs/clients/apple/
+- Desktop: Windows 10 2004+ and Linux, GitHub Releases — https://sing-box.sagernet.org/en/docs/clients/desktop/
+- Latest release v1.14.13 (2026-12-31) includes SFA apk, SFM pkg, SFW exe, SFL deb/rpm — https://github.com/SagerNet/sing-box/releases/tag/v1.14.13
+
+**تأیید نشده / نامطمئن:**
+- Exact in-app button names (Profiles/Dashboard) taken from general app layout, not from a fetched step-by-step official guide.
+
+## V2Box
+**تأییدشده:**
+- Free, iPhone/iPad/Mac, requires iOS 15.0+ / macOS 12.0+, 'Contains Advertising', 'no need to log in and register', supports custom servers (vless/vmess/trojan/hysteria2/SSH/WireGuard…), Persian UI, latest 10.2.1 (2026-11-30), seller techlaim — https://apps.apple.com/us/app/v2box-v2ray-client/id6446814690
+
+**تأیید نشده / نامطمئن:**
+- No official website/docs with setup steps fetched; setup steps are generic for the app's import flow, not from official docs.
+- Developer website hexasoftware.dev not fetched.
+
+## MahsaNG
+**تأییدشده:**
+- README: v2rayNG client 'aimed to provide free vpn for everyone'; donated configs redistributed; parts of source closed — https://github.com/GFW-knocker/MahsaNG
+- Latest release v19 (2026-11-29) with arm64/armv7/universal/x86 APKs — https://github.com/GFW-knocker/MahsaNG/releases/tag/v19-(1405-9-7)
+- Google Play listing by Holistic Resilience, 5M+ downloads, updated 2026-11-30, uses third-party configs donated via Mahsa Server — https://play.google.com/store/apps/details?id=com.MahsaNet.MahsaNG
+- minSdkVersion 21 — https://github.com/GFW-knocker/MahsaNG/blob/master/V2rayNG/app/build.gradle
+
+**تأیید نشده / نامطمئن:**
+- Exact button names in setup steps not taken from an official guide.
+- Whether ads are shown in the app not confirmed (README mentions an ads service for providers).
+
+## Throne (جانشین NekoRay)
+**تأییدشده:**
+- Latest release 1.5.1 (2027-01-01) with Windows installer/zip, macOS zip, Linux deb/rpm/zip — https://github.com/throneproj/Throne/releases/tag/1.5.1
+- Qt desktop client powered by sing-box; system proxy or Tun; macOS unsigned needs xattr quarantine removal — https://github.com/throneproj/Throne
+- Install requirements: Windows 7 SP1+, macOS 11+, glibc 2.28+ — https://throneproj.github.io/get_started/installation/
+
+**تأیید نشده / نامطمئن:**
+- Docs mention an Android install page; not verified, so Android not listed.
+- In-app menu names for adding a subscription not fetched from the quick-start page.
+
 ## Briar
 **تأییدشده:**
 - Android از Google Play، F-Droid و APK مستقیم – https://briarproject.org/download-briar/
@@ -245,4 +335,100 @@
 **تأیید نشده / نامطمئن:**
 - سایت اختصاصی جداگانه ندارد؛ مخزن GitHub به‌عنوان منبع رسمی در نظر گرفته شد
 - شماره آخرین نسخه (4.4.8) فقط از خلاصه جستجوی صفحه Releases دیده شد
+
+## Jami
+**تأییدشده:**
+- Users on the same local network can communicate with Jami even if disconnected from the internet; no personal info needed for account — https://jami.net/
+- Can use Jami in a LAN without Internet: enable 'Local peer discovery' in Account > Advanced settings; optionally set bootstrap to a LAN device IP; TURN can be disabled — https://docs.jami.net/en_US/user/faq.html
+- Free/libre GNU project, GPLv3, no ads, unlimited — https://jami.net/
+- Downloads: Google Play, F-Droid — https://jami.net/download-jami-android ; App Store — https://jami.net/download-jami-ios ; Windows MSI (Win 10/11) — https://jami.net/download-jami-windows ; macOS dmg (14.4+) — https://jami.net/download-jami-macos
+
+**تأیید نشده / نامطمئن:**
+- Linux download page not opened (linked as official page).
+
+## LocalSend
+**تأییدشده:**
+- Share files to nearby devices without internet. Open source, cross-platform, and free — https://localsend.org/download
+- Works over local network without internet or third-party servers; HTTPS encryption — https://github.com/localsend/localsend
+- Download channels: Play Store, App Store (iOS & macOS), F-Droid, APK, Winget/EXE, Flathub/Snap/DEB/AppImage — https://github.com/localsend/localsend
+- Min versions: Android 7.0, iOS 13.0, macOS 11, Windows 10 — https://github.com/localsend/localsend
+- Troubleshooting: disable AP isolation, set Windows network Private, VPN may block LAN, manual send by IP; app has no auto-update — https://github.com/localsend/localsend
+
+**تأیید نشده / نامطمئن:**
+- Web app at web.localsend.org exists (linked from site footer) but loading it needs internet, so left out of downloads.
+
+## Quick Share (Nearby Share سابق)
+**تأییدشده:**
+- Quick Share uses Bluetooth to find nearby devices, then transfers over a direct local Wi-Fi connection; no need for same Wi-Fi network or cellular data — https://www.android.com/intl/en_ie/quick-share/with-android/
+- Available on Android 6+ devices, Chromebooks, select Windows PCs via Quick Share for Windows; previously Nearby Share — https://support.google.com/android/answer/9286773
+- Windows: 64-bit Windows 10+ (Windows 11 for ARM); devices within 16 ft (5 m); transfers E2E encrypted — https://www.android.com/better-together/quick-share-app/
+- Sending to iPhone without AirDrop support uses QR code, files uploaded to Google servers, both devices need internet — https://support.google.com/android/answer/9286773
+- AirDrop interop only on Pixel 8a+ and certain Samsung, Oppo, OnePlus, Vivo, Xiaomi, Honor, Transsion, Motorola devices — https://support.google.com/android/answer/9286773
+- Nearby sharing typically within about 1 foot (30 cm) — https://www.android.com/intl/en_ie/quick-share/with-android/
+
+**تأیید نشده / نامطمئن:**
+- Whether a Google account sign-in is required on Android/Windows app was not stated on official pages (visibility 'Your devices' uses same Google Account).
+- Direct Windows installer URL on the page is a long dl.google.com tagged link; linked the official landing page instead.
+
+## PairDrop (جانشین Snapdrop)
+**تأییدشده:**
+- Local file sharing in your web browser; fork of Snapdrop; works on all devices with a modern browser; GPL-3.0 — https://github.com/schlagmichdoch/PairDrop
+- Self-hosting on local network (e.g. Raspberry Pi): all peers with private IPs are discoverable; host with Docker or Node.js — https://github.com/schlagmichdoch/PairDrop
+- WebRTC needs a signaling server to establish the connection; on same network files never go to a server — https://github.com/schlagmichdoch/PairDrop/blob/master/docs/faq.md
+- PWA install from self-hosted instance requires HTTPS — https://github.com/schlagmichdoch/PairDrop/blob/master/docs/faq.md
+
+**تأیید نشده / نامطمئن:**
+- Snapdrop (snapdrop.net) current ownership/status not checked on an official page; only PairDrop included.
+
+## F-Droid Nearby (تبادل برنامه بدون اینترنت)
+**تأییدشده:**
+- Send and receive apps offline: 'No internet? No problem. F-Droid Nearby' — https://f-droid.org/en/tutorials/
+- Steps: open F-Droid → Nearby → Find people near me → select each other → choose apps → confirm → Install; all devices need F-Droid installed first — https://f-droid.org/en/tutorials/swap/
+- Send apps via Bluetooth or WiFi using the 'Nearby' tab (previously 'Swap'); NFC/Android Beam removed since v1.20; nearby can enable Wi-Fi hotspot — https://f-droid.org/en/docs/FAQ_-_Client/
+- Official APK download link — https://f-droid.org/
+
+**تأیید نشده / نامطمئن:**
+- Minimum Android version for current F-Droid client not checked.
+
+## Kiwix (ویکی‌پدیای فارسی آفلاین)
+**تأییدشده:**
+- Kiwix Reader opens ZIM files offline, ad-free, free software; Windows, macOS, Linux, Android, iOS and PWA — https://get.kiwix.org/en/applications/kiwix-reader/
+- ZIM flavours: mini (intro only, ~95% smaller), nopic (no images, ~75% smaller), maxi (full) — https://get.kiwix.org/en/applications/kiwix-reader/
+- App can share ZIM library across your network without internet; Kiwix-serve hosts ZIM for browsers on LAN — https://get.kiwix.org/en/applications/kiwix-reader/
+- Official download links (Play, App Store, Windows zip, macOS dmg, APK, Flathub, AppImage, PWA) — https://get.kiwix.org/applications/download-options/
+- Persian Wikipedia ZIMs exist: wikipedia_fa_all maxi 2026-11 (15,267,231,161 bytes), mini 2026-12 (3,747,679,819 B), nopic 2026-12 (7,949,402,594 B); wikipedia_fa_top (50k best articles) maxi/mini/nopic; wikipedia_fa_medicine — https://library.kiwix.org/catalog/v2/entries?lang=fas&category=wikipedia&count=30
+- Persian Wiktionary ZIM wiktionary_fa_all_nopic_2026-10 (~87 MB) — https://library.kiwix.org/catalog/v2/entries?lang=fas&count=50
+- Only Hotspot packages and custom services are paid; no ads or user data collection — https://get.kiwix.org/en/applications/kiwix-reader/
+
+**تأیید نشده / نامطمئن:**
+- ZIM file URLs are dated snapshots (2026-07/10/11/12) and will be replaced by newer dates; link library.kiwix.org for the latest.
+- Minimum OS versions not stated on the pages read.
+
+## Organic Maps
+**تأییدشده:**
+- After downloading maps, search, plan routes, record tracks and navigate without internet; free, no ads, no tracking, no registration — https://organicmaps.app/
+- Downloads: App Store, Google Play, Huawei AppGallery, F-Droid; Linux desktop beta on Flathub — https://organicmaps.app/
+- Requires at least iOS 15 or Android 5; works without Google Services; needs OpenGL ES 3.0 or Vulkan — https://organicmaps.app/faq/app/which-ios-and-android-versions-are-supported/
+
+**تأیید نشده / نامطمئن:**
+- Iran map region naming/size inside the app not checked.
+
+## CoMaps
+**تأییدشده:**
+- Offline search and routing with just GPS, no mobile data; no data collection; fork of Organic Maps and Maps.Me — https://www.comaps.app/
+- Downloads: App Store (iOS & macOS), Google Play, F-Droid, IzzyOnDroid, APK on Codeberg, Flathub — https://www.comaps.app/download
+
+**تأیید نشده / نامطمئن:**
+- Minimum OS versions not stated on pages read.
+
+## OsmAnd
+**تأییدشده:**
+- Free version: limited map downloads — 1 selected region (a country); first downloaded map sets the free region; world overview and plugin maps not counted — https://osmand.net/docs/user/purchases/android
+- Free: ad-free, offline navigation, offline search, trip recording, monthly updates of maps already on device — https://osmand.net/docs/user/purchases/android
+- Same 1-region limit on iOS — https://osmand.net/docs/user/purchases/ios
+- Paid: Maps+ (€69.99 lifetime / €14.99 yr) unlocks unlimited downloads, topography, Wikivoyage; Pro subscription — https://osmand.net/docs/user/purchases/android
+- Works totally offline; no account required — https://osmand.net/
+
+**تأیید نشده / نامطمئن:**
+- Minimum OS not checked. Prices shown were during a Christmas sale ending Jan 1 23:59 UTC.
 

@@ -4,17 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>پک اینترنت آزاد — ابزارهای ضدفیلتر و پیام‌رسان آفلاین با لینک رسمی</title>
-<meta name="description" content="فهرست تأییدشدهٔ ۲۱ ابزار ضدفیلتر و پیام‌رسان بلوتوثی/آفلاین با لینک دانلود رسمی، و راهنمای سه‌لایه به زبان ساده برای روزهای فیلتر سخت و قطعی اینترنت.">
+<meta name="description" content="فهرست تأییدشدهٔ ۳۹ ابزار ضدفیلتر، پیام‌رسان بلوتوثی، اشتراک فایل و نقشهٔ آفلاین با لینک دانلود رسمی، و راهنمای سه‌لایه به زبان ساده برای روزهای فیلتر سخت و قطعی اینترنت.">
 <meta name="theme-color" content="#0d1412">
 <link rel="canonical" href="https://matrixteam.cv/free-internet-pack/">
 <meta property="og:title" content="پک اینترنت آزاد">
-<meta property="og:description" content="۲۱ ابزار ضدفیلتر و چت آفلاین، فقط با لینک رسمی + راهنمای سه‌لایه. قبل از قطعی دانلود و تست کن.">
+<meta property="og:description" content="۳۹ ابزار ضدفیلتر، چت و نقشهٔ آفلاین، فقط با لینک رسمی + راهنمای سه‌لایه. قبل از قطعی دانلود و تست کن.">
 <meta property="og:url" content="https://matrixteam.cv/free-internet-pack/">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://matrixteam.cv/free-internet-pack/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='16' fill='%2316a37a'/><path d='M16 36c9-10 23-10 32 0M22 43c6-6 14-6 20 0' stroke='white' stroke-width='5' fill='none' stroke-linecap='round'/><circle cx='32' cy='50' r='4' fill='white'/></svg>">
 <link rel="preload" href="fonts/Vazirmatn-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
 <link rel="stylesheet" href="style.css">
 <script>try{var t=localStorage.getItem('fip-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
 </head>
@@ -28,7 +30,9 @@
     </a>
     <nav class="nav">
       <a href="#guide">راهنما</a>
+      <a href="#wizard">کدوم؟</a>
       <a href="#tools">ابزارها</a>
+      <a href="#faq">سؤالات</a>
       <a href="#pack">دانلود پک</a>
       <button class="theme" id="themeBtn" type="button" aria-label="تغییر حالت تاریک و روشن">
         <svg class="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
@@ -43,7 +47,7 @@
   <div class="wrap">
     <p class="eyebrow">ابزار + راهنما، فقط با لینک رسمی</p>
     <h1>امروز دانلود کن،<br><span>روزی که قطع شد</span> آماده باش.</h1>
-    <p class="lead">۲۱ ابزار ضدفیلتر و پیام‌رسان بلوتوثی که تک‌تک از سایت رسمی خودشان بررسی شده‌اند، با یک راهنمای ساده برای سه وضعیت: فیلتر سفت، قطعی کامل، و وقتی هیچ‌چیز کار نمی‌کند.</p>
+    <p class="lead"><span id="leadCount">۲۱</span> ابزار ضدفیلتر، چت بلوتوثی، اشتراک فایل و نقشه و ویکی‌پدیای آفلاین که تک‌تک از سایت رسمی خودشان بررسی شده‌اند، با یک راهنمای ساده برای سه وضعیت: فیلتر سفت، قطعی کامل، و وقتی هیچ‌چیز کار نمی‌کند.</p>
     <div class="hero-cta">
       <a class="btn primary" href="#guide">راهنمای سه‌لایه</a>
       <a class="btn ghost" href="free-internet-pack.zip" download>دانلود پک زیپ</a>
@@ -58,7 +62,7 @@
 <section id="guide" class="guide">
   <div class="wrap">
     <h2>راهنمای سه‌لایه</h2>
-    <p class="sub">به زبان ساده. برای خودت، خانواده‌ات و مغازه‌دار سر کوچه.</p>
+    <p class="sub">به زبان ساده. برای خودت، خانواده‌ات و مغازه‌دار سر کوچه. <button class="linkbtn" id="printBtn" type="button">چاپ راهنما برای دیوار مغازه</button></p>
     <div class="layers">
       <article class="layer l1">
         <div class="lnum">۱</div>
@@ -69,6 +73,7 @@
           <li>اول آن‌هایی که <b>بدون تنظیم</b> کار می‌کنند: Psiphon، Lantern، Hiddify (پروفایل رایگان داخلی)، HotaruNet، Orbot با Snowflake.</li>
           <li>اگر کسی که به او <b>اعتماد داری</b> کانفیگ یا «کلید» داد، آن را در v2rayNG، Hiddify، Streisand یا Outline بزن. از کانفیگ آدم ناشناس برای کارهای حساس (بانک، رمزها) استفاده نکن.</li>
           <li>اپ را <b>فقط از لینک رسمی</b> همین صفحه بگیر. نسخه‌های دستکاری‌شده در کانال‌ها پخش می‌شود.</li>
+          <li>اگر Tor یا Orbot وصل نشد، پایین همین بخش روش رسمی گرفتن «پل» را ببین.</li>
           <li>اگر گوگل‌پلی باز نمی‌شود: Psiphon به ایمیل <span class="mono">get@psiphon3.com</span> لینک دانلود جواب می‌دهد (طبق سایت رسمی).</li>
           <li>فایل نصبی (APK) را برای دوستانت با بلوتوث یا فلش بفرست، تا اگر اینترنت‌شان بسته شد هم داشته باشند.</li>
         </ol>
@@ -83,6 +88,7 @@
           <li>اگر <b>وای‌فای خانه یا مغازه</b> روشن است (حتی بدون اینترنت)، همه کسانی که به آن وصل‌اند می‌توانند با Briar، qaul یا Meshenger (فقط تماس) با هم حرف بزنند.</li>
           <li>برد بلوتوث <b>کم است</b> (معمولاً چند ده متر). بعضی اپ‌ها مثل bitchat پیام را از گوشی‌های دیگر رد می‌کنند، پس هرچه آدم بیشتری اپ را داشته باشند، برد بیشتر می‌شود.</li>
           <li>این اپ‌ها را <b>از قبل</b> روی گوشی خودت و خانواده نصب کن و <b>همدیگر را اضافه کن</b>. Bridgefy بار اول حتماً اینترنت می‌خواهد.</li>
+          <li>فایل، عکس و فایل نصبی اپ‌ها را با <b>LocalSend</b> (روی یک وای‌فای یا هات‌اسپات) یا <b>Quick Share</b> اندروید بدون اینترنت جابه‌جا کن.</li>
           <li>تماس تلفنی و پیامک معمولی هنوز ممکن است کار کند؛ شماره‌های مهم را روی کاغذ هم داشته باش.</li>
         </ol>
       </article>
@@ -94,12 +100,14 @@
           <li><b>از قبل قرار بگذار</b>: یک جا و یک ساعت مشخص با خانواده برای وقتی که خبری از هم ندارید.</li>
           <li>شماره‌ها و آدرس‌های مهم را <b>روی کاغذ</b> بنویس و در کیف بگذار.</li>
           <li>پیام را <b>دست‌به‌دست</b> برسان: کسی که جابه‌جا می‌شود، پیام را روی کاغذ یا فلش ببرد، یا وقتی به آدم موردنظر نزدیک شد با چت بلوتوثی بفرستد.</li>
+          <li><b>از قبل</b> نقشهٔ ایران را در <b>Organic Maps</b> یا <b>OsmAnd</b> و ویکی‌پدیای فارسی (یا ویکی‌پدیای پزشکی فارسی، حدود ۱۴۰ مگ) را در <b>Kiwix</b> دانلود کن؛ بدون اینترنت هم کار می‌کنند.</li>
           <li>فایل‌ها، نقشه آفلاین و اپ‌های نصبی را روی <b>فلش یا کارت حافظه</b> نگه دار تا بشود بین گوشی‌ها جابه‌جا کرد.</li>
           <li><b>Meshtastic</b> با دستگاه رادیویی LoRa تا چند کیلومتر پیام می‌برد، ولی <b>باید دستگاه بخری</b> و قانونی‌بودن فرکانس در ایران را خودت بررسی کن.</li>
           <li>رادیو باتری‌خور یا ماشینی را برای شنیدن خبر کنار بگذار. پاوربانک شارژ نگه دار.</li>
         </ol>
       </article>
     </div>
+    <div class="bridges" id="bridgesBox" hidden></div>
     <div class="check">
       <h3>چک‌لیست همین امروز</h3>
       <ul id="checklist">
@@ -107,10 +115,41 @@
         <li><label><input type="checkbox" data-k="c2"> یک چت بلوتوثی نصب کردم و با یک نفر تستش کردم</label></li>
         <li><label><input type="checkbox" data-k="c3"> خانواده هم همان اپ را دارند و همدیگر را اضافه کرده‌ایم</label></li>
         <li><label><input type="checkbox" data-k="c4"> فایل نصبی (APK) اپ‌ها را روی گوشی یا فلش نگه داشتم</label></li>
+        <li><label><input type="checkbox" data-k="c7"> نقشهٔ آفلاین و ویکی‌پدیای آفلاین را دانلود کردم</label></li>
         <li><label><input type="checkbox" data-k="c5"> شماره‌های مهم را روی کاغذ نوشتم</label></li>
         <li><label><input type="checkbox" data-k="c6"> با خانواده یک قرار جا و ساعت برای قطعی گذاشتیم</label></li>
       </ul>
       <p class="tiny">تیک‌ها فقط روی دستگاه خودت ذخیره می‌شود.</p>
+    </div>
+  </div>
+</section>
+
+
+<section id="wizard" class="wizard">
+  <div class="wrap">
+    <h2>کدوم به دردم می‌خوره؟</h2>
+    <p class="sub">دو سؤال جواب بده، بهترین‌ها را برایت جدا می‌کنیم.</p>
+    <div class="wz">
+      <div class="wz-q">
+        <p class="wz-t">۱. گوشی یا دستگاهت چیه؟</p>
+        <div class="chips" id="wzDev" role="radiogroup" aria-label="دستگاه">
+          <button type="button" data-v="android" role="radio" aria-checked="false">اندروید</button>
+          <button type="button" data-v="ios" role="radio" aria-checked="false">آیفون</button>
+          <button type="button" data-v="windows" role="radio" aria-checked="false">ویندوز</button>
+          <button type="button" data-v="macos" role="radio" aria-checked="false">مک</button>
+          <button type="button" data-v="linux" role="radio" aria-checked="false">لینوکس</button>
+        </div>
+      </div>
+      <div class="wz-q">
+        <p class="wz-t">۲. الان وضعیت چطوره؟</p>
+        <div class="chips" id="wzSit" role="radiogroup" aria-label="وضعیت">
+          <button type="button" data-v="filter" role="radio" aria-checked="false">اینترنت هست، سایت‌ها بسته‌اند</button>
+          <button type="button" data-v="cfg" role="radio" aria-checked="false">یک کانفیگ/کلید از آشنا دارم</button>
+          <button type="button" data-v="cut" role="radio" aria-checked="false">اینترنت کامل قطع است</button>
+          <button type="button" data-v="prep" role="radio" aria-checked="false">می‌خواهم از قبل آماده شوم</button>
+        </div>
+      </div>
+      <div id="wzOut" class="wz-out" aria-live="polite"></div>
     </div>
   </div>
 </section>
@@ -125,9 +164,7 @@
         <input id="q" type="search" placeholder="جستجو: اسم، بلوتوث، رایگان…" aria-label="جستجوی ابزار" autocomplete="off">
       </div>
       <div class="chips" id="catChips" role="group" aria-label="دسته">
-        <button type="button" data-cat="all" class="on">همه</button>
-        <button type="button" data-cat="vpn">ضدفیلتر</button>
-        <button type="button" data-cat="offline">چت آفلاین و بلوتوثی</button>
+
       </div>
       <div class="chips" id="platChips" role="group" aria-label="پلتفرم">
         <button type="button" data-plat="all" class="on">همه دستگاه‌ها</button>
@@ -137,7 +174,19 @@
         <button type="button" data-plat="macos">مک</button>
         <button type="button" data-plat="linux">لینوکس</button>
       </div>
-      <label class="toggle"><input type="checkbox" id="noCfg"> فقط بدون نیاز به کانفیگ/سرور</label>
+      <div class="frow">
+        <label class="toggle"><input type="checkbox" id="noCfg"> فقط بدون نیاز به کانفیگ/سرور</label>
+        <label class="toggle"><input type="checkbox" id="freeOnly"> فقط کاملاً رایگان</label>
+        <label class="sort">ترتیب:
+          <select id="sort" aria-label="ترتیب نمایش">
+            <option value="rec">پیشنهادی</option>
+            <option value="name">الفبایی</option>
+            <option value="free">رایگان‌ها اول</option>
+            <option value="plat">بیشترین پلتفرم</option>
+          </select>
+        </label>
+        <button class="linkbtn" id="resetF" type="button" hidden>پاک کردن فیلترها</button>
+      </div>
     </div>
     <p class="count" id="count" aria-live="polite"></p>
     <div class="grid" id="grid"></div>
@@ -145,16 +194,38 @@
   </div>
 </section>
 
+
+<section id="faq" class="faq">
+  <div class="wrap">
+    <h2>سؤال‌های رایج</h2>
+    <div id="faqList"></div>
+  </div>
+</section>
+<section id="safety" class="safety">
+  <div class="wrap">
+    <h2>نکات امنیتی ساده</h2>
+    <ul class="safe-list">
+      <li><b>فقط از لینک رسمی</b> دانلود کن. نسخه‌هایی که در کانال‌ها و گروه‌ها دست‌به‌دست می‌شود ممکن است دستکاری شده باشند.</li>
+      <li>در گوگل‌پلی، <b>اسم سازنده</b> را با سایت رسمی مقایسه کن؛ اپ‌های تقلبی با اسم مشابه زیادند.</li>
+      <li>با فیلترشکن رایگان یا کانفیگ ناشناس، <b>رمز بانک و اطلاعات حساس</b> وارد نکن.</li>
+      <li>اگر اپی دسترسی عجیب خواست (پیامک، مخاطبین، تماس) برای فیلترشکن، نصبش نکن.</li>
+      <li>هر چند وقت یک بار اپ‌ها را <b>از همان منبع رسمی</b> به‌روز کن؛ نسخه قدیمی زودتر بسته می‌شود.</li>
+      <li>چت آفلاین یعنی آدم‌های نزدیک ممکن است پیام‌های «عمومی» را ببینند؛ حرف خصوصی را فقط در چت خصوصی بزن.</li>
+    </ul>
+  </div>
+</section>
+
 <section id="pack" class="pack">
   <div class="wrap pack-in">
     <div>
       <h2>پک کامل، یکجا</h2>
-      <p>فهرست ابزارها، راهنمای سه‌لایه، کپشن آماده اشتراک‌گذاری، و نسخه آفلاین همین صفحه که بدون اینترنت هم باز می‌شود. برای دوستانت بفرست.</p>
-      <p class="tiny">داخل زیپ فایل نصبی اپ‌ها نیست؛ آن‌ها را فقط از لینک رسمی بگیر.</p>
+      <p>فهرست ابزارها با آموزش نصب، راهنمای سه‌لایه، کپشن آماده اشتراک‌گذاری، و نسخه آفلاین همین صفحه که بدون اینترنت هم باز می‌شود. برای دوستانت بفرست.</p>
+      <p class="tiny">داخل زیپ فایل نصبی اپ‌ها نیست؛ آن‌ها را فقط از لینک رسمی بگیر. این صفحه بعد از یک بار باز شدن، بدون اینترنت هم باز می‌شود.</p>
     </div>
     <div class="pack-actions">
       <a class="btn primary big" href="free-internet-pack.zip" download>دانلود free-internet-pack.zip</a>
       <button class="btn ghost" id="copyCap" type="button">کپی کپشن اشتراک‌گذاری</button>
+      <button class="btn ghost" id="installBtn" type="button" hidden>نصب روی گوشی (آفلاین)</button>
     </div>
   </div>
 </section>
@@ -168,7 +239,7 @@
       <li>محدودیت هر ابزار را صادقانه نوشته‌ایم، حتی اگر ابزار را بد جلوه بدهد.</li>
       <li>هیچ ابزاری صددرصد امن یا همیشه وصل نیست. برای کارهای حساس احتیاط کن.</li>
     </ul>
-    <p class="tiny">آخرین بررسی: ۱۰ دی ۱۴۰۵ (۲۰۲۶-۱۲-۳۱). اگر لینکی خراب بود یا اطلاعات عوض شد، در <a href="https://github.com/matrixteam403-hash/matrixteam403-hash.github.io/issues">گیت‌هاب</a> یا <a href="https://t.me/matrixteam403">کانال تلگرام</a> خبر بده.</p>
+    <p class="tiny">آخرین بررسی: <span id="checked">۱۱ دی ۱۴۰۵ (۲۰۲۷-۰۱-۰۱)</span>. اگر لینکی خراب بود یا اطلاعات عوض شد، در <a href="https://github.com/matrixteam403-hash/matrixteam403-hash.github.io/issues">گیت‌هاب</a> یا <a href="https://t.me/matrixteam403">کانال تلگرام</a> خبر بده.</p>
   </div>
 </section>
 </main>
@@ -183,6 +254,7 @@
     <div id="dlgBody"></div>
   </form>
 </dialog>
+<div class="net" id="net" hidden>آفلاین هستی؛ نسخه ذخیره‌شده نمایش داده می‌شود.</div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script src="data/tools.js"></script>
