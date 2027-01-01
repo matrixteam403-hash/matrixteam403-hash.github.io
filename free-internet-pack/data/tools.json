@@ -358,7 +358,7 @@
   "name": "MahsaNG",
   "cat": "vpn",
   "site": "https://github.com/GFW-knocker/MahsaNG",
-  "desc": "نسخه‌ای از v2rayNG برای اندروید که کانفیگ‌های رایگانِ اهدایی را خودش در اختیار کاربر می‌گذارد.",
+  "desc": "نسخه‌ای از v2rayNG برای اندروید که کانفیگ‌های رایگانِ اهدایی را خودش در اختیار کاربر می‌گذارد. کانفیگ‌هایش از Mahsa Server (کانفیگ‌های اهدایی تست‌شده) می‌آید.",
   "free": "yes",
   "free_fa": "رایگان",
   "free_note_fa": "رایگان؛ کانفیگ‌های اهدایی «Mahsa Server» داخل برنامه توزیع می‌شود، پس کانفیگ جدا لازم نیست.",
@@ -392,6 +392,73 @@
    "Whether ads are shown in the app not confirmed (README mentions an ads service for providers)."
   ],
   "extra": null
+ },
+ {
+  "free": "yes",
+  "free_fa": "رایگان",
+  "free_note_fa": null,
+  "account": "no",
+  "card": "no",
+  "needs_config": false,
+  "offline": null,
+  "min_os": "iOS 17.6",
+  "latest_version": null,
+  "needs_internet_fa": null,
+  "persian_fa": null,
+  "verified": [
+   "mahsanet.com product list",
+   "App Store price 0, requires iOS 17.6"
+  ],
+  "unverified": [],
+  "extra": {},
+  "setup_fa": [
+   "از App Store نصب کن.",
+   "دکمهٔ بزرگ اتصال را بزن تا خودش کانفیگ پیدا کند."
+  ],
+  "id": "mahsa-vpn",
+  "name": "Mahsa VPN",
+  "cat": "vpn",
+  "site": "https://mahsanet.com/app/mahsavpn",
+  "desc": "VPN سادهٔ آیفون، آیپد و مک از تیم MahsaNet؛ خودش کانفیگ سالم پیدا می‌کند و با یک دکمه وصل می‌شوی.",
+  "platforms": [
+   "ios",
+   "macos"
+  ],
+  "downloads": {
+   "ios": "https://apps.apple.com/us/app/mahsa-vpn/id6751109099"
+  },
+  "limit": "سرعت و پایداری به کانفیگ‌های اهدایی بستگی دارد؛ با اینترنت قطع کامل کار نمی‌کند."
+ },
+ {
+  "free": "yes",
+  "free_fa": "رایگان",
+  "free_note_fa": null,
+  "account": "no",
+  "card": "no",
+  "needs_config": true,
+  "offline": null,
+  "min_os": null,
+  "latest_version": null,
+  "needs_internet_fa": null,
+  "persian_fa": null,
+  "verified": [
+   "mahsanet.com product list, open source"
+  ],
+  "unverified": [],
+  "extra": {},
+  "setup_fa": [],
+  "id": "compassvpn",
+  "name": "CompassVPN",
+  "cat": "vpn",
+  "site": "https://compassvpn.org/",
+  "desc": "VPN متن‌باز برای نصب روی سرور لینوکس خودت، با داشبورد ترافیک و سلامت سرور؛ برای کسی که سرور خارج دارد.",
+  "platforms": [
+   "linux"
+  ],
+  "downloads": {
+   "linux": "https://github.com/compassvpn"
+  },
+  "limit": "سرور مجازی خارج لازم دارد (معمولاً پولی) و نصبش فنی است."
  },
  {
   "id": "briar",
@@ -1365,6 +1432,79 @@
    "۵۰٬۰۰۰ مقالهٔ برتر ویکی‌پدیا (خلاصه) (225 مگ)": "https://download.kiwix.org/zim/wikipedia/wikipedia_fa_top_mini_2026-07a.zim",
    "۵۰٬۰۰۰ مقالهٔ برتر ویکی‌پدیا (بی‌عکس) (823 مگ)": "https://download.kiwix.org/zim/wikipedia/wikipedia_fa_top_nopic_2026-07a.zim"
   }
+ },
+ {
+  "free": "yes",
+  "free_fa": "رایگان",
+  "free_note_fa": null,
+  "account": "no",
+  "card": "no",
+  "needs_config": false,
+  "offline": null,
+  "min_os": "iOS 15",
+  "latest_version": null,
+  "needs_internet_fa": "نقشه و داده‌ها روی گوشی ذخیره می‌شوند و با اینترنت ضعیف هم کار می‌کنند؛ هشدارهای تازه فقط با اتصال می‌رسند.",
+  "persian_fa": "فارسی کامل",
+  "verified": [
+   "mahsaalert.app/en/download: free, no account, iOS/Android/PWA/Telegram",
+   "mahsaalert.app/en/faq: offline cache, internet needed for new alerts",
+   "App Store requires iOS 15.0"
+  ],
+  "unverified": [],
+  "extra": {},
+  "setup_fa": [
+   "قبل از قطعی اپ یا نسخهٔ وب (PWA) را نصب کن و یک‌بار باز کن تا نقشه ذخیره شود.",
+   "از منوی لایه‌ها فقط چیزهایی که لازم داری را روشن کن.",
+   "اعلان‌ها را فعال کن.",
+   "گزارش ناشناس بده: نقطهٔ دقیق، توضیح کوتاه، بدون اسم آدم‌ها."
+  ],
+  "id": "mahsa-alert",
+  "name": "Mahsa Alert (مهساالرت)",
+  "cat": "knowledge",
+  "site": "https://mahsaalert.app/",
+  "desc": "نقشهٔ هشدار و گزارش‌های فوری ایران: حملات تأییدشده، هشدار تخلیه، مناطق نظامی، داروخانه و مراکز درمانی، با اعلان.",
+  "platforms": [
+   "android",
+   "ios",
+   "web"
+  ],
+  "downloads": {
+   "android": "https://play.google.com/store/apps/details?id=com.mahsanet.alertapp",
+   "ios": "https://apps.apple.com/us/app/mahsa-alert/id6749399359",
+   "web": "https://mahsaalert.app/download"
+  },
+  "limit": "داده‌ها را داوطلب‌ها جمع می‌کنند و ممکن است ناقص یا دیرتر باشند؛ هشدار لحظه‌ای رسمی نیست. برای هشدار جدید اینترنت لازم است."
+ },
+ {
+  "free": "yes",
+  "free_fa": "رایگان",
+  "free_note_fa": null,
+  "account": "no",
+  "card": "no",
+  "needs_config": false,
+  "offline": null,
+  "min_os": null,
+  "latest_version": null,
+  "needs_internet_fa": null,
+  "persian_fa": null,
+  "verified": [
+   "mahsanet.com product list"
+  ],
+  "unverified": [],
+  "extra": {},
+  "setup_fa": [],
+  "id": "mahsa-radar",
+  "name": "Radar (وضعیت اینترنت ایران)",
+  "cat": "knowledge",
+  "site": "https://mahsaserver.com/radar/",
+  "desc": "نمودار ساعت‌به‌ساعت پینگ و اختلال اینترنت موبایل و خانگی ایران؛ ببین فیلتر کی شدیدتر شده.",
+  "platforms": [
+   "web"
+  ],
+  "downloads": {
+   "web": "https://mahsaserver.com/radar/"
+  },
+  "limit": "فقط نمایش وضعیت است و خودش اینترنت را وصل نمی‌کند؛ برای دیدنش اتصال لازم است."
  },
  {
   "id": "google-translate-offline",

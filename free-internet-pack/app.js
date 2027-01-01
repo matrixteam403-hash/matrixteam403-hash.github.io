@@ -28,7 +28,7 @@ function color(id){var h=0;for(var i=0;i<id.length;i++)h=(h*31+id.charCodeAt(i))
 function initials(n){return n.replace(/[^A-Za-z0-9 ]/g,'').trim().slice(0,2).toUpperCase()||'?';}
 function yn(v){v=String(v).toLowerCase();return v==='yes'?'می‌خواهد':v==='optional'?'اختیاری':'نمی‌خواهد';}
 function norm(s){return String(s).toLowerCase().replace(/ي/g,'ی').replace(/ك/g,'ک').replace(/[\u200c\u064b-\u065f]/g,'');}
-var SYN={'هوش مصنوعی':'هوش','ترجمه':'ترجم','مترجم':'ترجم','پسورد':'رمز','رمز':'رمز','وی پی ان':'vpn','فیلترشکن':'ضدفیلتر','بلوتوث':'بلوتوث','وای فای':'وای‌فای','ایفون':'آیفون','iphone':'آیفون','android':'اندروید','windows':'ویندوز','mac':'مک','رایگان':'رایگان','نقشه':'نقشه','ویکی':'ویکی'};
+var SYN={'مهسا':'mahsa','هشدار':'هشدار','حمله':'هشدار','هوش مصنوعی':'هوش','ترجمه':'ترجم','مترجم':'ترجم','پسورد':'رمز','رمز':'رمز','وی پی ان':'vpn','فیلترشکن':'ضدفیلتر','بلوتوث':'بلوتوث','وای فای':'وای‌فای','ایفون':'آیفون','iphone':'آیفون','android':'اندروید','windows':'ویندوز','mac':'مک','رایگان':'رایگان','نقشه':'نقشه','ویکی':'ویکی'};
 
 function hay(t){
   return norm([t.name,t.id,t.desc,t.limit,t.free_fa,t.free_note_fa||'',CAT[t.cat],t.offline||'',t.platforms.map(function(p){return PL[p]+' '+p;}).join(' '),t.needs_config?'کانفیگ سرور':'بدون کانفیگ',(t.setup_fa||[]).join(' '),(t.cat==='vpn'?'vpn فیلترشکن':'')].join(' '));
@@ -144,10 +144,10 @@ function setTheme(){
 /* wizard */
 var wz={dev:'',sit:''};
 var PICK={
-  filter:['psiphon','lantern','protonvpn','mahsang','hiddify','orbot','tor'],
+  filter:['psiphon','lantern','protonvpn','mahsang','mahsa-vpn','hiddify','orbot','tor'],
   cfg:['hiddify','v2rayng','streisand'],
-  cut:['briar','bitchat','berty','qaul','jami','localsend','quick-share','first-aid-ifrc','kiwix','organic-maps','meshenger','bridgefy'],
-  prep:['briar','bitchat','localsend','kiwix','organic-maps','first-aid-ifrc','pocketpal-ai','google-translate-offline','psiphon','hiddify','vlc','ollama']
+  cut:['mahsa-alert','briar','bitchat','berty','qaul','jami','localsend','quick-share','first-aid-ifrc','kiwix','organic-maps','meshenger','bridgefy'],
+  prep:['mahsa-alert','briar','bitchat','localsend','kiwix','organic-maps','first-aid-ifrc','pocketpal-ai','google-translate-offline','psiphon','hiddify','vlc','ollama']
 };
 var WZTXT={
   filter:'اینترنت هست پس فیلترشکن کار می‌کند. از بالای لیست شروع کن و دست‌کم دو تا نصب کن.',

@@ -98,6 +98,15 @@
 - Exact button names in setup steps not taken from an official guide.
 - Whether ads are shown in the app not confirmed (README mentions an ads service for providers).
 
+## Mahsa VPN
+**تأییدشده:**
+- mahsanet.com product list
+- App Store price 0, requires iOS 17.6
+
+## CompassVPN
+**تأییدشده:**
+- mahsanet.com product list, open source
+
 ## Briar
 **تأییدشده:**
 - Android از Google Play، F-Droid و APK مستقیم – https://briarproject.org/download-briar/
@@ -318,6 +327,16 @@
 
 **تأیید نشده / نامطمئن:**
 - Sizes rounded from catalog 'length' (bytes/1e6).
+
+## Mahsa Alert (مهساالرت)
+**تأییدشده:**
+- mahsaalert.app/en/download: free, no account, iOS/Android/PWA/Telegram
+- mahsaalert.app/en/faq: offline cache, internet needed for new alerts
+- App Store requires iOS 15.0
+
+## Radar (وضعیت اینترنت ایران)
+**تأییدشده:**
+- mahsanet.com product list
 
 ## Google Translate (offline language packs)
 **تأییدشده:**
