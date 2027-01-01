@@ -59,4 +59,9 @@
     <loc>https://matrixteam.cv/free-internet-pack/</loc>
     <lastmod>2026-12-31</lastmod>
   </url>
+  <url>
+    <loc>https://matrixteam.cv/about/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <priority>0.9</priority>
+  </url>
 </urlset>
